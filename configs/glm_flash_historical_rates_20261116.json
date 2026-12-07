@@ -1,0 +1,14 @@
+{
+  "model": "glm-5.3-flash",
+  "currency": "CNY",
+  "per_tokens": 1000000,
+  "input_uncached": "0.8",
+  "input_cached": "0.23",
+  "output": "2.8",
+  "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+  "pricing_status": "historical_report_rates_not_reverified_current",
+  "recorded_as_of": "2026-11-16",
+  "basis": "Rates copied from the existing archived smoke cost estimate, not a new pricing lookup or provider invoice.",
+  "historical_artifact": "work/benchmarks/agent_smoke_runs/20261116T041100086789Z-b0977fa7/cost_estimate.json",
+  "historical_artifact_sha256": "313b361d74f0456dd52e82be0c30274788246360c9e96fc0419a2df976f03c84"
+}

@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+  "final_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-15T15:35:59.966066+00:00",
+  "response_sha256": "1e49b756d67f28daa5cdaa2cf11f7cd046f7cc12e94135e82f972f4468250afd",
+  "located_text_sha256": "7161d2279db340f0a2aae0829286383089db2de21c378196a0a23b227e939909",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "“Complete and Balanced” Pet Food"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "intended to be fed as a pet’s sole diet",
+      "start": 533,
+      "end": 572
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

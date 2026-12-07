@@ -1,0 +1,57 @@
+{
+  "status": "partial_capture",
+  "source_plan_sha256": "6863d4b97c9f63a89eb91bd3ba1ea3696a5030d150227fcdeacb5c6f7614a526",
+  "capture_code_sha256": "b4a0d1f0fcbe767a5aa9e880e481499a6fab6b72e59c1cb6bd324df629f921a7",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 2,
+  "authorized_text_article_bodies": 0,
+  "notes_captured": 2,
+  "failed": 4,
+  "records": [
+    {
+      "id": "nsf-filter-scopes",
+      "url": "https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "energy-air-cleaners",
+      "url": "https://www.energystar.gov/products/air_cleaners",
+      "status": "captured",
+      "evidence_file": "evidence/energy-air-cleaners.json"
+    },
+    {
+      "id": "osha-chair-fit",
+      "url": "https://www.osha.gov/etools/computer-workstations/components/chairs",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ftc-comparison",
+      "url": "https://consumer.ftc.gov/articles/online-shopping",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fda-serving-size",
+      "url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label",
+      "status": "captured",
+      "evidence_file": "evidence/fda-serving-size.json"
+    },
+    {
+      "id": "cpsc-infant-sleep",
+      "url": "https://www.cpsc.gov/SafeSleep",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

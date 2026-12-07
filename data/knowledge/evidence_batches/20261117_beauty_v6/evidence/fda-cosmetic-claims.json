@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+  "final_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-17T05:30:08.183207+00:00",
+  "response_sha256": "1b788840c2db7ab5957c80fe1dfec0e92e6b227875b827330a4af34eb5fefce3",
+  "located_text_sha256": "cc0eb9dfe234e5d2c285a69b7e18537b933e4e7402777e70b653e8b697d36232",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "What Consumers Can Do"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "no federal standard or definition",
+      "start": 413,
+      "end": 446
+    },
+    {
+      "quote": "without identifying the specific ingredients",
+      "start": 793,
+      "end": 837
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

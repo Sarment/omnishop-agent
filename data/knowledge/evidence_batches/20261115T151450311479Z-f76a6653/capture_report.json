@@ -1,0 +1,70 @@
+{
+  "status": "captured_development_only",
+  "source_plan_sha256": "0593ddf56a6810c3353acc951eb189706c1c09a81bea744c4b38698dc174dc84",
+  "capture_code_sha256": "303cc0e860a78a661eb27bd6dcdcfb8724b51d0cf55005a6175951a32d08e1a9",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 8,
+  "notes_captured": 9,
+  "failed": 0,
+  "records": [
+    {
+      "id": "apple-air2",
+      "url": "https://support.apple.com/en-us/108043",
+      "status": "captured",
+      "evidence_file": "evidence/apple-air2.json"
+    },
+    {
+      "id": "usb-pd",
+      "url": "https://www.usb.org/usb-charger-pd",
+      "status": "captured",
+      "evidence_file": "evidence/usb-pd.json"
+    },
+    {
+      "id": "energy-brightness",
+      "url": "https://www.energystar.gov/products/learn-about-brightness",
+      "status": "captured",
+      "evidence_file": "evidence/energy-brightness.json"
+    },
+    {
+      "id": "bluetooth-le",
+      "url": "https://www.bluetooth.com/media/le-audio/le-audio-faqs/",
+      "status": "captured",
+      "evidence_file": "evidence/bluetooth-le.json"
+    },
+    {
+      "id": "nikon-filters",
+      "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography",
+      "status": "captured",
+      "evidence_file": "evidence/nikon-filters.json"
+    },
+    {
+      "id": "lamy-writing",
+      "url": "https://www.lamy.com/en-ck/lamy-fountain-pen-nib-guide",
+      "status": "captured",
+      "evidence_file": "evidence/lamy-writing.json"
+    },
+    {
+      "id": "ikea-measurement",
+      "url": "https://www.ikea.com/gb/en/rooms/bedroom/how-to/how-to-choose-curtain-lengths-pub60bc03d0/",
+      "status": "captured",
+      "evidence_file": "evidence/ikea-measurement.json"
+    },
+    {
+      "id": "sony-water",
+      "url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+      "status": "captured",
+      "evidence_file": "evidence/sony-water.json"
+    },
+    {
+      "id": "sony-codecs",
+      "url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+      "status": "captured",
+      "evidence_file": "evidence/sony-codecs.json"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

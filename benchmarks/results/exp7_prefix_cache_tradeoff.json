@@ -1,0 +1,139 @@
+{
+  "schema": "omnishop-exp7-prefix-cache-tradeoff-v1",
+  "scenarios": [
+    "sim-cat-04-typo-lens-cap",
+    "sim-ord-03-year-correction-oem",
+    "sim-as-01-return-full-confirm",
+    "sim-pp-01-same-offer-protection",
+    "sim-kn-02-hand-plane-guide",
+    "sim-mem-03-cross-engine-bilingual"
+  ],
+  "dynamic_tool_routing": {
+    "mode": "dynamic_tool_routing",
+    "route_tools": true,
+    "scenarios": 6,
+    "passed": 5,
+    "pass_at_1": 0.8333,
+    "tools_injected_avg": 8.54,
+    "avg_prompt_tokens": 51620.7,
+    "avg_cached_input_tokens": 0.0,
+    "prefix_cache_hit_rate": 0.0,
+    "avg_ttft_ms": 1185.7,
+    "avg_cost_cny": 0.0456,
+    "cost_per_success_cny": 0.05472,
+    "per_case": [
+      {
+        "case_id": "sim-cat-04-typo-lens-cap",
+        "passed": true,
+        "prompt_tokens": 36374,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 5.0,
+        "cost_cny": 0.032784
+      },
+      {
+        "case_id": "sim-ord-03-year-correction-oem",
+        "passed": true,
+        "prompt_tokens": 65285,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 8.0,
+        "cost_cny": 0.05633
+      },
+      {
+        "case_id": "sim-as-01-return-full-confirm",
+        "passed": true,
+        "prompt_tokens": 33454,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 8.0,
+        "cost_cny": 0.029255
+      },
+      {
+        "case_id": "sim-pp-01-same-offer-protection",
+        "passed": false,
+        "prompt_tokens": 52444,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 16.5,
+        "cost_cny": 0.045158
+      },
+      {
+        "case_id": "sim-kn-02-hand-plane-guide",
+        "passed": true,
+        "prompt_tokens": 63606,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 4.0,
+        "cost_cny": 0.059016
+      },
+      {
+        "case_id": "sim-mem-03-cross-engine-bilingual",
+        "passed": true,
+        "prompt_tokens": 58561,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 9.75,
+        "cost_cny": 0.051049
+      }
+    ]
+  },
+  "fixed_full_tools_prefix": {
+    "mode": "fixed_full_tools_prefix",
+    "route_tools": false,
+    "scenarios": 6,
+    "passed": 4,
+    "pass_at_1": 0.6667,
+    "tools_injected_avg": 14.0,
+    "avg_prompt_tokens": 65082.7,
+    "avg_cached_input_tokens": 9664.0,
+    "prefix_cache_hit_rate": 0.1485,
+    "avg_ttft_ms": 1322.0,
+    "avg_cost_cny": 0.05039,
+    "cost_per_success_cny": 0.07558,
+    "per_case": [
+      {
+        "case_id": "sim-cat-04-typo-lens-cap",
+        "passed": true,
+        "prompt_tokens": 51926,
+        "cached_input_tokens": 0,
+        "tools_injected_avg": 8.0,
+        "cost_cny": 0.045696
+      },
+      {
+        "case_id": "sim-ord-03-year-correction-oem",
+        "passed": true,
+        "prompt_tokens": 71444,
+        "cached_input_tokens": 6208,
+        "tools_injected_avg": 17.0,
+        "cost_cny": 0.056848
+      },
+      {
+        "case_id": "sim-as-01-return-full-confirm",
+        "passed": false,
+        "prompt_tokens": 113597,
+        "cached_input_tokens": 13760,
+        "tools_injected_avg": 17.0,
+        "cost_cny": 0.08978
+      },
+      {
+        "case_id": "sim-pp-01-same-offer-protection",
+        "passed": false,
+        "prompt_tokens": 65297,
+        "cached_input_tokens": 10752,
+        "tools_injected_avg": 17.0,
+        "cost_cny": 0.050144
+      },
+      {
+        "case_id": "sim-kn-02-hand-plane-guide",
+        "passed": true,
+        "prompt_tokens": 22550,
+        "cached_input_tokens": 4672,
+        "tools_injected_avg": 8.0,
+        "cost_cny": 0.017315
+      },
+      {
+        "case_id": "sim-mem-03-cross-engine-bilingual",
+        "passed": true,
+        "prompt_tokens": 65682,
+        "cached_input_tokens": 22592,
+        "tools_injected_avg": 17.0,
+        "cost_cny": 0.042555
+      }
+    ]
+  }
+}

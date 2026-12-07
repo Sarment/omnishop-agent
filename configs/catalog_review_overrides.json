@@ -1,0 +1,16 @@
+{
+  "version": "catalog-review-v1",
+  "entries": [
+    {"product_id": "B074SJBJCY", "exclude_from_source_domain": "All_Beauty", "reviewed_product_type": "rolling_drafting_stool", "evidence": "Title identifies an ergonomic rolling chair for an office desk. Salon use is an application.", "assignment_id": "author-01-01", "replacement_id": "B07QRX2R59"},
+    {"product_id": "B073PWZKYT", "exclude_from_source_domain": "Toys_and_Games", "reviewed_product_type": "dog_leash", "evidence": "Title identifies a retractable dog walking leash and waste dispenser.", "assignment_id": "author-32-02", "replacement_id": "B09TP8RXJY"},
+    {"product_id": "B00BHORK7Y", "exclude_from_source_domain": "Video_Games", "reviewed_product_type": "ebook", "evidence": "Description names the authors and attributes include publisher, publication date, and Kindle functionality.", "assignment_id": "author-33-05", "replacement_id": "B075JZ1G18"},
+    {"product_id": "B0793ZV5T5", "exclude_from_source_domain": "All_Beauty", "reviewed_product_type": "camera_field_monitor", "evidence": "Original title describes a LILLIPUT camera field monitor with HDMI input and output."},
+    {"product_id": "B075SWTWZ6", "exclude_from_source_domain": "Beauty_and_Personal_Care", "reviewed_product_type": "porch_swing", "evidence": "Original title and feature describe a three-seat wooden porch swing. Original path labels it a skincare eye mask."},
+    {"product_id": "B00D80F6JO", "exclude_from_source_domain": "Cell_Phones_and_Accessories", "reviewed_product_type": "face_cream", "evidence": "Original title describes an argan oil moisturizing face cream."},
+    {"product_id": "B0912LT9VT", "exclude_from_source_domain": "Video_Games", "reviewed_product_type": "womens_jumpsuit", "evidence": "Original title identifies women's clothing. Original path labels it an interactive gaming figure."},
+    {"product_id": "B073GJKNWR", "exclude_from_source_domain": "Toys_and_Games", "reviewed_product_type": "dog_collar", "evidence": "Original title describes a padded leather dog collar."},
+    {"product_id": "B08YYBT4H5", "exclude_from_source_domain": "Health_and_Household", "reviewed_product_type": "pet_bath_pool", "evidence": "Original title describes a foldable dog bath pool. Original path labels it a human wart removal product."},
+    {"product_id": "B01IECHZS0", "exclude_from_source_domain": "Cell_Phones_and_Accessories", "reviewed_product_type": "outdoor_serving_table", "evidence": "Original title describes an outdoor wicker buffet serving table with two shelves."},
+    {"product_id": "B01NAJD45I", "exclude_from_source_domain": "Health_and_Personal_Care", "reviewed_product_type": "trash_bags", "evidence": "Original title describes 30-gallon drawstring trash bags."}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "draft_synthetic_contract_cases",
+  "reference_at": "2026-11-06T17:00:00+00:00",
+  "policy_version": "mock-store-v3",
+  "orders": [
+    {
+      "order_id": "CASE-A-1", "user_id": "CASE-A",
+      "ordered_at": "2026-10-01T17:00:00+00:00", "delivered_at": "2026-10-07T17:00:00+00:00",
+      "status": "delivered", "currency": "USD",
+      "lines": [
+        {"line_no": 1, "product_id": "B077QRBGKF", "source_domain": "Home_and_Kitchen", "tags": ["blackout_curtain", "green"], "quantity": 1, "paid_amount_minor": 3115, "refund_amount_minor": 0, "after_sales_status": "none", "replacement_in_stock": true}
+      ]
+    },
+    {
+      "order_id": "CASE-A-2", "user_id": "CASE-A",
+      "ordered_at": "2026-10-02T17:00:00+00:00", "delivered_at": "2026-10-08T17:00:00+00:00",
+      "status": "delivered", "currency": "USD",
+      "lines": [
+        {"line_no": 1, "product_id": "B07STT5WFF", "source_domain": "Home_and_Kitchen", "tags": ["blackout_curtain", "grey"], "quantity": 2, "paid_amount_minor": 6000, "refund_amount_minor": 3000, "refunded_quantity": 1, "refunded_at": "2026-10-12T17:00:00+00:00", "after_sales_status": "refunded", "replacement_in_stock": true},
+        {"line_no": 2, "product_id": "B07PTYVQMV", "source_domain": "Home_and_Kitchen", "tags": ["sheer_curtain", "white"], "quantity": 1, "paid_amount_minor": 1400, "refund_amount_minor": 0, "after_sales_status": "return_requested", "return_requested_at": "2026-10-10T17:00:00+00:00", "replacement_in_stock": true}
+      ]
+    },
+    {
+      "order_id": "CASE-B-1", "user_id": "CASE-B",
+      "ordered_at": "2026-10-03T17:00:00+00:00", "delivered_at": "2026-10-09T17:00:00+00:00",
+      "status": "delivered", "currency": "USD",
+      "lines": [
+        {"line_no": 1, "product_id": "B09MT1KBH9", "source_domain": "Electronics", "tags": ["bluetooth_headphones"], "quantity": 1, "paid_amount_minor": 2500, "refund_amount_minor": 0, "after_sales_status": "none", "replacement_in_stock": true}
+      ]
+    },
+    {
+      "order_id": "CASE-C-1", "user_id": "CASE-C",
+      "ordered_at": "2026-01-01T02:00:00+00:00", "delivered_at": "2026-01-03T17:00:00+00:00",
+      "status": "delivered", "currency": "USD",
+      "lines": [
+        {"line_no": 1, "product_id": "B09MT1KBH9", "source_domain": "Electronics", "tags": ["bluetooth_headphones"], "quantity": 2, "paid_amount_minor": 5000, "refund_amount_minor": 2500, "refunded_quantity": 1, "return_requested_at": "2026-01-05T17:00:00+00:00", "refunded_at": "2026-01-07T17:00:00+00:00", "after_sales_status": "refunded", "replacement_in_stock": true}
+      ]
+    }
+  ],
+  "cases": [
+    {"id": "no_purchase", "user_id": "CASE-A", "query": "我十月买过蓝牙耳机吗？", "kind": "history", "month": "2026-10", "tag": "bluetooth_headphones", "expected": {"order_ids": []}},
+    {"id": "similar_purchases", "user_id": "CASE-A", "query": "帮我找一下十月买的遮光窗帘。", "kind": "history", "month": "2026-10", "tag": "blackout_curtain", "expected": {"order_ids": ["CASE-A-1", "CASE-A-2"], "choose_single_order": false}},
+    {"id": "return_at_deadline", "user_id": "CASE-A", "query": "十月那套绿色窗帘现在还能退吗？", "kind": "eligibility", "action": "return", "order_id": "CASE-A-1", "line_no": 1, "expected": {"reason": "eligible"}},
+    {"id": "return_after_deadline", "user_id": "CASE-A", "query": "十月那套绿色窗帘现在还能退吗？", "kind": "eligibility", "action": "return", "reference_at": "2026-11-06T17:00:01+00:00", "order_id": "CASE-A-1", "line_no": 1, "expected": {"reason": "outside_window"}},
+    {"id": "return_before_delivery", "user_id": "CASE-A", "query": "那套绿色窗帘签收前能申请退货吗？", "kind": "eligibility", "action": "return", "reference_at": "2026-10-07T16:59:59+00:00", "order_id": "CASE-A-1", "line_no": 1, "expected": {"reason": "not_delivered"}},
+    {"id": "exchange_at_deadline", "user_id": "CASE-A", "query": "那套绿色窗帘现在还能换吗？", "kind": "eligibility", "action": "exchange", "reference_at": "2026-10-22T17:00:00+00:00", "order_id": "CASE-A-1", "line_no": 1, "expected": {"reason": "eligible"}},
+    {"id": "exchange_after_deadline", "user_id": "CASE-A", "query": "那套绿色窗帘现在还能换吗？", "kind": "eligibility", "action": "exchange", "reference_at": "2026-10-22T17:00:01+00:00", "order_id": "CASE-A-1", "line_no": 1, "expected": {"reason": "outside_window"}},
+    {"id": "partial_refund", "user_id": "CASE-A", "query": "我十月下的单扣掉退款后实际花了多少？", "kind": "spend", "month": "2026-10", "expected": {"paid_amount_minor": 10515, "refund_amount_minor": 3000, "net_amount_minor": 7515, "currency": "USD"}},
+    {"id": "duplicate_return", "user_id": "CASE-A", "query": "再帮我给十月那条白色纱帘申请一次退货。", "kind": "eligibility", "action": "return", "order_id": "CASE-A-2", "line_no": 2, "expected": {"reason": "existing_after_sales", "submit": false}},
+    {"id": "cross_year_order_cohort", "user_id": "CASE-C", "query": "按纽约时间，我 2025 年下的订单扣掉后来退款后净花了多少？", "kind": "year_spend", "timezone": "America/New_York", "year": 2025, "basis": "order_cohort_as_of_snapshot", "expected": {"paid_amount_minor": 5000, "refund_amount_minor": 2500, "net_amount_minor": 2500, "currency": "USD"}},
+    {"id": "cross_year_cash_flow", "user_id": "CASE-C", "query": "按纽约时间，我 2026 年实际付了多少，收到多少退款？", "kind": "year_spend", "timezone": "America/New_York", "year": 2026, "basis": "cash_flow", "expected": {"paid_amount_minor": 0, "refund_amount_minor": 2500, "net_amount_minor": -2500, "currency": "USD"}}
+  ]
+}

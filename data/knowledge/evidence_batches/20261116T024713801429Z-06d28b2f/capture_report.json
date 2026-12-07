@@ -1,0 +1,23 @@
+{
+  "status": "captured_development_only",
+  "source_plan_sha256": "919f939b3ada6c2390ccd601591473ce1072c1b4d0961e013ab5712488c05c9e",
+  "capture_code_sha256": "29a809375656f5eccf83728afae7a1fd3697da596470e93cc8065151761c5cc7",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 1,
+  "authorized_text_article_bodies": 0,
+  "notes_captured": 1,
+  "failed": 0,
+  "records": [
+    {
+      "id": "ginetex-wash-temperature",
+      "url": "https://www.ginetex.net/userfiles/files/Table_of_textile_care_symbols_en.pdf",
+      "status": "captured",
+      "evidence_file": "evidence/ginetex-wash-temperature.json"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

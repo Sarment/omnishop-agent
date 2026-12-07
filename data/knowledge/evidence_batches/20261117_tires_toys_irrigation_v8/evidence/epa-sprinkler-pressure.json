@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.epa.gov/watersense/spray-sprinkler-bodies",
+  "final_url": "https://www.epa.gov/watersense/spray-sprinkler-bodies",
+  "publisher": "EPA WaterSense",
+  "retrieved_at": "2026-11-17T12:05:08.218705+00:00",
+  "response_sha256": "2efb6232d62d281b4b34807336d1aa0ec49fe2bddf257295a9d7cad8294040fc",
+  "located_text_sha256": "7d1507cd324fa728540ff67c86996a41eae62461ed4d01de4ca820a40d5b0244",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Reduce Pressure"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "pressure is higher than what is recommended for the sprinkler nozzle",
+      "start": 485,
+      "end": 553
+    },
+    {
+      "quote": "tested and independently certified",
+      "start": 1108,
+      "end": 1142
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

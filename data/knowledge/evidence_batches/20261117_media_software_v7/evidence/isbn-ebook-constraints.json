@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.isbn-international.org/node/26",
+  "final_url": "https://www.isbn-international.org/node/26",
+  "publisher": "International ISBN Agency",
+  "retrieved_at": "2026-11-17T05:36:37.346267+00:00",
+  "response_sha256": "a4ff463044112dd8fe28a484c48e1e6a95a165a83de3eaf24e5e0b43ee1a4fb8",
+  "located_text_sha256": "6886a6bfece8c50bf5322e36f45aba9ce2259c155406059950c0b3f542cc196b",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Guidelines for assignment to e-books"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "a specific device or software is required to read the e-book",
+      "start": 686,
+      "end": 746
+    },
+    {
+      "quote": "the assignment of an ISBN has no implications for rights ownership",
+      "start": 4012,
+      "end": 4078
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

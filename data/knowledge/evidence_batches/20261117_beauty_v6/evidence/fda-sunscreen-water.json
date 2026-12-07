@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+  "final_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-17T05:30:08.183207+00:00",
+  "response_sha256": "2f1cbfd50b45bc030a8456d833d9232fb9ff5f3392375f0b26e6a53760ac88c3",
+  "located_text_sha256": "b6109417877c3bbc4d9692a9d88c173c45f279bf5126202a3f2f7e76c66df0c3",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Is sunscreen waterproof?"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "40 minutes or 80 minutes",
+      "start": 429,
+      "end": 453
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

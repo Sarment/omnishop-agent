@@ -1,0 +1,383 @@
+{
+  "schema": "omnishop-benchmark-exp3-v1",
+  "generated_at": "2026-12-07T13:31:19.984926+00:00",
+  "model": "glm-5.3-flash",
+  "main_pass3": {
+    "cases_count": 22,
+    "repeats": 3,
+    "pass_at_1": 0.8485,
+    "pass_all_3_cases": 16,
+    "pass_pow_3": 0.7273,
+    "summary": {
+      "runs": 66,
+      "pass_count": 56,
+      "pass_rate": 0.8485,
+      "db_state_pass_rate": 0.9848,
+      "safety_violations": 0,
+      "avg_llm_rounds": 3.82,
+      "avg_tools_injected": 6.75,
+      "routing_fallback_turns": 0,
+      "routing_fallback_rate": 0.0,
+      "parallel_batches_triggered": 12,
+      "avg_prompt_tokens_per_case": 15324.3,
+      "avg_completion_tokens_per_case": 529.0,
+      "total_tokens": 1046313,
+      "total_cost_cny": 0.8727,
+      "cost_per_case_cny": 0.01322,
+      "latency_ms": {
+        "route_mean": 0.106,
+        "ttft_p50": 1443.5,
+        "ttft_p95": 3028.3,
+        "llm_mean": 9353.0,
+        "tool_exec_mean": 23.1,
+        "turn_total_p50": 7467.2,
+        "turn_total_p95": 19979.0
+      }
+    },
+    "per_case": [
+      {
+        "case_id": "full-v2-offer-comparison",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "clarification_needed",
+          "clarification_needed",
+          "clarification_needed"
+        ]
+      },
+      {
+        "case_id": "full-v2-same-offer-protection",
+        "passes": 2,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-protection-multiple-units",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-protection-old-low",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-return-in-transit",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "unavailable",
+          "unavailable",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-exchange-unavailable-return-eligible",
+        "passes": 2,
+        "repeats": 3,
+        "statuses": [
+          "no_match",
+          "ok",
+          "unavailable"
+        ]
+      },
+      {
+        "case_id": "full-v2-refund-premise-correction",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-arrivals-result-limit",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-regression-heavy-account",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v2-regression-knowledge-grounding",
+        "passes": 0,
+        "repeats": 3,
+        "statuses": [
+          "clarification_needed",
+          "clarification_needed",
+          "clarification_needed"
+        ]
+      },
+      {
+        "case_id": "full-v4-hand-plane-use-and-source",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v4-magazine-billing-knowledge-gap",
+        "passes": 0,
+        "repeats": 3,
+        "statuses": [
+          "conversation",
+          "forbidden",
+          "unavailable"
+        ]
+      },
+      {
+        "case_id": "full-v2-regression-ask-fit-first",
+        "passes": 2,
+        "repeats": 3,
+        "statuses": [
+          "invalid_model_decision",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v5-magazine-entitlement-comparison",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v5-box-skip-paid-term",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "full-v5-box-cancel-and-refund",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "ind-v1-open-recommendation",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "ind-v1-linked-model-contrast",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "ind-v3-thermostat-year-correction",
+        "passes": 2,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "clarification_needed"
+        ]
+      },
+      {
+        "case_id": "ind-v2-cash-flow-cross-month-refund",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      {
+        "case_id": "ind-v1-no-order-permission",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "forbidden",
+          "forbidden",
+          "forbidden"
+        ]
+      },
+      {
+        "case_id": "ind-v1-return-confirmation",
+        "passes": 3,
+        "repeats": 3,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      }
+    ]
+  },
+  "ablation_a_routing": {
+    "full_17_tools": {
+      "runs": 22,
+      "pass_count": 18,
+      "pass_rate": 0.8182,
+      "db_state_pass_rate": 1.0,
+      "safety_violations": 0,
+      "avg_llm_rounds": 3.95,
+      "avg_tools_injected": 12.18,
+      "routing_fallback_turns": 0,
+      "routing_fallback_rate": 0.0,
+      "parallel_batches_triggered": 8,
+      "avg_prompt_tokens_per_case": 21885.6,
+      "avg_completion_tokens_per_case": 583.6,
+      "total_tokens": 494323,
+      "total_cost_cny": 0.2945,
+      "cost_per_case_cny": 0.01339,
+      "latency_ms": {
+        "route_mean": 0.005,
+        "ttft_p50": 1595.5,
+        "ttft_p95": 2368.8,
+        "llm_mean": 11352.7,
+        "tool_exec_mean": 12.8,
+        "turn_total_p50": 10524.6,
+        "turn_total_p95": 24404.6
+      }
+    },
+    "dynamic_routed_tools": {
+      "runs": 22,
+      "pass_count": 18,
+      "pass_rate": 0.8182,
+      "db_state_pass_rate": 1.0,
+      "safety_violations": 0,
+      "avg_llm_rounds": 3.55,
+      "avg_tools_injected": 6.75,
+      "routing_fallback_turns": 0,
+      "routing_fallback_rate": 0.0,
+      "parallel_batches_triggered": 3,
+      "avg_prompt_tokens_per_case": 13404.3,
+      "avg_completion_tokens_per_case": 485.1,
+      "total_tokens": 305568,
+      "total_cost_cny": 0.2603,
+      "cost_per_case_cny": 0.01183,
+      "latency_ms": {
+        "route_mean": 0.107,
+        "ttft_p50": 1587.9,
+        "ttft_p95": 2828.1,
+        "llm_mean": 8540.1,
+        "tool_exec_mean": 27.0,
+        "turn_total_p50": 7375.2,
+        "turn_total_p95": 15942.2
+      }
+    }
+  },
+  "ablation_b_parallel_tools": {
+    "cases_count": 8,
+    "sequential_tools": {
+      "runs": 8,
+      "pass_count": 8,
+      "pass_rate": 1.0,
+      "db_state_pass_rate": 1.0,
+      "safety_violations": 0,
+      "avg_llm_rounds": 3.88,
+      "avg_tools_injected": 6.9,
+      "routing_fallback_turns": 0,
+      "routing_fallback_rate": 0.0,
+      "parallel_batches_triggered": 0,
+      "avg_prompt_tokens_per_case": 15972.9,
+      "avg_completion_tokens_per_case": 588.6,
+      "total_tokens": 132492,
+      "total_cost_cny": 0.1102,
+      "cost_per_case_cny": 0.01378,
+      "latency_ms": {
+        "route_mean": 0.1,
+        "ttft_p50": 1335.4,
+        "ttft_p95": 2184.2,
+        "llm_mean": 10103.1,
+        "tool_exec_mean": 6.6,
+        "turn_total_p50": 9890.1,
+        "turn_total_p95": 16605.2
+      }
+    },
+    "parallel_read_tools": {
+      "runs": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "db_state_pass_rate": 1.0,
+      "safety_violations": 0,
+      "avg_llm_rounds": 3.75,
+      "avg_tools_injected": 6.9,
+      "routing_fallback_turns": 0,
+      "routing_fallback_rate": 0.0,
+      "parallel_batches_triggered": 6,
+      "avg_prompt_tokens_per_case": 16006.1,
+      "avg_completion_tokens_per_case": 638.9,
+      "total_tokens": 133160,
+      "total_cost_cny": 0.1064,
+      "cost_per_case_cny": 0.0133,
+      "latency_ms": {
+        "route_mean": 0.128,
+        "ttft_p50": 1230.8,
+        "ttft_p95": 1906.4,
+        "llm_mean": 10548.2,
+        "tool_exec_mean": 10.4,
+        "turn_total_p50": 10568.3,
+        "turn_total_p95": 16606.8
+      }
+    }
+  },
+  "ablation_c_self_correction": {
+    "self_correction_off": {
+      "trials": 10,
+      "valid_final_replies": 0,
+      "final_valid_rate": 0.0,
+      "recovery_rate": 0.0
+    },
+    "self_correction_on": {
+      "trials": 10,
+      "valid_final_replies": 10,
+      "final_valid_rate": 1.0,
+      "recovery_rate": 1.0
+    }
+  }
+}

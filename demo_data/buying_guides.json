@@ -1,0 +1,360 @@
+[
+  {
+    "id": "ipad-air2-model",
+    "title": "Identify iPad Air 2 model codes",
+    "topic": "tablet_accessories",
+    "text": "Apple maps A1566 to iPad Air 2 and A1567 to its cellular variant. Identify the tablet generation from its model code before evaluating an accessory.",
+    "scope": "Device identification only. This source does not certify any third-party case, kickstand, strap or selected sales variant.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "A1566",
+        "A1567",
+        "iPad Air 2"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://support.apple.com/en-us/108043",
+    "publisher": "Apple",
+    "source_section": {
+      "heading": "iPad Air 2"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  },
+  {
+    "id": "usb-pd-capability",
+    "title": "USB Power Delivery capability is not a charger rating",
+    "topic": "charging",
+    "text": "USB-IF describes a 240 W ceiling for USB PD 3.1 with specified Type-C connectivity and power negotiation for device needs. A standard's ceiling does not establish the wattage of a particular charger, cable and device combination.",
+    "scope": "Protocol-level explanation, not certification or testing of a particular charger, cable, port or device. Verify all components separately.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.usb.org/usb-charger-pd",
+    "publisher": "USB-IF",
+    "source_section": {
+      "heading": "USB Charger (USB Power Delivery)"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "usb pd",
+      "usb power delivery",
+      "power delivery",
+      "pd charger",
+      "pd charging",
+      "pd 3 1"
+    ]
+  },
+  {
+    "id": "bulb-lumens-watts",
+    "title": "Use lumens to compare light bulb brightness",
+    "topic": "lighting",
+    "text": "ENERGY STAR recommends choosing the needed light output in lumens before comparing electricity use through wattage. A wattage number alone is insufficient to rank brightness across bulb technologies.",
+    "scope": "General bulb selection. Does not establish the output, efficiency, socket fit, dimmer support or measured performance of a particular catalog lamp.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.energystar.gov/products/learn-about-brightness",
+    "publisher": "ENERGY STAR",
+    "source_section": {
+      "heading": "Learn About Brightness"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "lumens",
+      "lumen",
+      "bulb",
+      "bulbs",
+      "incandescent",
+      "light output"
+    ]
+  },
+  {
+    "id": "bluetooth-le-audio-requirements",
+    "title": "Bluetooth version alone does not verify LE Audio support",
+    "topic": "audio",
+    "text": "The Bluetooth SIG FAQ connects LE Audio to features introduced in Core 5.2 and directs users to manufacturers about upgrading existing products. A version number by itself is not product-specific evidence of LE Audio implementation or upgrade availability.",
+    "scope": "Protocol and upgrade-checking guidance. Does not guarantee LE Audio, Auracast, codec support or TV compatibility for an unspecified product.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.bluetooth.com/media/le-audio/le-audio-faqs/",
+    "publisher": "Bluetooth SIG",
+    "source_section": {
+      "heading": "Bluetooth LE Audio FAQs"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "le audio",
+      "bluetooth le",
+      "bluetooth 5",
+      "bluetooth version",
+      "lc3"
+    ]
+  },
+  {
+    "id": "lens-filter-diameter",
+    "title": "Find lens filter diameter from the lens or manual",
+    "topic": "camera_accessories",
+    "text": "Nikon advises matching filter diameter and checking the size shown on the lens or its manual. Use the intended attachment's actual size evidence rather than treating a focal-length number as its fit specification.",
+    "scope": "Filter sizing guidance. Does not certify a particular lens cap's shape, latch, thread or fit; those require the product's own evidence.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography",
+    "publisher": "Nikon",
+    "source_section": {
+      "heading": "Choosing the Right Lens Filter"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "lens",
+      "lenses",
+      "camera filter",
+      "camera filters"
+    ]
+  },
+  {
+    "id": "nib-small-writing",
+    "title": "Finer nibs are a qualitative option for small handwriting",
+    "topic": "writing",
+    "text": "LAMY recommends considering a finer nib for smaller handwriting. This is qualitative manufacturer advice, not a numerical calibration of nib grades across brands.",
+    "scope": "LAMY guidance only. Does not prove a universal EF/F millimeter width, identify a pencil lead size as a nib width, or establish cartridge compatibility.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "LAMY"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://www.lamy.com/en-ck/lamy-fountain-pen-nib-guide",
+    "publisher": "LAMY",
+    "source_section": {
+      "heading": "What do I have to consider when buying a nib for a fountain pen?"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "nib",
+      "nibs",
+      "fountain pen",
+      "fountain pens"
+    ]
+  },
+  {
+    "id": "curtain-mounting-measurement",
+    "title": "Window opening width is not automatically the required curtain rod span",
+    "topic": "window_treatments",
+    "text": "IKEA's measurement guide distinguishes mounting choices and recommends extra side coverage for fabric curtains. Ask how the rod will be mounted and what span it must cover before turning a window-opening width into a strict rod-length requirement.",
+    "scope": "IKEA planning guidance, not a universal installation rule or load rating. Check mounting hardware, wall space and the exact rod's range independently.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "IKEA"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://www.ikea.com/gb/en/rooms/bedroom/how-to/how-to-choose-curtain-lengths-pub60bc03d0/",
+    "publisher": "IKEA UK",
+    "source_section": {
+      "heading": "How to measure and plan your curtain solution"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_anchors": [
+      "curtain",
+      "curtains",
+      "drape",
+      "drapes",
+      "drapery"
+    ]
+  },
+  {
+    "id": "sony-xb900n-water",
+    "title": "WH-XB900N is not waterproof",
+    "topic": "audio",
+    "text": "Sony's WH-XB900N manual explicitly states that this headset is not waterproof. Do not invent an IP rating or infer suitability for wet use from a Bluetooth or noise-canceling feature.",
+    "scope": "Only Sony WH-XB900N. Does not describe other Sony headsets, third-party earpads or protective accessories.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "WH-XB900N",
+        "XB900N"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+    "publisher": "Sony",
+    "source_section": {
+      "page_number": 104,
+      "section": "Precautions"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_focus": [
+      "water",
+      "waterproof",
+      "water-resistant",
+      "water resistant",
+      "sweat",
+      "rain",
+      "wet",
+      "moisture",
+      "splash",
+      "splashes",
+      "ipx",
+      "ip rating"
+    ],
+    "search_aliases": [
+      "rain",
+      "sweat",
+      "water-resistant",
+      "water resistant"
+    ]
+  },
+  {
+    "id": "sony-xb900n-codecs",
+    "title": "WH-XB900N documented Bluetooth playback codecs",
+    "topic": "audio",
+    "text": "Sony documents SBC, AAC, aptX, aptX HD and LDAC for WH-XB900N music playback. This list describes the headset, not an arbitrary connected TV, transmitter or phone.",
+    "scope": "Only WH-XB900N's documented playback support. The other device, connection and settings require their own evidence; no subjective sound-quality ranking is established.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "WH-XB900N",
+        "XB900N"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+    "publisher": "Sony",
+    "source_section": {
+      "page_number": 87,
+      "section": "Supported codecs"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "query_focus": [
+      "codec",
+      "codecs",
+      "bluetooth",
+      "wireless audio",
+      "sbc",
+      "aac",
+      "aptx",
+      "ldac"
+    ]
+  },
+  {
+    "id": "water-filter-standard-scopes",
+    "title": "NSF standard numbers describe different filtration claims",
+    "topic": "water_filters",
+    "text": "NSF explains that standard numbers are not quality rankings. Standard 42 concerns aesthetic reductions such as chlorine taste or odor; Standard 53 concerns health-effect contaminant reduction. Check the specific certified reduction claim, not just the number.",
+    "scope": "Does not certify any catalog filter or prove that it removes every contaminant. Refrigerator model and cartridge fit need separate evidence.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Appliances",
+      "Home_and_Kitchen",
+      "Tools_and_Home_Improvement"
+    ],
+    "version": 2,
+    "source_url": "https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems",
+    "publisher": "NSF",
+    "source_section": {
+      "heading": "NSF Standards for Water Treatment Systems",
+      "reader_line_range": [
+        24,
+        28
+      ]
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_web_reader_excerpt_verification_no_independent_review",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-02-13",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "source_freshness": "web_reader_content_origin_version_not_independently_verified",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  }
+]

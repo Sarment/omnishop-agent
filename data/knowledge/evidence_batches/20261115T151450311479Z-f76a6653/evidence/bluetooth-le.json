@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.bluetooth.com/media/le-audio/le-audio-faqs/",
+  "final_url": "https://www.bluetooth.com/media/le-audio/le-audio-faqs/",
+  "publisher": "Bluetooth SIG",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "b2cf81d2fd34f02ab93022e85f0e88fe787fa265de2f38b2be4ba51cc731b42f",
+  "located_text_sha256": "12a8f4a7e0039777a7ece01bf21e16b083c2c874af7fc4d1103f5c55b3ad3915",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Bluetooth LE Audio FAQs"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "a new core feature introduced in version 5.2",
+      "start": 819,
+      "end": 863
+    },
+    {
+      "quote": "whether an existing product is upgradable",
+      "start": 1277,
+      "end": 1318
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

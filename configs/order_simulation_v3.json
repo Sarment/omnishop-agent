@@ -1,0 +1,8 @@
+{
+  "version": "mock-store-v3",
+  "reference_at": "2026-11-06T17:00:00+00:00",
+  "return_window_days": 30,
+  "exchange_window_days": 15,
+  "excluded_domains": ["Digital_Music", "Gift_Cards", "Kindle_Store", "Magazine_Subscriptions", "Software", "Subscription_Boxes"],
+  "provenance": "synthetic_demo_policy"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "partial_capture",
+  "source_plan_sha256": "e9906f7376eacefcccc68f397535135757dc3d451dc59201df601dbdfa7ce766",
+  "capture_code_sha256": "f33aeef735c6e48ade775ae8ae6c36a3d773477b87013aa721c59123d890b43d",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 2,
+  "authorized_text_article_bodies": 1,
+  "notes_captured": 3,
+  "failed": 1,
+  "records": [
+    {
+      "id": "usb-connector-capabilities",
+      "url": "https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf",
+      "status": "captured",
+      "evidence_file": "evidence/usb-connector-capabilities.json"
+    },
+    {
+      "id": "fda-pet-adequacy",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+      "status": "captured",
+      "evidence_file": "evidence/fda-pet-adequacy.json"
+    },
+    {
+      "id": "fda-pet-moisture",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+      "status": "captured",
+      "evidence_file": "evidence/fda-pet-moisture.json"
+    },
+    {
+      "id": "ftc-care-terms",
+      "url": "https://www.ftc.gov/legal-library/browse/rules/care-labeling-textile-wearing-apparel-certain-piece-goods-text",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 404: Not Found"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

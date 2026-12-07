@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+  "final_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-17T05:30:08.183207+00:00",
+  "response_sha256": "2f1cbfd50b45bc030a8456d833d9232fb9ff5f3392375f0b26e6a53760ac88c3",
+  "located_text_sha256": "af33684a0aab7aa8e9ae6c3bcecdd753c4da435b3667251c65aff78269b61818",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Broad spectrum"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "primarily an indicator of the level of protection that product provides against UVB radiation",
+      "start": 249,
+      "end": 342
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.usb.org/usb-charger-pd",
+  "final_url": "https://www.usb.org/usb-charger-pd",
+  "publisher": "USB-IF",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "243c99aaf1aeff80f2047c4d9d87234d2d86576b17ad8ffa3078d972fa24a1c4",
+  "located_text_sha256": "3f4394c989085ddc9e9beea74cee030eb409a6328107d2ae73caef10becbec18",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "USB Charger (USB Power Delivery)"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "up to 240W of power over full featured USB Type-C® cable and connector",
+      "start": 911,
+      "end": 981
+    },
+    {
+      "quote": "headsets to negotiate for only the power they require",
+      "start": 2203,
+      "end": 2256
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

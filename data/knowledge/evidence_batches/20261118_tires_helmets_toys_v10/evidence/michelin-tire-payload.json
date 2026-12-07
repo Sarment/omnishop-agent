@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+  "final_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+  "publisher": "Michelin USA",
+  "retrieved_at": "2026-11-18T02:22:14.153810+00:00",
+  "response_sha256": "a91232b733e780f74be10cca1575d542ea4b09e3d596aa9188cf5dc4878cbab6",
+  "located_text_sha256": "d81f89ed44e6f4caebf9c4bd74ad95fcb13a5de9137a01fb7a54946a762c0f37",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Can I Switch to a Tire With a Higher Load Rating?"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "does not increase the vehicle’s maximum allowable load",
+      "start": 252,
+      "end": 306
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography",
+  "final_url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography",
+  "publisher": "Nikon",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "75832339d57d0af63a3757921fea31a83de57842c16e248824c3f921ac03df36",
+  "located_text_sha256": "1cc58befa73395e37341701f1bee5c3edb995418fcad8396f1a0542ed773fda6",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Choosing the Right Lens Filter"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "matches the diameter of your lens",
+      "start": 232,
+      "end": 265
+    },
+    {
+      "quote": "look at the front of the lens",
+      "start": 373,
+      "end": 402
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

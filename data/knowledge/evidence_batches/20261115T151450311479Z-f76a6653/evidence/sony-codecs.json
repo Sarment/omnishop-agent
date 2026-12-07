@@ -1,0 +1,24 @@
+{
+  "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+  "final_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+  "publisher": "Sony",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "76a9155c49c4b233ce1917d8478dc6429e6a40ce58e591464759bfa4c6ede8e3",
+  "located_text_sha256": "ac64c153bbaa42e44efeb1e6d2c10b8bbd944ff946e4e47611fa8c7fa6182e69",
+  "extractor": "pypdf-page-text",
+  "locator": {
+    "page_number": 87,
+    "section": "Supported codecs"
+  },
+  "pdf_pages": 127,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "SBC, AAC, aptX, aptX HD and LDAC.",
+      "start": 259,
+      "end": 292
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

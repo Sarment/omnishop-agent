@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.ikea.com/gb/en/rooms/bedroom/how-to/how-to-choose-curtain-lengths-pub60bc03d0/",
+  "final_url": "https://www.ikea.com/gb/en/rooms/bedroom/how-to/how-to-choose-curtain-lengths-pub60bc03d0/",
+  "publisher": "IKEA UK",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "afc74c309db8e10fa1cdca4ac87b70fc757a8fa801038b2625a056ea54f49d0b",
+  "located_text_sha256": "ad6d5e33fa832d2de6336793c8fd735066d55d704b75e963059b46431bc26bd2",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "How to measure and plan your curtain solution"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "Decide on ceiling-mounted or wall-mounted.",
+      "start": 217,
+      "end": 259
+    },
+    {
+      "quote": "add at least 15 cm on each side",
+      "start": 980,
+      "end": 1011
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

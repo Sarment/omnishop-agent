@@ -1,0 +1,657 @@
+{
+  "schema": "omnishop-simulated-stores-v1",
+  "simulation": true,
+  "seed": 20261120,
+  "reference_at": "2026-11-06T17:00:00+00:00",
+  "stores": [
+    {
+      "source_domain": "Cell_Phones_and_Accessories",
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "name": "Cell Phones and Accessories Demo Store"
+    },
+    {
+      "source_domain": "Electronics",
+      "store_id": "sim-store-electronics",
+      "name": "Electronics Demo Store"
+    },
+    {
+      "source_domain": "Home_and_Kitchen",
+      "store_id": "sim-store-home_and_kitchen",
+      "name": "Home and Kitchen Demo Store"
+    },
+    {
+      "source_domain": "Office_Products",
+      "store_id": "sim-store-office_products",
+      "name": "Office Products Demo Store"
+    },
+    {
+      "source_domain": "Pet_Supplies",
+      "store_id": "sim-store-pet_supplies",
+      "name": "Pet Supplies Demo Store"
+    },
+    {
+      "source_domain": "Sports_and_Outdoors",
+      "store_id": "sim-store-sports_and_outdoors",
+      "name": "Sports and Outdoors Demo Store"
+    }
+  ],
+  "listings": [
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B06XTWVD3Y",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07Q36HW8R",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07J42NVB6",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07RRN33KH",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01I3AMLT6",
+      "first_listed_at": "2026-08-09T22:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00MJ87Q6C",
+      "first_listed_at": "2026-08-12T14:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B09NNFDPLL",
+      "first_listed_at": "2026-10-03T04:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B099324XX4",
+      "first_listed_at": "2026-10-23T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01HE3V7UW",
+      "first_listed_at": "2026-10-04T15:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01F72EWC2",
+      "first_listed_at": "2026-09-25T08:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07VN87GQ7",
+      "first_listed_at": "2026-10-01T02:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B08VHHG4MS",
+      "first_listed_at": "2026-10-05T21:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07ZJ55XLJ",
+      "first_listed_at": "2026-10-24T13:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B09BDVXHTS",
+      "first_listed_at": "2026-09-13T02:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B08SLY89DR",
+      "first_listed_at": "2026-08-19T09:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B0185E33ZQ",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B074T1MP6V",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B01N0I6084",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B003OAL1AG",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B08HMV1NNG",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B008CFSRE6",
+      "first_listed_at": "2026-09-06T08:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B06XZMSP42",
+      "first_listed_at": "2026-10-08T15:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B00005QCO1",
+      "first_listed_at": "2026-09-28T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B07XQ7D2ZC",
+      "first_listed_at": "2026-08-22T09:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B0765RQYVR",
+      "first_listed_at": "2026-10-11T08:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B07M99GWQT",
+      "first_listed_at": "2026-09-02T18:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B01G9ZBIJQ",
+      "first_listed_at": "2026-09-12T06:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B08BF75SZR",
+      "first_listed_at": "2026-08-25T15:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B00BWV50MY",
+      "first_listed_at": "2026-09-30T07:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B08CBJGHK7",
+      "first_listed_at": "2026-09-27T19:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B01GRUQHPI",
+      "first_listed_at": "2026-08-19T03:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-electronics",
+      "product_id": "B07HMGC357",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B083P61M5B",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B08V8VWV4Q",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B004SOZ09A",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B0076VICRO",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B07B2HT43G",
+      "first_listed_at": "2026-09-25T18:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B0C616QR8S",
+      "first_listed_at": "2026-10-11T03:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B0B65JK5HX",
+      "first_listed_at": "2026-08-10T07:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B08LVMFXPT",
+      "first_listed_at": "2026-09-17T03:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B07NBCBBBW",
+      "first_listed_at": "2026-08-15T04:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B0948BDMG5",
+      "first_listed_at": "2026-08-13T12:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B07QTGGHYR",
+      "first_listed_at": "2026-09-19T02:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B012AJTLSK",
+      "first_listed_at": "2026-10-07T23:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B007TNFTVG",
+      "first_listed_at": "2026-08-29T04:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B082R21XY2",
+      "first_listed_at": "2026-10-09T03:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B07C7VT4LX",
+      "first_listed_at": "2026-09-23T01:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-home_and_kitchen",
+      "product_id": "B00IYSC5D0",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B004QRT0PE",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B00YR9B4W8",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B09BQDM36V",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B0148LNEWC",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B09S5JVV6F",
+      "first_listed_at": "2026-10-24T19:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B0719372JR",
+      "first_listed_at": "2026-10-06T03:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B092HMHGPQ",
+      "first_listed_at": "2026-09-29T01:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B07D6V4R72",
+      "first_listed_at": "2026-09-25T20:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B075JJH6ST",
+      "first_listed_at": "2026-08-30T08:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B0BHQYXRPW",
+      "first_listed_at": "2026-09-08T12:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B0776T8G5G",
+      "first_listed_at": "2026-09-27T06:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B08T7DCMQH",
+      "first_listed_at": "2026-09-26T22:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B01B58CCMY",
+      "first_listed_at": "2026-10-02T06:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B08ZNHTSP4",
+      "first_listed_at": "2026-09-01T22:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B09C5PRK74",
+      "first_listed_at": "2026-10-06T06:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-office_products",
+      "product_id": "B07SYW4NND",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B09BL6HX87",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B092W2RMV4",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B0915LZ9VZ",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B08GKNJ476",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B08WYSQVKP",
+      "first_listed_at": "2026-10-28T02:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B00JJOURBU",
+      "first_listed_at": "2026-08-12T13:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B07XYXVKBH",
+      "first_listed_at": "2026-08-24T19:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B01KHH7HHO",
+      "first_listed_at": "2026-09-26T15:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B0B635DHJ1",
+      "first_listed_at": "2026-10-07T18:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B07HK6GW2Y",
+      "first_listed_at": "2026-09-07T23:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B075PHLGK5",
+      "first_listed_at": "2026-09-11T05:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B01LX6VRKT",
+      "first_listed_at": "2026-08-14T01:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B09XKVK8GQ",
+      "first_listed_at": "2026-10-22T09:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B0C8NLLXNC",
+      "first_listed_at": "2026-08-31T05:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B00KR27H7A",
+      "first_listed_at": "2026-09-05T15:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-pet_supplies",
+      "product_id": "B09FGP6VX9",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B01L5YD5WO",
+      "first_listed_at": "2026-11-05T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B087VVX3GF",
+      "first_listed_at": "2026-11-04T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B00V0IT08E",
+      "first_listed_at": "2026-11-03T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B00PHA41H6",
+      "first_listed_at": "2026-11-02T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B0BDQKDNT6",
+      "first_listed_at": "2026-10-17T00:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B01CBHL2W4",
+      "first_listed_at": "2026-10-26T07:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B002MPV3XO",
+      "first_listed_at": "2026-10-04T21:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B08D5FLYPW",
+      "first_listed_at": "2026-10-08T08:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B01ERNUS16",
+      "first_listed_at": "2026-09-25T00:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B00LDYNYZU",
+      "first_listed_at": "2026-10-02T16:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B012EVS48C",
+      "first_listed_at": "2026-09-29T04:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B0945NQ9SN",
+      "first_listed_at": "2026-08-29T19:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B000ZKCL5C",
+      "first_listed_at": "2026-08-18T21:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B08XM3MCHR",
+      "first_listed_at": "2026-08-17T19:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B07BJN1FYX",
+      "first_listed_at": "2026-08-20T16:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-sports_and_outdoors",
+      "product_id": "B098Y8S4BK",
+      "first_listed_at": "2026-11-08T17:00:00+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B000YGF2K8",
+      "first_listed_at": "2020-10-03T21:09:31+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B0062XPOR8",
+      "first_listed_at": "2021-01-24T02:39:19+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B009SEF0BS",
+      "first_listed_at": "2019-10-18T22:20:12+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00DBR96J0",
+      "first_listed_at": "2022-05-09T16:13:02+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00DMN3B6W",
+      "first_listed_at": "2020-12-31T02:02:22+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00GS38W5S",
+      "first_listed_at": "2022-11-13T23:13:25+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00INDVWW6",
+      "first_listed_at": "2021-03-26T03:39:10+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00IWBJQQI",
+      "first_listed_at": "2021-03-21T01:13:03+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00NAD43R0",
+      "first_listed_at": "2021-05-04T23:03:23+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00OM729VA",
+      "first_listed_at": "2020-12-19T23:28:02+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00PYSKCBU",
+      "first_listed_at": "2021-04-26T16:57:13+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00TXRFBVO",
+      "first_listed_at": "2021-10-12T03:28:54+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00UAQ81NC",
+      "first_listed_at": "2022-07-01T00:27:50+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00UAXGCHW",
+      "first_listed_at": "2020-02-18T23:59:30+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B00WUKJNLK",
+      "first_listed_at": "2021-11-18T02:38:23+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B019JJDS9C",
+      "first_listed_at": "2020-10-29T23:38:45+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01C34IJNA",
+      "first_listed_at": "2021-12-10T23:08:35+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01CAU0L0Q",
+      "first_listed_at": "2021-03-28T01:34:53+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01DM3KUI8",
+      "first_listed_at": "2021-05-21T14:51:33+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01M67HKSN",
+      "first_listed_at": "2021-03-24T03:53:28+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01MEBTL6S",
+      "first_listed_at": "2021-12-23T00:51:08+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B01NARDR5P",
+      "first_listed_at": "2020-06-26T19:41:12+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B072NBBMKD",
+      "first_listed_at": "2020-06-24T17:48:25+00:00"
+    },
+    {
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "product_id": "B07487VJVV",
+      "first_listed_at": "2020-10-07T22:34:42+00:00"
+    }
+  ],
+  "follows": [
+    {
+      "user_id": "MOCK-V3-USER-0006",
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "followed_at": "2026-06-03T17:00:00+00:00"
+    },
+    {
+      "user_id": "MOCK-V3-USER-0006",
+      "store_id": "sim-store-sports_and_outdoors",
+      "followed_at": "2026-01-19T17:00:00+00:00"
+    },
+    {
+      "user_id": "MOCK-V3-USER-0008",
+      "store_id": "sim-store-cell_phones_and_accessories",
+      "followed_at": "2026-01-25T17:00:00+00:00"
+    }
+  ]
+}

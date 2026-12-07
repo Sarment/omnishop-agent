@@ -1,0 +1,34 @@
+{
+  "source_url": "https://docs.audio-technica.com/eu/Cartridges_Glossary_EN.pdf",
+  "final_url": "https://docs.audio-technica.com/eu/Cartridges_Glossary_EN.pdf",
+  "publisher": "Audio-Technica",
+  "retrieved_at": "2026-11-17T05:36:37.346267+00:00",
+  "response_sha256": "7143eead931760086ab140a5f382258b2a722a3e13fdf1e9339b42c3e6611670",
+  "located_text_sha256": "853115a073372ec2aef66fa2b130225c996ed044bab1532990e17e1a9bb78c69",
+  "extractor": "pypdf-page-text",
+  "locator": {
+    "page_number": 1,
+    "section": "33rpm / 45rpm / 78rpm glossary entries"
+  },
+  "pdf_pages": 4,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "speed of 33 1/3 rpm",
+      "start": 173,
+      "end": 192
+    },
+    {
+      "quote": "speed of 45rpm",
+      "start": 319,
+      "end": 333
+    },
+    {
+      "quote": "speed of 78rpm",
+      "start": 475,
+      "end": 489
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

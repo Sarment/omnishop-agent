@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.energystar.gov/products/air_cleaners",
+  "final_url": "https://www.energystar.gov/products/air_cleaners",
+  "publisher": "ENERGY STAR",
+  "retrieved_at": "2026-11-16T04:33:04.671164+00:00",
+  "response_sha256": "9dfe0cb2e43ac150f18ab34a8f2802ff75e231ef23db2b0a0cfd405acaba0d18",
+  "located_text_sha256": "6bc49260c3c2eca5e1597b424abc4ed8093f516431f4d529485e705490826bfb",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "BUYING GUIDANCE"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "Clean Air Delivery Rate (CADR) measures how quickly a unit delivers filtered air",
+      "start": 1485,
+      "end": 1565
+    },
+    {
+      "quote": "an 8-foot ceiling",
+      "start": 1135,
+      "end": 1152
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

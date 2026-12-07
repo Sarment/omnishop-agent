@@ -1,0 +1,44 @@
+{
+  "status": "partial_capture",
+  "source_plan_sha256": "53663c7d6c5c878f108e7902a2f9ddec8248569076ec7cb273e8c029c59d35eb",
+  "capture_code_sha256": "b4a0d1f0fcbe767a5aa9e880e481499a6fab6b72e59c1cb6bd324df629f921a7",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 1,
+  "authorized_text_article_bodies": 0,
+  "notes_captured": 1,
+  "failed": 3,
+  "records": [
+    {
+      "id": "nhtsa-tire-size",
+      "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "nhtsa-tire-pressure",
+      "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "cpsc-toy-age",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Toys",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "epa-sprinkler-pressure",
+      "url": "https://www.epa.gov/watersense/spray-sprinkler-bodies",
+      "status": "captured",
+      "evidence_file": "evidence/epa-sprinkler-pressure.json"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

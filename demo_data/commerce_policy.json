@@ -1,0 +1,9 @@
+{
+  "version": "mock-commerce-v1",
+  "reference_at": "2026-11-06T17:00:00+00:00",
+  "return_window_days": 30,
+  "exchange_window_days": 15,
+  "price_protection": {"window_days": 7, "max_quote_age_hours": 48},
+  "excluded_domains": ["Digital_Music", "Gift_Cards", "Kindle_Store", "Magazine_Subscriptions", "Software", "Subscription_Boxes"],
+  "provenance": "synthetic_demo_policy"
+}

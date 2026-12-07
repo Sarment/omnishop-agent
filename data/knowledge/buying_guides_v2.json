@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "ipad-air2-model",
+    "title": "Identify iPad Air 2 model codes",
+    "topic": "tablet_accessories",
+    "text": "Apple maps A1566 to iPad Air 2 and A1567 to its cellular variant. Identify the tablet generation from its model code before evaluating an accessory.",
+    "scope": "Device identification only. This source does not certify any third-party case, kickstand, strap or selected sales variant.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "A1566",
+        "A1567",
+        "iPad Air 2"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://support.apple.com/en-us/108043",
+    "publisher": "Apple",
+    "source_section": {
+      "heading": "iPad Air 2"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/apple-air2.json",
+      "sha256": "38f55c6251e10620e106fe93b3b171ec07a05b2be8f88fbb1d1c6b3978568a6d"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "usb-pd-capability",
+    "title": "USB Power Delivery capability is not a charger rating",
+    "topic": "charging",
+    "text": "USB-IF describes a 240 W ceiling for USB PD 3.1 with specified Type-C connectivity and power negotiation for device needs. A standard's ceiling does not establish the wattage of a particular charger, cable and device combination.",
+    "scope": "Protocol-level explanation, not certification or testing of a particular charger, cable, port or device. Verify all components separately.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.usb.org/usb-charger-pd",
+    "publisher": "USB-IF",
+    "source_section": {
+      "heading": "USB Charger (USB Power Delivery)"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/usb-pd.json",
+      "sha256": "6443d3a04d52818b9744eda5ed713342dca5372955d45020119232ab8d48fb78"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "bulb-lumens-watts",
+    "title": "Use lumens to compare light bulb brightness",
+    "topic": "lighting",
+    "text": "ENERGY STAR recommends choosing the needed light output in lumens before comparing electricity use through wattage. A wattage number alone is insufficient to rank brightness across bulb technologies.",
+    "scope": "General bulb selection. Does not establish the output, efficiency, socket fit, dimmer support or measured performance of a particular catalog lamp.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.energystar.gov/products/learn-about-brightness",
+    "publisher": "ENERGY STAR",
+    "source_section": {
+      "heading": "Learn About Brightness"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/energy-brightness.json",
+      "sha256": "7226ef3be910f50cc093ef2243c8ed17ff71b77effda9ac9123496058aeb1196"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "bluetooth-le-audio-requirements",
+    "title": "Bluetooth version alone does not verify LE Audio support",
+    "topic": "audio",
+    "text": "The Bluetooth SIG FAQ connects LE Audio to features introduced in Core 5.2 and directs users to manufacturers about upgrading existing products. A version number by itself is not product-specific evidence of LE Audio implementation or upgrade availability.",
+    "scope": "Protocol and upgrade-checking guidance. Does not guarantee LE Audio, Auracast, codec support or TV compatibility for an unspecified product.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.bluetooth.com/media/le-audio/le-audio-faqs/",
+    "publisher": "Bluetooth SIG",
+    "source_section": {
+      "heading": "Bluetooth LE Audio FAQs"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/bluetooth-le.json",
+      "sha256": "f6f9e1e43229e1b4fe696deec4077a785865dbaca0a1e41cf6f28eb077b71314"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "lens-filter-diameter",
+    "title": "Find lens filter diameter from the lens or manual",
+    "topic": "camera_accessories",
+    "text": "Nikon advises matching filter diameter and checking the size shown on the lens or its manual. Use the intended attachment's actual size evidence rather than treating a focal-length number as its fit specification.",
+    "scope": "Filter sizing guidance. Does not certify a particular lens cap's shape, latch, thread or fit; those require the product's own evidence.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "version": 2,
+    "source_url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography",
+    "publisher": "Nikon",
+    "source_section": {
+      "heading": "Choosing the Right Lens Filter"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/nikon-filters.json",
+      "sha256": "30cc661243aba4f7cfbd3b4c8de9776962b4e5dd38c6396b3919c3399ed0547e"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "nib-small-writing",
+    "title": "Finer nibs are a qualitative option for small handwriting",
+    "topic": "writing",
+    "text": "LAMY recommends considering a finer nib for smaller handwriting. This is qualitative manufacturer advice, not a numerical calibration of nib grades across brands.",
+    "scope": "LAMY guidance only. Does not prove a universal EF/F millimeter width, identify a pencil lead size as a nib width, or establish cartridge compatibility.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "LAMY"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://www.lamy.com/en-ck/lamy-fountain-pen-nib-guide",
+    "publisher": "LAMY",
+    "source_section": {
+      "heading": "What do I have to consider when buying a nib for a fountain pen?"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/lamy-writing.json",
+      "sha256": "471ee60df9d8b81d76a17bc9664a9ef3b800032bddb2aa7b6c173a956ffc9704"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "curtain-mounting-measurement",
+    "title": "Window opening width is not automatically the required curtain rod span",
+    "topic": "window_treatments",
+    "text": "IKEA's measurement guide distinguishes mounting choices and recommends extra side coverage for fabric curtains. Ask how the rod will be mounted and what span it must cover before turning a window-opening width into a strict rod-length requirement.",
+    "scope": "IKEA planning guidance, not a universal installation rule or load rating. Check mounting hardware, wall space and the exact rod's range independently.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "IKEA"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://www.ikea.com/gb/en/rooms/bedroom/how-to/how-to-choose-curtain-lengths-pub60bc03d0/",
+    "publisher": "IKEA UK",
+    "source_section": {
+      "heading": "How to measure and plan your curtain solution"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/ikea-measurement.json",
+      "sha256": "1d6bc0d48a6d9581f04abaa438826d453bd73c156ee187f5b8a25cb4de597e5d"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "sony-xb900n-water",
+    "title": "WH-XB900N is not waterproof",
+    "topic": "audio",
+    "text": "Sony's WH-XB900N manual explicitly states that this headset is not waterproof. Do not invent an IP rating or infer suitability for wet use from a Bluetooth or noise-canceling feature.",
+    "scope": "Only Sony WH-XB900N. Does not describe other Sony headsets, third-party earpads or protective accessories.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "WH-XB900N",
+        "XB900N"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+    "publisher": "Sony",
+    "source_section": {
+      "page_number": 104,
+      "section": "Precautions"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/sony-water.json",
+      "sha256": "fa3d0b51a7e1fb973ca6b4dfe2f379a352036bd2722b519c93a2c881e14b30e8"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "sony-xb900n-codecs",
+    "title": "WH-XB900N documented Bluetooth playback codecs",
+    "topic": "audio",
+    "text": "Sony documents SBC, AAC, aptX, aptX HD and LDAC for WH-XB900N music playback. This list describes the headset, not an arbitrary connected TV, transmitter or phone.",
+    "scope": "Only WH-XB900N's documented playback support. The other device, connection and settings require their own evidence; no subjective sound-quality ranking is established.",
+    "applicability": {
+      "kind": "exact_model",
+      "entities": [
+        "WH-XB900N",
+        "XB900N"
+      ]
+    },
+    "version": 2,
+    "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+    "publisher": "Sony",
+    "source_section": {
+      "page_number": 87,
+      "section": "Supported codecs"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T151450311479Z-f76a6653/evidence/sony-codecs.json",
+      "sha256": "891741ebd120cdf9cccb4731971ccbf18ed6e9baed12db1cc773c671dbe0c77f"
+    },
+    "source_capture_report": "evidence_batches/20261115T151450311479Z-f76a6653/capture_report.json"
+  },
+  {
+    "id": "water-filter-standard-scopes",
+    "title": "NSF standard numbers describe different filtration claims",
+    "topic": "water_filters",
+    "text": "NSF explains that standard numbers are not quality rankings. Standard 42 concerns aesthetic reductions such as chlorine taste or odor; Standard 53 concerns health-effect contaminant reduction. Check the specific certified reduction claim, not just the number.",
+    "scope": "Does not certify any catalog filter or prove that it removes every contaminant. Refrigerator model and cartridge fit need separate evidence.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Appliances",
+      "Home_and_Kitchen",
+      "Tools_and_Home_Improvement"
+    ],
+    "version": 2,
+    "source_url": "https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems",
+    "publisher": "NSF",
+    "source_section": {
+      "heading": "NSF Standards for Water Treatment Systems",
+      "reader_line_range": [
+        24,
+        28
+      ]
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_web_reader_excerpt_verification_no_independent_review",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-02-13",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T152859098416Z-00bf0dbc/evidence/nsf-filter-scopes.json",
+      "sha256": "20dd064cf18f69e2b615df2c53a29679a8a753f80122c2fd662f24986faf36da"
+    },
+    "source_freshness": "web_reader_content_origin_version_not_independently_verified",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  },
+  {
+    "id": "chair-fit-support",
+    "title": "Evaluate chair fit through support and actual adjustability",
+    "topic": "ergonomic_furniture",
+    "text": "OSHA advises lumbar support, a seat height allowing feet to rest flat or on a footrest, arm support that permits relaxed shoulders, and a stable five-leg base. Evaluate how a chair fits its user rather than treating an ergonomic label as a measurement.",
+    "scope": "Workstation setup guidance, not treatment advice or proof that a particular chair fits a person or cures pain. Actual dimensions and adjustments require listing evidence.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Office_Products",
+      "Home_and_Kitchen"
+    ],
+    "version": 2,
+    "source_url": "https://www.osha.gov/etools/computer-workstations/components/chairs",
+    "publisher": "OSHA",
+    "source_section": {
+      "heading": "Chair Quick Tips",
+      "reader_line_range": [
+        55,
+        60
+      ]
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_web_reader_excerpt_verification_no_independent_review",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-02-13",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T152859098416Z-00bf0dbc/evidence/osha-chair-fit.json",
+      "sha256": "7865c79b93ad2570a8751fa498c4bee0ed5b31ac412f0eea11841af707af615a"
+    },
+    "source_freshness": "web_reader_content_origin_version_not_independently_verified",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  },
+  {
+    "id": "comparable-item-total-cost",
+    "title": "Compare the same product variant and disclose missing total costs",
+    "topic": "shopping_comparison",
+    "text": "FTC comparison guidance calls for manufacturer or model identity, size or color details, and total costs including delivery and taxes. Read deal conditions and item condition. If catalog data only contains one snapshot price, describe missing costs instead of declaring the cheapest complete offer.",
+    "scope": "General comparison workflow. Not a merchant return policy, historical-price feed, current inventory source or guarantee of legal rights in any jurisdiction.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "cross_category"
+    ],
+    "version": 2,
+    "source_url": "https://consumer.ftc.gov/articles/online-shopping",
+    "publisher": "FTC",
+    "source_section": {
+      "heading": "Comparison Shopping",
+      "reader_line_range": [
+        19,
+        28
+      ]
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_web_reader_excerpt_verification_no_independent_review",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-02-13",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T152859098416Z-00bf0dbc/evidence/ftc-comparison.json",
+      "sha256": "d20b29898238115a83c5fdfd37ad57cf1b33465c00ef93b0b235b9248c75aa77"
+    },
+    "source_freshness": "web_reader_content_origin_version_not_independently_verified",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  },
+  {
+    "id": "infant-sleep-bedding-boundary",
+    "title": "Separate infant sleep bedding from decorative or supervised-use products",
+    "topic": "infant_sleep",
+    "text": "CPSC sleep-space guidance calls for a bare sleep space with a fitted sheet and warns against adding pillows or blankets. Do not recommend decorative bedding as an infant sleep-space accessory merely because a set is marketed for babies.",
+    "scope": "Infant sleep-space guidance only; not a certification of a specific product, live recall check or instructions for unrelated supervised uses. Verify the intended use and current product information.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Baby_Products"
+    ],
+    "version": 2,
+    "source_url": "https://www.cpsc.gov/SafeSleep",
+    "publisher": "CPSC",
+    "source_section": {
+      "heading": "Remember CPSC’s \"dos and don’ts\" for baby sleep spaces",
+      "reader_line_range": [
+        32,
+        48
+      ]
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_web_reader_excerpt_verification_no_independent_review",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2026-12-15",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T152859098416Z-00bf0dbc/evidence/cpsc-infant-sleep.json",
+      "sha256": "91c41202cbdc94f16f81b55e31ebfce6122d8bf69302515b91e2b618c6e14934"
+    },
+    "source_freshness": "web_reader_content_origin_version_not_independently_verified",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt"
+  },
+  {
+    "id": "air-cleaner-cadr-room",
+    "title": "Compare air cleaner CADR with room size and ceiling height",
+    "topic": "air_quality",
+    "text": "ENERGY STAR uses CADR to describe filtered-air delivery and advises choosing for the room area. Its room-size chart assumes an eight-foot ceiling; a higher ceiling may require higher CADR. Power consumption alone does not establish cleaning performance.",
+    "scope": "Particle-removal sizing guidance, not a guarantee of gas removal, medical benefit or actual performance of a catalog model. Verify rated CADR and measurement units.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Home_and_Kitchen",
+      "Appliances",
+      "Health_and_Household"
+    ],
+    "version": 2,
+    "source_url": "https://www.energystar.gov/products/air_cleaners",
+    "publisher": "ENERGY STAR",
+    "source_section": {
+      "heading": "BUYING GUIDANCE"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261116T_revalidate_v3/evidence/energy-air-cleaners.json",
+      "sha256": "7bb57149d4b9ebb326ab320091286f1ab3ef4a69bdc60d63e1d2972ce5a83325"
+    },
+    "source_capture_report": "evidence_batches/20261116T_revalidate_v3/capture_report.json"
+  },
+  {
+    "id": "nutrition-serving-basis",
+    "title": "Distinguish per-serving nutrition from per-package totals",
+    "topic": "food_labels",
+    "text": "FDA advises reading serving size and servings per container. Nutrition figures usually describe one serving, although some labels also show package totals. Establish which basis is shown before multiplying or comparing packages.",
+    "scope": "US Nutrition Facts label interpretation only. Does not establish ingredients, allergen suitability, dietary treatment or a catalog food label that was not provided.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Grocery_and_Gourmet_Food"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "Start with Serving Information"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261116T_revalidate_v3/evidence/fda-serving-size.json",
+      "sha256": "bc3dabb6da3c6faa77131bdb353bcbb3bbecafa532d2f7209cceb2eb98dee97a"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261115T152859098416Z-00bf0dbc/fda-serving-size-body.json",
+      "sha256": "fa0752430316440e256e75e53e7ae58631deba7d2d6d67c34593e5aaca0bef1b"
+    },
+    "source_capture_report": "evidence_batches/20261116T_revalidate_v3/capture_report.json"
+  },
+  {
+    "id": "usb-c-shape-versus-features",
+    "title": "USB-C connector shape does not specify data, power or display capability",
+    "topic": "device_connectivity",
+    "text": "USB-IF distinguishes the connector from USB protocols and Power Delivery. A USB 2.0 Type-C cable can support charging while lacking USB 3.2, USB4 and Alternate Mode. Verify the required data rate, power and display features separately on the port, cable and connected device.",
+    "scope": "Connector terminology and capability-checking guidance, not certification of a particular cable or guarantee that a USB-C monitor connection works.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Electronics",
+      "Cell_Phones_and_Accessories",
+      "Video_Games"
+    ],
+    "version": 2,
+    "source_url": "https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf",
+    "publisher": "USB-IF",
+    "source_section": {
+      "page_number": 3,
+      "section": "USB Type-C Technology and Product Key Messages"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T153559965508Z-056ab11b/evidence/usb-connector-capabilities.json",
+      "sha256": "457f6ad5a7ca6677c2897171ff62691f08a83abde4b7568a5e5744618a0d25a9"
+    },
+    "source_capture_report": "evidence_batches/20261115T153559965508Z-056ab11b/capture_report.json"
+  },
+  {
+    "id": "pet-food-adequacy-stage",
+    "title": "Read pet food nutritional adequacy and life-stage statements",
+    "topic": "pet_food_labels",
+    "text": "FDA distinguishes complete-and-balanced diets from treats and supplements. Check the nutritional adequacy statement and intended species and life stage. A treat, ingredient name or marketing seal alone does not establish suitability as the sole diet.",
+    "scope": "US dog/cat food label interpretation. Does not prescribe a diet, prove a catalog product has the statement, or establish suitability for a medical condition.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Pet_Supplies"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "“Complete and Balanced” Pet Food"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T153559965508Z-056ab11b/evidence/fda-pet-adequacy.json",
+      "sha256": "ca2a0c53cb37ade04acd70b243783b62b82f2b2beb35a5dec40c4570cc585778"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261115T153559965508Z-056ab11b/evidence/fda-pet-adequacy-body.json",
+      "sha256": "5386cf256f1b779a697051d623c8b55f9567c30f09888c53b3a51273ac1b20e1"
+    },
+    "source_capture_report": "evidence_batches/20261115T153559965508Z-056ab11b/capture_report.json"
+  },
+  {
+    "id": "pet-food-moisture-comparison",
+    "title": "Compare wet and dry pet food using the same moisture basis",
+    "topic": "pet_food_labels",
+    "text": "FDA explains that guaranteed analyses use an as-fed basis. When moisture differs substantially, convert a nutrient percentage to dry matter by dividing it by 100 minus moisture percentage, then multiplying by 100. Keep the original units and distinguish minimum guarantees from measured values.",
+    "scope": "Label-comparison method, not a nutritional-quality ranking or feeding prescription. Both nutrient and moisture values are required; higher protein alone does not establish a better diet.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Pet_Supplies"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "Comparing Pet Food Products"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-15",
+    "review_due": "2027-05-14",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261115T153559965508Z-056ab11b/evidence/fda-pet-moisture.json",
+      "sha256": "26d62b0b57d7b25c5ad4c18c9fafc01eb68c2cb6dae35c18170dedcee6411f16"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261115T153559965508Z-056ab11b/evidence/fda-pet-adequacy-body.json",
+      "sha256": "5386cf256f1b779a697051d623c8b55f9567c30f09888c53b3a51273ac1b20e1"
+    },
+    "source_capture_report": "evidence_batches/20261115T153559965508Z-056ab11b/capture_report.json"
+  },
+  {
+    "id": "textile-care-temperature",
+    "title": "A care-label washing temperature is a maximum, not permission for every process",
+    "topic": "textile_care",
+    "text": "GINETEX explains that the number in the washing tub gives the maximum temperature. Keep mechanical-treatment and drying instructions separate, and read the actual article label rather than assuming that a generic fiber name establishes its safe treatment.",
+    "scope": "Textual explanation of the cited care guide; no symbol images are reproduced and no trademark license is claimed. It does not establish the missing care label of a particular garment or home textile.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Amazon_Fashion",
+      "Clothing_Shoes_and_Jewelry",
+      "Arts_Crafts_and_Sewing",
+      "Home_and_Kitchen"
+    ],
+    "version": 2,
+    "source_url": "https://www.ginetex.net/userfiles/files/Table_of_textile_care_symbols_en.pdf",
+    "publisher": "GINETEX",
+    "source_section": {
+      "page_number": 2,
+      "section": "Washing and general remarks"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-16",
+    "review_due": "2027-05-15",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261116T024713801429Z-06d28b2f/evidence/ginetex-wash-temperature.json",
+      "sha256": "9b17ac62bd6703d820142716adca000f83f853aeb44d058c711abc64f6240d4c"
+    },
+    "source_capture_report": "evidence_batches/20261116T024713801429Z-06d28b2f/capture_report.json"
+  },
+  {
+    "id": "sunscreen-spf-broad-spectrum",
+    "title": "SPF and broad spectrum describe different sunscreen label properties",
+    "topic": "sunscreen_labels",
+    "text": "FDA explains that SPF primarily indicates UVB sunburn protection, while a broad-spectrum label also concerns UVA protection. Check both label properties; a larger SPF number alone does not establish the broader protection claim of an unspecified listing.",
+    "scope": "US sunscreen label interpretation only. Not a personal sun-exposure plan, medical advice, ingredient approval list or proof of a catalog product label, testing or performance.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "All_Beauty",
+      "Beauty_and_Personal_Care",
+      "Health_and_Personal_Care",
+      "Health_and_Household"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "Broad spectrum"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-sunscreen-spf.json",
+      "sha256": "1359b90602e6f4a412a6ecca95485b94ce565329009d1cd742f15c992c2841a8"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-sunscreen-spf-body.json",
+      "sha256": "f20b305a9a48eaa825fb3b71f23326a29529cf49ef00dd36b90ea62209286bc2"
+    },
+    "source_capture_report": "evidence_batches/20261117_beauty_v6/capture_report.json"
+  },
+  {
+    "id": "sunscreen-water-resistance-label",
+    "title": "Water-resistant sunscreen has a stated test duration, not unlimited waterproof protection",
+    "topic": "sunscreen_labels",
+    "text": "FDA distinguishes water resistance from waterproof claims and describes labels stating 40 or 80 minutes of effectiveness while swimming or sweating. Read the actual product duration and reapplication directions instead of inferring unlimited protection from marketing wording.",
+    "scope": "US label-reading guidance only. Does not verify any catalog sunscreen, prescribe individual application, infer a duration missing from the label or guarantee protection for a particular activity.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "All_Beauty",
+      "Beauty_and_Personal_Care",
+      "Health_and_Personal_Care",
+      "Health_and_Household"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "Is sunscreen waterproof?"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-sunscreen-water.json",
+      "sha256": "8dade32830ce0aa0cc297e2322d1cf5722c11f4ad932ba131ab46b3e1a5586cb"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-sunscreen-spf-body.json",
+      "sha256": "f20b305a9a48eaa825fb3b71f23326a29529cf49ef00dd36b90ea62209286bc2"
+    },
+    "source_capture_report": "evidence_batches/20261117_beauty_v6/capture_report.json"
+  },
+  {
+    "id": "cosmetic-sensitive-skin-claims",
+    "title": "Sensitive-skin and hypoallergenic claims are not an individual allergy guarantee",
+    "topic": "cosmetic_labels",
+    "text": "FDA notes that US cosmetic terms such as hypoallergenic, fragrance-free and for sensitive skin lack a federal standard or definition. Read the ingredient panel; a generic fragrance or perfume declaration may not identify each component. Marketing wording alone cannot establish that a particular consumer will tolerate the product.",
+    "scope": "US cosmetic label interpretation only, not a legal compliance opinion, diagnosis, patch-test protocol or guarantee that an ingredient or product is safe for an individual. Missing catalog ingredients remain unknown.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "All_Beauty",
+      "Beauty_and_Personal_Care",
+      "Health_and_Personal_Care",
+      "Health_and_Household"
+    ],
+    "version": 2,
+    "source_url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+    "publisher": "FDA",
+    "source_section": {
+      "heading": "What Consumers Can Do"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-cosmetic-claims.json",
+      "sha256": "996652922811a2efab181391a653c0d82ae7281aebc045b464760f89627250ab"
+    },
+    "body_documents": {
+      "file": "evidence_batches/20261117_beauty_v6/evidence/fda-cosmetic-claims-body.json",
+      "sha256": "2037118f1a5342be43fe0f7517bf41f4303c8cfc822b4df550845638e4460680"
+    },
+    "source_capture_report": "evidence_batches/20261117_beauty_v6/capture_report.json"
+  },
+  {
+    "id": "book-edition-format-identity",
+    "title": "Match book format and edition before treating two listings as equivalent",
+    "topic": "book_formats",
+    "text": "The International ISBN Agency distinguishes formats such as hardback and paperback and says substantial revisions require a new ISBN. Match the requested edition and format before comparing offers; an identical title alone does not establish an equivalent product.",
+    "scope": "Bibliographic identity guidance only; does not prove an Amazon ASIN contains a verified ISBN, that a listing is authentic, or that two prices buy the same edition and format.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Books"
+    ],
+    "version": 2,
+    "source_url": "https://www.isbn-international.org/node/88",
+    "publisher": "International ISBN Agency",
+    "source_section": {
+      "heading": "ISBN assignment"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_media_software_v7/evidence/isbn-format-edition.json",
+      "sha256": "f998ab651d4ab8c540a230896b13e6f9d17b57eb8aaffffc67e478d747a72398"
+    },
+    "source_capture_report": "evidence_batches/20261117_media_software_v7/capture_report.json"
+  },
+  {
+    "id": "ebook-device-usage-constraints",
+    "title": "Ebook format, required reader and usage constraints are separate checks",
+    "topic": "ebook_formats",
+    "text": "The ISBN Agency treats required reader software or devices and differing usage constraints as possible distinctions between ebook products even when editorial content is the same. Ask which reader or app the user uses, and verify the offered format and usage terms; an ISBN does not itself establish ownership rights.",
+    "scope": "Digital publication identity only. Not a promise that any catalog ebook opens on Kindle or another reader, not a DRM-removal instruction, and not a current platform entitlement or lending policy.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Books",
+      "Kindle_Store"
+    ],
+    "version": 2,
+    "source_url": "https://www.isbn-international.org/node/26",
+    "publisher": "International ISBN Agency",
+    "source_section": {
+      "heading": "Guidelines for assignment to e-books"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_media_software_v7/evidence/isbn-ebook-constraints.json",
+      "sha256": "81aa5853e01b7f1f5c10233f0b18094f0e9d7437bdab0019d077d39fbd2a8bec"
+    },
+    "source_capture_report": "evidence_batches/20261117_media_software_v7/capture_report.json"
+  },
+  {
+    "id": "vinyl-record-playback-speed",
+    "title": "Check the record playback speed against the turntable capability",
+    "topic": "recorded_media",
+    "text": "Audio-Technica describes 33 1/3, 45 and 78 RPM as distinct playback speeds and qualifies common associations with record sizes. Check the speed stated for the actual record and the supported speeds of the actual player rather than assuming every disc of a given diameter is interchangeable.",
+    "scope": "Playback-speed terminology, not a guarantee of stylus, cartridge, material or exact player compatibility. Does not establish the speed of a catalog record when that specification is missing.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "CDs_and_Vinyl",
+      "Musical_Instruments",
+      "Electronics"
+    ],
+    "version": 2,
+    "source_url": "https://docs.audio-technica.com/eu/Cartridges_Glossary_EN.pdf",
+    "publisher": "Audio-Technica",
+    "source_section": {
+      "page_number": 1,
+      "section": "33rpm / 45rpm / 78rpm glossary entries"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_media_software_v7/evidence/at-record-speeds.json",
+      "sha256": "a03842b15f2a2cd24f30ccc00a9b927ca008dbd758d6a497bc11be107b2d22b6"
+    },
+    "source_capture_report": "evidence_batches/20261117_media_software_v7/capture_report.json"
+  },
+  {
+    "id": "windows11-check-more-than-ram",
+    "title": "Windows 11 eligibility requires more than enough RAM or storage",
+    "topic": "software_compatibility",
+    "text": "Microsoft lists approved processors, UEFI with Secure Boot capability and TPM 2.0 among Windows 11 minimum requirements. Check the whole requirement set for the exact device; meeting a memory figure alone cannot establish eligibility or the performance of a particular application.",
+    "scope": "Windows 11 manufacturer guidance as captured, not requirements for macOS, Linux or all software. It does not verify a catalog PC, promise upgrade entitlement or recommend changing firmware settings.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "Microsoft",
+        "Windows 11"
+      ]
+    },
+    "related_domains": [
+      "Software",
+      "Electronics"
+    ],
+    "version": 2,
+    "source_url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements",
+    "publisher": "Microsoft",
+    "source_section": {
+      "heading": "Minimum System Requirements for running Windows 11"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_media_software_v7/evidence/microsoft-win11-requirements.json",
+      "sha256": "8a77376acf41eb52b6c4b217dd929dcb0d5b41e014d9fdfe199cae970bf1190b"
+    },
+    "source_capture_report": "evidence_batches/20261117_media_software_v7/capture_report.json"
+  },
+  {
+    "id": "sprinkler-body-pressure-regulation",
+    "title": "Sprinkler body pressure regulation and WaterSense claims need specific evidence",
+    "topic": "irrigation_components",
+    "text": "EPA distinguishes the sprinkler body from the nozzle and explains that excessive system pressure can cause misting and uneven coverage. WaterSense-labeled spray sprinkler bodies use integral pressure regulation and undergo independent certification. Check the body, nozzle and system requirements rather than assuming any sprinkler has these properties.",
+    "scope": "US WaterSense spray-sprinkler-body guidance only. Does not establish certification, nozzle compatibility, operating pressure or savings for a catalog product; not a claim about all garden hoses, portable sprinklers or irrigation controllers.",
+    "applicability": {
+      "kind": "general_principle",
+      "entities": []
+    },
+    "related_domains": [
+      "Patio_Lawn_and_Garden"
+    ],
+    "version": 2,
+    "source_url": "https://www.epa.gov/watersense/spray-sprinkler-bodies",
+    "publisher": "EPA WaterSense",
+    "source_section": {
+      "heading": "Reduce Pressure"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-17",
+    "review_due": "2027-05-16",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261117_tires_toys_irrigation_v8/evidence/epa-sprinkler-pressure.json",
+      "sha256": "96b77a5cfab3b4df03f8f07758aafa824aa2d432998ad40cb23a3385d8b91f22"
+    },
+    "source_capture_report": "evidence_batches/20261117_tires_toys_irrigation_v8/capture_report.json"
+  },
+  {
+    "id": "tire-dimensions-versus-service-rating",
+    "title": "Matching tire dimensions does not establish load and speed suitability",
+    "topic": "vehicle_tires",
+    "text": "Michelin distinguishes the dimensions in a tire sidewall marking from its load index and speed rating. Two tires with the same dimensional size can have different load or speed ratings. Ask for the actual tire service description and the vehicle placard or owner manual requirements before treating replacement candidates as equivalent.",
+    "scope": "Manufacturer educational guidance for passenger vehicle tire markings, not a certification, a vehicle-specific fit approval, an inflation prescription or approval of a wheel conversion. Read the actual catalog tire and vehicle documents; do not transfer an illustrative size to a recommended product.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "Michelin USA"
+      ]
+    },
+    "related_domains": [
+      "Automotive"
+    ],
+    "version": 2,
+    "source_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+    "publisher": "Michelin USA",
+    "source_section": {
+      "heading": "Understanding Tire Sidewall Markings"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-18",
+    "review_due": "2027-05-17",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261118_tires_helmets_toys_v10/evidence/michelin-tire-ratings.json",
+      "sha256": "47e8ecfa0343795ff5fca5594753310bf9208fabaad8f80236ab1d0dc3cf957d"
+    },
+    "source_capture_report": "evidence_batches/20261118_tires_helmets_toys_v10/capture_report.json"
+  },
+  {
+    "id": "tire-load-rating-not-vehicle-payload",
+    "title": "A higher tire load rating does not raise the vehicle payload limit",
+    "topic": "vehicle_tires",
+    "text": "Michelin explains that installing a higher-load-rated tire does not raise the vehicle maximum allowable load; vehicle axle limits and manufacturer specifications still apply. Do not interpret an upgraded tire load index as permission to increase vehicle payload.",
+    "scope": "Manufacturer educational guidance only. Does not approve a particular replacement, compute a safe vehicle payload, validate catalog ratings or replace the vehicle manufacturer instructions and a trained tire professional. A higher load index alone does not establish full compatibility.",
+    "applicability": {
+      "kind": "manufacturer_guidance",
+      "entities": [
+        "Michelin USA"
+      ]
+    },
+    "related_domains": [
+      "Automotive"
+    ],
+    "version": 2,
+    "source_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+    "publisher": "Michelin USA",
+    "source_section": {
+      "heading": "Can I Switch to a Tire With a Higher Load Rating?"
+    },
+    "review_status": "source_checked",
+    "review_method": "primary_agent_source_reading_and_machine_excerpt_location_check",
+    "independent_review": "pending",
+    "dataset_role": "source_checked_development",
+    "verified_at": "2026-11-18",
+    "review_due": "2027-05-17",
+    "review_due_basis": "project_scheduled_recheck_not_publisher_expiry",
+    "language": "en",
+    "content_type": "original_paraphrase_with_source_excerpt",
+    "source_evidence": {
+      "file": "evidence_batches/20261118_tires_helmets_toys_v10/evidence/michelin-tire-payload.json",
+      "sha256": "96d7d4552f46a76b77352ff7248bf8bf38c5a4acd9a0c4873caf29909cdb1d40"
+    },
+    "source_capture_report": "evidence_batches/20261118_tires_helmets_toys_v10/capture_report.json"
+  }
+]

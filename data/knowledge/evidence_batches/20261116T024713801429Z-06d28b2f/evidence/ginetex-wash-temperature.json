@@ -1,0 +1,24 @@
+{
+  "source_url": "https://www.ginetex.net/userfiles/files/Table_of_textile_care_symbols_en.pdf",
+  "final_url": "https://www.ginetex.net/userfiles/files/Table_of_textile_care_symbols_en.pdf",
+  "publisher": "GINETEX",
+  "retrieved_at": "2026-11-16T02:47:13.801783+00:00",
+  "response_sha256": "f9f43ddd945c9f7151826fd99e5c99162ea494afb82f71b0266162a878f34b8a",
+  "located_text_sha256": "64acaa3dd590d6b81fd7cfdac44f7b826bf41b3b60524a092c764796e273df20",
+  "extractor": "pypdf-page-text",
+  "locator": {
+    "page_number": 2,
+    "section": "Washing and general remarks"
+  },
+  "pdf_pages": 30,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "The numbers in the washing tub specify the maximum temperature.",
+      "start": 0,
+      "end": 63
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

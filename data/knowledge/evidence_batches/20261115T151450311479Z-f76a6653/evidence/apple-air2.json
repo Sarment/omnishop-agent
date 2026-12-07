@@ -1,0 +1,28 @@
+{
+  "source_url": "https://support.apple.com/en-us/108043",
+  "final_url": "https://support.apple.com/en-us/108043",
+  "publisher": "Apple",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "94dc59b45188cca863c14c63eb0e9de3d415fd277f9d3ef6b33b981bb95c1370",
+  "located_text_sha256": "0e2f50c647e958277b7e3daa61b46f28ae684d56ad1807d634d34056b69e3d5d",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "iPad Air 2"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "A1566 on the iPad Air 2",
+      "start": 99,
+      "end": 122
+    },
+    {
+      "quote": "A1567 on the iPad Air 2 Wi-Fi + Cellular",
+      "start": 123,
+      "end": 163
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

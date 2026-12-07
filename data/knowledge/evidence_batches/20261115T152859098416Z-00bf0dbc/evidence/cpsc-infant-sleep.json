@@ -1,0 +1,32 @@
+{
+  "source_url": "https://www.cpsc.gov/SafeSleep",
+  "publisher": "CPSC",
+  "retrieved_at": "2026-11-15T15:28:59.100519+00:00",
+  "response_sha256": null,
+  "extractor": "observed_web_text_excerpt",
+  "locator": {
+    "heading": "Remember CPSC’s \"dos and don’ts\" for baby sleep spaces",
+    "reader_line_range": [
+      32,
+      48
+    ]
+  },
+  "offset_basis": "archived_excerpt_buffer_not_full_origin_document",
+  "excerpt_buffer": "nothing but a fitted sheet in a crib, bassinet or play yard\nDon’t add pillows or blankets",
+  "excerpts": [
+    {
+      "quote": "nothing but a fitted sheet in a crib, bassinet or play yard",
+      "start": 0,
+      "end": 59
+    },
+    {
+      "quote": "Don’t add pillows or blankets",
+      "start": 60,
+      "end": 89
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified",
+  "origin_download_status": "403_or_404_in_separate_capture_report",
+  "source_freshness": "web_reader_content_origin_version_not_independently_verified"
+}

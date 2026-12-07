@@ -1,0 +1,37 @@
+{
+  "source_url": "https://www.osha.gov/etools/computer-workstations/components/chairs",
+  "publisher": "OSHA",
+  "retrieved_at": "2026-11-15T15:28:59.100005+00:00",
+  "response_sha256": null,
+  "extractor": "observed_web_text_excerpt",
+  "locator": {
+    "heading": "Chair Quick Tips",
+    "reader_line_range": [
+      55,
+      60
+    ]
+  },
+  "offset_basis": "archived_excerpt_buffer_not_full_origin_document",
+  "excerpt_buffer": "provide adequate lumbar support\nallow your feet to rest flat on the floor or footrest\nfive-leg base",
+  "excerpts": [
+    {
+      "quote": "provide adequate lumbar support",
+      "start": 0,
+      "end": 31
+    },
+    {
+      "quote": "allow your feet to rest flat on the floor or footrest",
+      "start": 32,
+      "end": 85
+    },
+    {
+      "quote": "five-leg base",
+      "start": 86,
+      "end": 99
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified",
+  "origin_download_status": "403_or_404_in_separate_capture_report",
+  "source_freshness": "web_reader_content_origin_version_not_independently_verified"
+}

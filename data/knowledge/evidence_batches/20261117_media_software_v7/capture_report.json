@@ -1,0 +1,48 @@
+{
+  "status": "partial_capture",
+  "source_plan_sha256": "7df0360b549fa9e70fbc33d5e5b0002c2b4249abe9d2c5f8858dcd8eb20c179c",
+  "capture_code_sha256": "b4a0d1f0fcbe767a5aa9e880e481499a6fab6b72e59c1cb6bd324df629f921a7",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 4,
+  "authorized_text_article_bodies": 0,
+  "notes_captured": 4,
+  "failed": 1,
+  "records": [
+    {
+      "id": "isbn-format-edition",
+      "url": "https://www.isbn-international.org/node/88",
+      "status": "captured",
+      "evidence_file": "evidence/isbn-format-edition.json"
+    },
+    {
+      "id": "isbn-ebook-constraints",
+      "url": "https://www.isbn-international.org/node/26",
+      "status": "captured",
+      "evidence_file": "evidence/isbn-ebook-constraints.json"
+    },
+    {
+      "id": "at-record-speeds",
+      "url": "https://docs.audio-technica.com/eu/Cartridges_Glossary_EN.pdf",
+      "status": "captured",
+      "evidence_file": "evidence/at-record-speeds.json"
+    },
+    {
+      "id": "microsoft-win11-requirements",
+      "url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements",
+      "status": "captured",
+      "evidence_file": "evidence/microsoft-win11-requirements.json"
+    },
+    {
+      "id": "sony-bluray-region",
+      "url": "https://www.sony.com/electronics/support/home-video-dvd-players-recorders/dvp-ns77h/articles/00029369",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

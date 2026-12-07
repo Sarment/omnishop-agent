@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+  "final_url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+  "publisher": "Michelin USA",
+  "retrieved_at": "2026-11-18T02:22:14.153810+00:00",
+  "response_sha256": "a91232b733e780f74be10cca1575d542ea4b09e3d596aa9188cf5dc4878cbab6",
+  "located_text_sha256": "774dc7b09763f2bb58285be539e179658606cfc2a83855d3c73a2d66700de3d0",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Understanding Tire Sidewall Markings"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "same size dimensions may have different load or speed ratings",
+      "start": 364,
+      "end": 425
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+work/
+.env
+.git/
+*.sqlite
+!demo_data/indexes/*.sqlite

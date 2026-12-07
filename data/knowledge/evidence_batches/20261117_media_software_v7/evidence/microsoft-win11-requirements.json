@@ -1,0 +1,33 @@
+{
+  "source_url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements",
+  "final_url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements",
+  "publisher": "Microsoft",
+  "retrieved_at": "2026-11-17T05:36:37.346267+00:00",
+  "response_sha256": "0f1ffd6f00cac14154e86497da8bfb1dacf1bc3803de74663d6ff80e65ac971d",
+  "located_text_sha256": "467417eaf528bea30657b2172e7dc7baae45241bee0d57299c33476b242123c2",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Minimum System Requirements for running Windows 11"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "list of approved CPUs",
+      "start": 213,
+      "end": 234
+    },
+    {
+      "quote": "Secure Boot capable.",
+      "start": 1214,
+      "end": 1234
+    },
+    {
+      "quote": "Trusted Platform Module (TPM) version 2.0.",
+      "start": 1561,
+      "end": 1603
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

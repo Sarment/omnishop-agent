@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.lamy.com/en-ck/lamy-fountain-pen-nib-guide",
+  "final_url": "https://www.lamy.com/en-ck/lamy-fountain-pen-nib-guide",
+  "publisher": "LAMY",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "e01adf17d3fe967472f14a30acc070df1f41a4d4a22ffe5f8733804f3b7143ea",
+  "located_text_sha256": "d14da044608ba86473e8721aa3524d45312898713d521df7dcd5ca1aee5dab2c",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "What do I have to consider when buying a nib for a fountain pen?"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "The smaller the handwriting, the finer the nib should be.",
+      "start": 261,
+      "end": 318
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

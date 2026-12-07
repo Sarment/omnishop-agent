@@ -1,0 +1,10 @@
+{
+  "version": "catalog-review-v2",
+  "base": "catalog_review_overrides.json",
+  "entries": [
+    {"product_id": "B00QRAU2V4", "exclude_from_source_domain": "Health_and_Household", "reviewed_product_type": "lip_gloss", "evidence": "The original title is a lip gloss. Its source path labels it teeth whitening."},
+    {"product_id": "B07BSHXTH8", "exclude_from_source_domain": "Beauty_and_Personal_Care", "reviewed_product_type": "music_cd", "evidence": "The original title names a SHINee music CD and photo booklet. Its source path labels it a body scrub."},
+    {"product_id": "B00AR09AYU", "exclude_from_source_domain": "Appliances", "reviewed_product_type": "radio_speaker_mic_adapter", "evidence": "The original title identifies an Icom speaker-microphone plug adapter. The source only gives generic appliance parts."},
+    {"product_id": "B0168ZB7RK", "exclude_from_source_domain": "Cell_Phones_and_Accessories", "reviewed_product_type": "necktie", "evidence": "The original title identifies a men's necktie. The source path labels it a cable or adapter."}
+  ]
+}

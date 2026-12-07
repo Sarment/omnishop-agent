@@ -1,0 +1,20 @@
+{
+  "schema": "omnishop-exp6-memory-context-v1",
+  "turns": 20,
+  "legacy": {
+    "avg_tokens": 4587.9,
+    "peak_tokens": 5023,
+    "turn1_recall_at_10_15_20": 0.0,
+    "distinct_system_prefixes": 20,
+    "prefix_cache_stable": false
+  },
+  "three_tier_memory": {
+    "avg_tokens": 4550.7,
+    "peak_tokens": 5003,
+    "token_savings_pct": 0.81,
+    "turn1_recall_at_10_15_20": 1.0,
+    "distinct_system_prefixes": 1,
+    "prefix_cache_stable": true,
+    "revocation_leaks_over_50_trials": 0
+  }
+}

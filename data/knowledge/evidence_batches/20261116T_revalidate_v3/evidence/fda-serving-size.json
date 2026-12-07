@@ -1,0 +1,33 @@
+{
+  "source_url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label",
+  "final_url": "https://www.fda.gov/food/nutrition-facts-label/serving-size-nutrition-facts-label",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-16T04:33:04.671164+00:00",
+  "response_sha256": "5b73f176768e907e890c9beb28efec19eb480950db544759ad79a74b5044af74",
+  "located_text_sha256": "16d57dfb2b6ace763fce5479970e3d967d958b23a668b1551c03f87835d57291",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Start with Serving Information"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "servings per container",
+      "start": 81,
+      "end": 103
+    },
+    {
+      "quote": "usually based on one serving of the food",
+      "start": 386,
+      "end": 426
+    },
+    {
+      "quote": "information displayed per package",
+      "start": 467,
+      "end": 500
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

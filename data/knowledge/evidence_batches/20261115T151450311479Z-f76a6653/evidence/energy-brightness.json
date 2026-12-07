@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.energystar.gov/products/learn-about-brightness",
+  "final_url": "https://www.energystar.gov/products/learn-about-brightness",
+  "publisher": "ENERGY STAR",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "c7681cbe8f9387ee873fd2c120f5ceec0d865ec9b77be6ba8505c7c91b693bf9",
+  "located_text_sha256": "5a8aa13b0f82813665c732a1cedcdbc08665b19103648efd1fbe7f24036d7c93",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Learn About Brightness"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "light output, which is measured in lumens (not watts)",
+      "start": 54,
+      "end": 107
+    },
+    {
+      "quote": "then choose the one with the lowest wattage",
+      "start": 461,
+      "end": 504
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

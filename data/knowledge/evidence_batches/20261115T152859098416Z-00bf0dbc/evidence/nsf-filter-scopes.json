@@ -1,0 +1,37 @@
+{
+  "source_url": "https://www.nsf.org/consumer-resources/articles/standards-water-treatment-systems",
+  "publisher": "NSF",
+  "retrieved_at": "2026-11-15T15:28:59.099264+00:00",
+  "response_sha256": null,
+  "extractor": "observed_web_text_excerpt",
+  "locator": {
+    "heading": "NSF Standards for Water Treatment Systems",
+    "reader_line_range": [
+      24,
+      28
+    ]
+  },
+  "offset_basis": "archived_excerpt_buffer_not_full_origin_document",
+  "excerpt_buffer": "not a ranking or rating system\naesthetic impurities such as chlorine and taste/odor\na contaminant with a health effect",
+  "excerpts": [
+    {
+      "quote": "not a ranking or rating system",
+      "start": 0,
+      "end": 30
+    },
+    {
+      "quote": "aesthetic impurities such as chlorine and taste/odor",
+      "start": 31,
+      "end": 83
+    },
+    {
+      "quote": "a contaminant with a health effect",
+      "start": 84,
+      "end": 118
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified",
+  "origin_download_status": "403_or_404_in_separate_capture_report",
+  "source_freshness": "web_reader_content_origin_version_not_independently_verified"
+}

@@ -1,0 +1,24 @@
+{
+  "source_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+  "final_url": "https://helpguide.sony.net/mdr/whxb900n/v1/en/print.pdf",
+  "publisher": "Sony",
+  "retrieved_at": "2026-11-15T15:14:50.312060+00:00",
+  "response_sha256": "76a9155c49c4b233ce1917d8478dc6429e6a40ce58e591464759bfa4c6ede8e3",
+  "located_text_sha256": "3321e5ba639c42a757f09a0ef5b54d9d1d804dcf8a33847acecd5096e809ed7f",
+  "extractor": "pypdf-page-text",
+  "locator": {
+    "page_number": 104,
+    "section": "Precautions"
+  },
+  "pdf_pages": 127,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "The unit is not waterproof.",
+      "start": 534,
+      "end": 561
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

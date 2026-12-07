@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+  "final_url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food",
+  "publisher": "FDA",
+  "retrieved_at": "2026-11-15T15:35:59.966066+00:00",
+  "response_sha256": "1e49b756d67f28daa5cdaa2cf11f7cd046f7cc12e94135e82f972f4468250afd",
+  "located_text_sha256": "3dd0575c56a3b5fec5b5ac0c0685231a7f72b493987c8c784c7c6b233720df71",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "Comparing Pet Food Products"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "from an as-fed to a dry matter basis",
+      "start": 662,
+      "end": 698
+    },
+    {
+      "quote": "divide the percent guarantee",
+      "start": 779,
+      "end": 807
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+demo_data/indexes/
+work/
+build/
+dist/
+*.egg-info/
+.DS_Store

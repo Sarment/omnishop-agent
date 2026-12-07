@@ -1,0 +1,29 @@
+{
+  "source_url": "https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf",
+  "final_url": "https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf",
+  "publisher": "USB-IF",
+  "retrieved_at": "2026-11-15T15:35:59.966066+00:00",
+  "response_sha256": "2d630b245b76bc9f13f3396f919148ad903cbb9af0be7d44b14c0a154434645c",
+  "located_text_sha256": "9ce1d8cef1bc89335dbf236a84fd3eee88ec45ec5a9002095acd28c1be6d3b92",
+  "extractor": "pypdf-page-text",
+  "locator": {
+    "page_number": 3,
+    "section": "USB Type-C Technology and Product Key Messages"
+  },
+  "pdf_pages": 5,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "USB Type-C® is not USB Power Delivery",
+      "start": 958,
+      "end": 995
+    },
+    {
+      "quote": "only supports USB 2.0 data operation",
+      "start": 225,
+      "end": 261
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

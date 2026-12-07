@@ -1,0 +1,522 @@
+{
+  "schema": "omnishop-benchmark-exp1-v1",
+  "generated_at": "2026-12-07T13:06:50.203517+00:00",
+  "part_1a_orders": {
+    "total_orders": 60969,
+    "total_users": 300,
+    "single_order_lookup": {
+      "linear_jsonl_scan": {
+        "n": 100,
+        "min_ms": 0.105,
+        "p50_ms": 147.473,
+        "p95_ms": 284.4621,
+        "p99_ms": 295.4359,
+        "mean_ms": 149.5823,
+        "qps": 6.69
+      },
+      "sqlite_order_index": {
+        "n": 100,
+        "min_ms": 0.2888,
+        "p50_ms": 0.7131,
+        "p95_ms": 1.3804,
+        "p99_ms": 1.7219,
+        "mean_ms": 0.8617,
+        "qps": 1160.46
+      },
+      "lazy_memory_offset_warm": {
+        "n": 100,
+        "min_ms": 0.0314,
+        "p50_ms": 0.042,
+        "p95_ms": 0.0581,
+        "p99_ms": 0.0625,
+        "mean_ms": 0.0436,
+        "qps": 22932.92
+      },
+      "lazy_memory_cold_build_ms": 324.31,
+      "sqlite_speedup_vs_linear": {
+        "p50": 206.8,
+        "p95": 206.1,
+        "mean": 173.6
+      }
+    },
+    "user_order_history": {
+      "linear_jsonl_scan": {
+        "n": 30,
+        "min_ms": 286.604,
+        "p50_ms": 290.3376,
+        "p95_ms": 296.9722,
+        "p99_ms": 312.0686,
+        "mean_ms": 291.3249,
+        "qps": 3.43
+      },
+      "sqlite_order_index": {
+        "n": 30,
+        "min_ms": 0.4796,
+        "p50_ms": 1.4716,
+        "p95_ms": 9.6237,
+        "p99_ms": 11.9566,
+        "mean_ms": 2.9119,
+        "qps": 343.42
+      },
+      "lazy_memory_offset_warm": {
+        "n": 30,
+        "min_ms": 0.1063,
+        "p50_ms": 0.3246,
+        "p95_ms": 6.3625,
+        "p99_ms": 8.0728,
+        "mean_ms": 1.3903,
+        "qps": 719.28
+      },
+      "sqlite_speedup_vs_linear": {
+        "p50": 197.3,
+        "p95": 30.9,
+        "mean": 100.0
+      }
+    }
+  },
+  "part_1b_catalog_prefilter": {
+    "catalog_domains": 33,
+    "queries_tested": 24,
+    "arms": {
+      "postfilter_only": {
+        "queries": 24,
+        "limit": 3,
+        "latency": {
+          "n": 24,
+          "min_ms": 4.3026,
+          "p50_ms": 7.6997,
+          "p95_ms": 19.0422,
+          "p99_ms": 19.3634,
+          "mean_ms": 9.6469,
+          "qps": 103.66
+        },
+        "by_group_p50_ms": {
+          "budget_only": 8.89,
+          "category_only": 7.02,
+          "category_and_budget": 6.46
+        },
+        "full_fill_rate": 1.0,
+        "full_fills": 24,
+        "non_empty_rate": 1.0,
+        "non_empty_queries": 24,
+        "total_returned_items": 72,
+        "constraint_violation_count": 0,
+        "per_query": [
+          {
+            "id": "b1",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 8.7
+          },
+          {
+            "id": "b2",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 9.08
+          },
+          {
+            "id": "b3",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 7.86
+          },
+          {
+            "id": "b4",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 8.0
+          },
+          {
+            "id": "b5",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 18.41
+          },
+          {
+            "id": "b6",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 6.41
+          },
+          {
+            "id": "b7",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 19.43
+          },
+          {
+            "id": "b8",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 9.34
+          },
+          {
+            "id": "c1",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 6.56
+          },
+          {
+            "id": "c2",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 5.57
+          },
+          {
+            "id": "c3",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 6.25
+          },
+          {
+            "id": "c4",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 13.95
+          },
+          {
+            "id": "c5",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 7.54
+          },
+          {
+            "id": "c6",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 17.49
+          },
+          {
+            "id": "c7",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 7.48
+          },
+          {
+            "id": "c8",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 6.57
+          },
+          {
+            "id": "cb1",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 4.3
+          },
+          {
+            "id": "cb2",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 4.38
+          },
+          {
+            "id": "cb3",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 6.09
+          },
+          {
+            "id": "cb4",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 6.83
+          },
+          {
+            "id": "cb5",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 5.85
+          },
+          {
+            "id": "cb6",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 16.25
+          },
+          {
+            "id": "cb7",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 19.15
+          },
+          {
+            "id": "cb8",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 10.04
+          }
+        ]
+      },
+      "metadata_prefilter": {
+        "queries": 24,
+        "limit": 3,
+        "latency": {
+          "n": 24,
+          "min_ms": 4.55,
+          "p50_ms": 25.4154,
+          "p95_ms": 96.3673,
+          "p99_ms": 199.5804,
+          "mean_ms": 38.9528,
+          "qps": 25.67
+        },
+        "by_group_p50_ms": {
+          "budget_only": 32.8,
+          "category_only": 40.27,
+          "category_and_budget": 5.75
+        },
+        "full_fill_rate": 1.0,
+        "full_fills": 24,
+        "non_empty_rate": 1.0,
+        "non_empty_queries": 24,
+        "total_returned_items": 72,
+        "constraint_violation_count": 0,
+        "per_query": [
+          {
+            "id": "b1",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 97.91
+          },
+          {
+            "id": "b2",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 4.98
+          },
+          {
+            "id": "b3",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 74.24
+          },
+          {
+            "id": "b4",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 15.91
+          },
+          {
+            "id": "b5",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 21.52
+          },
+          {
+            "id": "b6",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 71.42
+          },
+          {
+            "id": "b7",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 33.24
+          },
+          {
+            "id": "b8",
+            "group": "budget_only",
+            "returned": 3,
+            "ms": 32.36
+          },
+          {
+            "id": "c1",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 229.95
+          },
+          {
+            "id": "c2",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 25.56
+          },
+          {
+            "id": "c3",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 87.64
+          },
+          {
+            "id": "c4",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 55.68
+          },
+          {
+            "id": "c5",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 39.33
+          },
+          {
+            "id": "c6",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 41.21
+          },
+          {
+            "id": "c7",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 28.74
+          },
+          {
+            "id": "c8",
+            "group": "category_only",
+            "returned": 3,
+            "ms": 25.27
+          },
+          {
+            "id": "cb1",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 5.22
+          },
+          {
+            "id": "cb2",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 4.55
+          },
+          {
+            "id": "cb3",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 6.29
+          },
+          {
+            "id": "cb4",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 6.74
+          },
+          {
+            "id": "cb5",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 5.0
+          },
+          {
+            "id": "cb6",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 10.17
+          },
+          {
+            "id": "cb7",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 5.13
+          },
+          {
+            "id": "cb8",
+            "group": "category_and_budget",
+            "returned": 3,
+            "ms": 6.83
+          }
+        ]
+      }
+    }
+  },
+  "part_1c_hybrid_retrieval": {
+    "queries": 20,
+    "domains": [
+      "Appliances",
+      "Arts_Crafts_and_Sewing",
+      "Automotive",
+      "Baby_Products",
+      "Grocery_and_Gourmet_Food",
+      "Health_and_Household",
+      "Industrial_and_Scientific",
+      "Musical_Instruments",
+      "Patio_Lawn_and_Garden",
+      "Pet_Supplies",
+      "Sports_and_Outdoors",
+      "Tools_and_Home_Improvement"
+    ],
+    "indexed_chunks": 419717,
+    "top_k": 50,
+    "rank_constant": 60,
+    "scope_note": "Warm index search and RRF fusion with cached Qwen3-Embedding-0.6B query vectors and oracle source domain; excludes LLM and query encoding latency.",
+    "strategies": {
+      "bm25_only": {
+        "hit_at_3": 0.7,
+        "recall_at_3": 0.7,
+        "hit_at_5": 0.85,
+        "recall_at_5": 0.85,
+        "recall_at_50": 0.9,
+        "mrr_at_5": 0.6408,
+        "mrr_at_50": 0.6427,
+        "ndcg_at_5": 0.6918,
+        "latency": {
+          "n": 60,
+          "min_ms": 9.276,
+          "p50_ms": 12.4015,
+          "p95_ms": 15.6181,
+          "p99_ms": 16.0282,
+          "mean_ms": 12.4569,
+          "qps": 80.28
+        }
+      },
+      "dense_only": {
+        "hit_at_3": 0.8,
+        "recall_at_3": 0.8,
+        "hit_at_5": 0.9,
+        "recall_at_5": 0.9,
+        "recall_at_50": 1.0,
+        "mrr_at_5": 0.6642,
+        "mrr_at_50": 0.6701,
+        "ndcg_at_5": 0.7236,
+        "latency": {
+          "n": 60,
+          "min_ms": 1.4646,
+          "p50_ms": 1.8489,
+          "p95_ms": 5.6532,
+          "p99_ms": 6.0316,
+          "mean_ms": 2.3993,
+          "qps": 416.78
+        }
+      },
+      "rrf_equal_prod": {
+        "hit_at_3": 0.8,
+        "recall_at_3": 0.8,
+        "hit_at_5": 0.8,
+        "recall_at_5": 0.8,
+        "recall_at_50": 0.95,
+        "mrr_at_5": 0.775,
+        "mrr_at_50": 0.79,
+        "ndcg_at_5": 0.7815,
+        "latency": {
+          "n": 60,
+          "min_ms": 10.891,
+          "p50_ms": 14.6649,
+          "p95_ms": 18.5269,
+          "p99_ms": 21.7166,
+          "mean_ms": 14.8956,
+          "qps": 67.13
+        }
+      },
+      "rrf_bm25_05": {
+        "hit_at_3": 0.8,
+        "recall_at_3": 0.8,
+        "hit_at_5": 0.8,
+        "recall_at_5": 0.8,
+        "recall_at_50": 1.0,
+        "mrr_at_5": 0.75,
+        "mrr_at_50": 0.7679,
+        "ndcg_at_5": 0.7631,
+        "latency": {
+          "n": 60,
+          "min_ms": 10.8821,
+          "p50_ms": 14.6471,
+          "p95_ms": 18.5131,
+          "p99_ms": 21.6988,
+          "mean_ms": 14.8794,
+          "qps": 67.21
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "omnishop-exp5-ann-pareto-v1",
+  "rows_indexed": 419717,
+  "dimensions": 1024,
+  "queries": 30,
+  "results": [
+    {
+      "name": "Exact MMap Brute-Force (global 419k)",
+      "index_type": "exact_mmap",
+      "params": {},
+      "size_mb": 1639.52,
+      "compression_ratio": 1.0,
+      "build_seconds": 0.0,
+      "latency": {
+        "n": 30,
+        "min_ms": 49.687,
+        "p50_ms": 51.332,
+        "p95_ms": 58.72,
+        "p99_ms": 101.57,
+        "mean_ms": 54.004
+      },
+      "recall_at_50_vs_exact": 1.0,
+      "global_mrr_at_50": 0.5508,
+      "global_ndcg_at_5": 0.5912
+    },
+    {
+      "name": "Faiss HNSW (M=32, efSearch=32)",
+      "index_type": "hnsw",
+      "params": {
+        "M": 32,
+        "efConstruction": 128,
+        "efSearch": 32
+      },
+      "size_mb": 1748.44,
+      "compression_ratio": 0.94,
+      "build_seconds": 68.366,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.311,
+        "p50_ms": 2.217,
+        "p95_ms": 4.72,
+        "p99_ms": 12.54,
+        "mean_ms": 2.775
+      },
+      "recall_at_50_vs_exact": 0.8667,
+      "global_mrr_at_50": 0.5181,
+      "global_ndcg_at_5": 0.5579
+    },
+    {
+      "name": "Faiss HNSW (M=32, efSearch=64)",
+      "index_type": "hnsw",
+      "params": {
+        "M": 32,
+        "efConstruction": 128,
+        "efSearch": 64
+      },
+      "size_mb": 1748.44,
+      "compression_ratio": 0.94,
+      "build_seconds": 68.366,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.26,
+        "p50_ms": 0.829,
+        "p95_ms": 1.641,
+        "p99_ms": 2.148,
+        "mean_ms": 0.893
+      },
+      "recall_at_50_vs_exact": 0.9427,
+      "global_mrr_at_50": 0.551,
+      "global_ndcg_at_5": 0.5912
+    },
+    {
+      "name": "Faiss HNSW (M=32, efSearch=128)",
+      "index_type": "hnsw",
+      "params": {
+        "M": 32,
+        "efConstruction": 128,
+        "efSearch": 128
+      },
+      "size_mb": 1748.44,
+      "compression_ratio": 0.94,
+      "build_seconds": 68.366,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.385,
+        "p50_ms": 1.27,
+        "p95_ms": 1.926,
+        "p99_ms": 2.305,
+        "mean_ms": 1.274
+      },
+      "recall_at_50_vs_exact": 0.9827,
+      "global_mrr_at_50": 0.5509,
+      "global_ndcg_at_5": 0.5912
+    },
+    {
+      "name": "Faiss IVF-PQ (512x64, nprobe=8)",
+      "index_type": "ivf_pq",
+      "params": {
+        "nlist": 512,
+        "pq_m": 64,
+        "nbits": 8,
+        "nprobe": 8
+      },
+      "size_mb": 31.82,
+      "compression_ratio": 51.52,
+      "build_seconds": 21.129,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.2,
+        "p50_ms": 0.364,
+        "p95_ms": 0.767,
+        "p99_ms": 0.932,
+        "mean_ms": 0.387
+      },
+      "recall_at_50_vs_exact": 0.6287,
+      "global_mrr_at_50": 0.4607,
+      "global_ndcg_at_5": 0.4647
+    },
+    {
+      "name": "Faiss IVF-PQ (512x64, nprobe=16)",
+      "index_type": "ivf_pq",
+      "params": {
+        "nlist": 512,
+        "pq_m": 64,
+        "nbits": 8,
+        "nprobe": 16
+      },
+      "size_mb": 31.82,
+      "compression_ratio": 51.52,
+      "build_seconds": 21.129,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.251,
+        "p50_ms": 0.286,
+        "p95_ms": 0.326,
+        "p99_ms": 0.375,
+        "mean_ms": 0.29
+      },
+      "recall_at_50_vs_exact": 0.6313,
+      "global_mrr_at_50": 0.4607,
+      "global_ndcg_at_5": 0.4647
+    },
+    {
+      "name": "Faiss IVF-PQ (512x64, nprobe=32)",
+      "index_type": "ivf_pq",
+      "params": {
+        "nlist": 512,
+        "pq_m": 64,
+        "nbits": 8,
+        "nprobe": 32
+      },
+      "size_mb": 31.82,
+      "compression_ratio": 51.52,
+      "build_seconds": 21.129,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.388,
+        "p50_ms": 0.47,
+        "p95_ms": 0.528,
+        "p99_ms": 0.556,
+        "mean_ms": 0.471
+      },
+      "recall_at_50_vs_exact": 0.6313,
+      "global_mrr_at_50": 0.4607,
+      "global_ndcg_at_5": 0.4647
+    },
+    {
+      "name": "Faiss IVF-PQ (512x64, nprobe=64)",
+      "index_type": "ivf_pq",
+      "params": {
+        "nlist": 512,
+        "pq_m": 64,
+        "nbits": 8,
+        "nprobe": 64
+      },
+      "size_mb": 31.82,
+      "compression_ratio": 51.52,
+      "build_seconds": 21.129,
+      "latency": {
+        "n": 30,
+        "min_ms": 0.742,
+        "p50_ms": 0.829,
+        "p95_ms": 0.91,
+        "p99_ms": 0.93,
+        "mean_ms": 0.83
+      },
+      "recall_at_50_vs_exact": 0.6313,
+      "global_mrr_at_50": 0.4607,
+      "global_ndcg_at_5": 0.4647
+    }
+  ]
+}

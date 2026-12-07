@@ -1,0 +1,44 @@
+{
+  "status": "partial_capture",
+  "source_plan_sha256": "8fe2f3e3dfeb7e0a7d98d49de40dc7265522bfdc9962d20c56abeca362077fd1",
+  "capture_code_sha256": "6983c14d8cfa799839247e4f7b7486ada147db54d015730c1b8f5cb33d8fda20",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 3,
+  "unique_urls_fetched": 1,
+  "authorized_text_article_bodies": 0,
+  "notes_captured": 2,
+  "failed": 2,
+  "records": [
+    {
+      "id": "michelin-tire-ratings",
+      "url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+      "status": "captured",
+      "evidence_file": "evidence/michelin-tire-ratings.json"
+    },
+    {
+      "id": "michelin-tire-payload",
+      "url": "https://www.michelinman.com/auto/auto-tips-and-advice/tires-101/tire-load-rating-speed-rating",
+      "status": "captured",
+      "evidence_file": "evidence/michelin-tire-payload.json"
+    },
+    {
+      "id": "cdc-youth-helmet",
+      "url": "https://www.cdc.gov/heads-up/safety/index.html/",
+      "status": "failed",
+      "error_type": "HTTPError",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "health-canada-toy-age",
+      "url": "https://www.canada.ca/en/health-canada/services/toy-safety/toy-safety-tips.html",
+      "status": "failed",
+      "error_type": "TimeoutError",
+      "reason": "The read operation timed out"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

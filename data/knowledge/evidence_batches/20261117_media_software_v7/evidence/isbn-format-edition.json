@@ -1,0 +1,28 @@
+{
+  "source_url": "https://www.isbn-international.org/node/88",
+  "final_url": "https://www.isbn-international.org/node/88",
+  "publisher": "International ISBN Agency",
+  "retrieved_at": "2026-11-17T05:36:37.346267+00:00",
+  "response_sha256": "58c4582decbac6c408a0e0dda3e97de037ebe84e165d4e9db15feecde0ae4f8e",
+  "located_text_sha256": "35c4178f076fc4b134671fc6a897937d41fd954f26f2b6daa65b07695b27a020",
+  "extractor": "html-heading-section-v2",
+  "locator": {
+    "heading": "ISBN assignment"
+  },
+  "pdf_pages": null,
+  "normalization": "Unicode NFC and collapsed whitespace",
+  "excerpts": [
+    {
+      "quote": "Different formats need different ISBNs",
+      "start": 3090,
+      "end": 3128
+    },
+    {
+      "quote": "A (substantial) change of text requires a new ISBN",
+      "start": 2756,
+      "end": 2806
+    }
+  ],
+  "storage_scope": "limited_exact_excerpts_not_full_document",
+  "reuse_status": "bulk_redistribution_permission_not_verified"
+}

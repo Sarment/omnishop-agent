@@ -1,0 +1,35 @@
+{
+  "status": "captured_development_only",
+  "source_plan_sha256": "3d945db987b774f0c7e8ba56e84c8ca5d766fc9afe0c0b8bb86ad35ce7877ea5",
+  "capture_code_sha256": "b4a0d1f0fcbe767a5aa9e880e481499a6fab6b72e59c1cb6bd324df629f921a7",
+  "raw_full_documents_archived": false,
+  "unique_urls_requested": 2,
+  "authorized_text_article_bodies": 2,
+  "notes_captured": 3,
+  "failed": 0,
+  "records": [
+    {
+      "id": "fda-sunscreen-spf",
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+      "status": "captured",
+      "evidence_file": "evidence/fda-sunscreen-spf.json"
+    },
+    {
+      "id": "fda-sunscreen-water",
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
+      "status": "captured",
+      "evidence_file": "evidence/fda-sunscreen-water.json"
+    },
+    {
+      "id": "fda-cosmetic-claims",
+      "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
+      "status": "captured",
+      "evidence_file": "evidence/fda-cosmetic-claims.json"
+    }
+  ],
+  "independent_review": "pending",
+  "limitations": [
+    "Excerpt integrity is not proof that the paraphrase is entailed.",
+    "This is not full-category coverage or bulk redistribution permission."
+  ]
+}

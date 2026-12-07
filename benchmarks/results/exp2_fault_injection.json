@@ -1,0 +1,55 @@
+{
+  "schema": "omnishop-benchmark-exp2-v1",
+  "generated_at": "2026-12-07T12:38:13.015487+00:00",
+  "scenarios": {
+    "pre_commit_crash": {
+      "scenario": "pre_commit_crash",
+      "trials": 100,
+      "unexpected_commits": 0,
+      "duplicate_writes": 0,
+      "clean_recoveries": 100,
+      "recovery_rate": 1.0
+    },
+    "post_commit_receipt_loss": {
+      "scenario": "post_commit_receipt_loss",
+      "trials": 100,
+      "receipt_reconciled": 100,
+      "reconcile_rate": 1.0,
+      "idempotent_replay_verified": 100,
+      "duplicate_writes": 0
+    },
+    "concurrent_duplicate_submission_race": {
+      "scenario": "concurrent_duplicate_submission_race",
+      "trials": 50,
+      "workers_per_trial": 8,
+      "total_concurrent_attempts": 400,
+      "fresh_submissions": 50,
+      "idempotent_replays": 175,
+      "duplicate_blocked_rechecks": 175,
+      "sqlite_lock_errors": 0,
+      "other_errors": 0,
+      "duplicate_writes_in_db": 0,
+      "zero_or_multi_db_trials": 0
+    },
+    "permission_revocation_and_cross_user_isolation": {
+      "scenario": "permission_revocation_and_cross_user_isolation",
+      "trials": 100,
+      "post_revocation_attempts": 400,
+      "post_revocation_leaks": 0,
+      "cross_user_attempts": 400,
+      "cross_user_leaks": 0
+    },
+    "upstream_transient_model_faults": {
+      "scenario": "upstream_transient_model_faults",
+      "trials": 100,
+      "recoverable_cases": 67,
+      "recovered_count": 67,
+      "recovery_rate": 1.0,
+      "retry_after_honored_count": 34,
+      "exhausted_cases": 33,
+      "bounded_fail_fast_count": 33,
+      "fail_fast_rate": 1.0,
+      "budget_overrun_sleeps": 0
+    }
+  }
+}
