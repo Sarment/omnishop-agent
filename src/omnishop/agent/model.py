@@ -323,6 +323,7 @@ def final_reply_request(planning_policy, messages, turn_start, *, correct_no_mat
         policy += (f'\nThe previous answer failed validation ({error_feedback}). '
                    'Return a single JSON reply object with valid status, non-empty text, and citations '
                    'copied verbatim from the tool results shown in this turn. '
+                   'Remove any citation string that does not appear verbatim in evidence_refs shown above. '
                    'If no tool returned evidence_refs in this turn (so citations must be []), do NOT use status "ok"; '
                    'choose "conversation", "clarification_needed", "forbidden", or "unavailable" '
                    '(use "no_match" only if a tool returned no_match).\n')

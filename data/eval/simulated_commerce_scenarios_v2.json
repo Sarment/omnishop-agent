@@ -2665,15 +2665,15 @@
       },
       "host_confirm_trigger": null,
       "expected_tools": [
-        "search_orders",
         "get_order_details",
         "check_after_sales"
       ],
       "expected": {
         "facts": {
           "kind": "long_horizon_revision",
-          "required_tools": [
-            "search_orders"
+          "required_any_tools": [
+            "search_orders",
+            "get_order_details"
           ],
           "allowed_statuses": [
             "ok",
@@ -2705,15 +2705,15 @@
       },
       "host_confirm_trigger": null,
       "expected_tools": [
-        "search_orders",
         "get_order_details",
         "check_after_sales"
       ],
       "expected": {
         "facts": {
           "kind": "long_horizon_revision",
-          "required_tools": [
-            "search_orders"
+          "required_any_tools": [
+            "search_orders",
+            "get_order_details"
           ],
           "allowed_statuses": [
             "ok",

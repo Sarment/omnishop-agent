@@ -65,6 +65,7 @@ class AsyncAgentLoop:
         retry_cap_seconds: float = 8.0,
         parallel_read_tools: bool = True,
         enable_self_correction: bool = True,
+        max_reply_repairs: int = 2,
     ):
         self.model = model
         self.tool_registry = tool_registry
@@ -76,6 +77,7 @@ class AsyncAgentLoop:
         self.retry_cap_seconds = retry_cap_seconds
         self.parallel_read_tools = parallel_read_tools
         self.enable_self_correction = enable_self_correction
+        self.max_reply_repairs = max(1, int(max_reply_repairs))
 
     @staticmethod
     async def _emit(on_event: Callable[[dict[str, Any]], Any] | None, event_type: str, payload: dict[str, Any]) -> None:
@@ -291,7 +293,9 @@ class AsyncAgentLoop:
                     )
                     if isinstance(decision, dict) and decision.get("action") == "reply":
                         reply_error = self.hooks.validate_reply(decision, allowed_refs, trace)
-                        if reply_error and self.enable_self_correction:
+                        for _repair in range(self.max_reply_repairs):
+                            if not reply_error or not self.enable_self_correction:
+                                break
                             decision = await self.call_model(
                                 policy,
                                 messages + visible_turn,
@@ -310,6 +314,7 @@ class AsyncAgentLoop:
                             if not isinstance(decision, dict) or decision.get("action") != "reply":
                                 await self._emit(on_event, "error", {"status": "invalid_model_decision"})
                                 return fail("invalid_model_decision", "reply_correction_returned_non_reply")
+                            reply_error = self.hooks.validate_reply(decision, allowed_refs, trace)
                 except RunCancelled:
                     return fail("cancelled", "host_cancelled_tool_run")
                 except CheckpointAdmissionError:

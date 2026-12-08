@@ -46,7 +46,13 @@ from omnishop.agent.tools import AccessContext, Catalog, Orders, resolve_order_p
 from omnishop.retrieval.catalog_asin_index import CatalogAsinIndex
 from omnishop.retrieval.catalog_metadata_index import CatalogMetadataIndex
 from omnishop.retrieval.order_index import OrderIndex
-from omnishop.runtime.agent_loop import LoopHooks, Reply, default_validate_reply, tool_message
+from omnishop.runtime.agent_loop import (
+    LoopHooks,
+    Reply,
+    default_project_context,
+    default_validate_reply,
+    tool_message,
+)
 from omnishop.runtime.artifacts import digest
 from omnishop.runtime.async_loop import AsyncAgentLoop
 from omnishop.runtime.context_manager import ContextBudget, compress_tool_payload, pack_context_prefix_friendly
@@ -208,6 +214,9 @@ class AsyncShoppingSession:
         context_budget: ContextBudget | None = None,
         prefix_cache_friendly: bool = True,
         user_memory_store: UserMemoryStore | None = None,
+        use_context_projection: bool = True,
+        legacy_history_turns: int = HISTORY_TURNS,
+        max_reply_repairs: int = 2,
     ):
         self.catalog = catalog
         self.orders = orders
@@ -233,6 +242,9 @@ class AsyncShoppingSession:
         self.context_budget = context_budget or ContextBudget()
         self.prefix_cache_friendly = prefix_cache_friendly
         self.user_memory_store = user_memory_store
+        self.use_context_projection = use_context_projection
+        self.legacy_history_turns = max(1, int(legacy_history_turns))
+        self.max_reply_repairs = max(1, int(max_reply_repairs))
 
         if self.session_store is not None:
             hist, mem_state = self.session_store.load_state(self.session_id, self.access.user_id)
@@ -387,7 +399,7 @@ class AsyncShoppingSession:
         static_policy = build_policy(active_tools)
         user_msg: dict[str, Any] = {"role": "user", "content": message}
         host_msgs: list[dict[str, Any]] = []
-        catalog_tasks = self.history[-1].get("catalog_tasks", []) if self.history else []
+        catalog_tasks = self.history[-1].get("catalog_tasks", []) if (self.history and self.use_context_projection) else []
         if catalog_tasks:
             host_msgs.append(tool_message(TASK_OBSERVATION, {"status": "ok", "data": catalog_tasks, "evidence_refs": []}))
 
@@ -571,7 +583,7 @@ class AsyncShoppingSession:
                             session_id=self.session_id,
                         )
             else:
-                self.history = self.history[-HISTORY_TURNS:]
+                self.history = self.history[-self.legacy_history_turns:]
 
             if self.session_store is not None:
                 mem_state = (
@@ -593,7 +605,7 @@ class AsyncShoppingSession:
             hooks=LoopHooks(
                 prepare_tool_call=prepare_tool_call,
                 after_tool_call=after_tool_call,
-                project_context=project_catalog_context,
+                project_context=project_catalog_context if self.use_context_projection else default_project_context,
                 summarize_tool_result=remembered_result,
                 validate_reply=default_validate_reply,
                 build_reply_request=final_reply_request,
@@ -602,6 +614,7 @@ class AsyncShoppingSession:
             ),
             parallel_read_tools=parallel_tools,
             enable_self_correction=self.enable_self_correction,
+            max_reply_repairs=self.max_reply_repairs,
         )
         model_calls: list[dict[str, Any]] = []
         execution_events: list[dict[str, Any]] = []

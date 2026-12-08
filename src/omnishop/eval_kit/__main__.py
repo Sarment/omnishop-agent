@@ -413,13 +413,14 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
                 grant = sc.account is not None
                 access = AccessContext(sc.account, assets.reference_at, TZ, grant, grant)
                 after_sales = AfterSales(assets.orders, assets.policy, db_path, price_history=prices)
+                naive = bool(getattr(args, "naive_baseline", False))
                 model = AsyncGLMDecisionModel(
                     api_key,
                     model=args.model,
                     mode="function_calling",
                     stream=True,
                     reasoning_effort="low",
-                    allow_parallel_tool_calls=True,
+                    allow_parallel_tool_calls=not naive,
                 )
                 sess = AsyncShoppingSession(
                     catalog=assets.catalog,
@@ -431,9 +432,13 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
                     store_arrivals=assets.arrivals,
                     knowledge_path=assets.knowledge_path,
                     review_date=REVIEW_DATE,
-                    semantic_reranker=knowledge_reranker,
-                    enable_three_tier_memory=not args.legacy_memory,
-                    prefix_cache_friendly=not args.legacy_memory,
+                    semantic_reranker=None if naive else knowledge_reranker,
+                    enable_self_correction=True,
+                    max_reply_repairs=1 if naive else 2,
+                    enable_three_tier_memory=not (args.legacy_memory or naive),
+                    prefix_cache_friendly=not (args.legacy_memory or naive),
+                    use_context_projection=not naive,
+                    legacy_history_turns=2 if naive else 6,
                 )
                 try:
                     rec = await run_simulated_scenario(
@@ -443,7 +448,8 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
                         db_snapshot_fn=lambda: _db_snapshot(db_path),
                         rates=assets.rates,
                         judge=judge if args.grade_semantic else None,
-                        route_enabled=not getattr(args, "no_route_tools", False),
+                        route_enabled=not (getattr(args, "no_route_tools", False) or naive),
+                        parallel_reads=not naive,
                     )
                 finally:
                     await model.close()
@@ -543,6 +549,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--grade-semantic", action="store_true")
     p_sim.add_argument("--legacy-memory", action="store_true", help="Disable 3-tier memory and prefix caching for ablation")
     p_sim.add_argument("--no-route-tools", action="store_true", help="Disable intent tool pruning (inject all authorized tools)")
+    p_sim.add_argument("--naive-baseline", action="store_true", help="Run Day-1 baseline (no self-correction, no parallel tools, no context projection, 2-turn window, no reranker)")
     p_sim.add_argument("--baseline-jsonl", type=Path, default=None, help="Optional baseline sim_records.jsonl for paired A/B stats")
 
     p_b80 = sub.add_parser("build-sim80", help="Generate 80 database-grounded multi-turn commerce scenarios")

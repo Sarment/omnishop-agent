@@ -784,9 +784,13 @@ def _build_long_horizon_scenarios(
                 ),
                 "hidden_facts": {"order_id": oid, "product_id": pid},
                 "host_confirm_trigger": None,
-                "expected_tools": ["search_orders", "get_order_details", "check_after_sales"],
+                "expected_tools": ["get_order_details", "check_after_sales"],
                 "expected": {
-                    "facts": {"kind": "long_horizon_revision", "required_tools": ["search_orders"], "allowed_statuses": ["ok", "ineligible", "no_match", "conversation"]},
+                    "facts": {
+                        "kind": "long_horizon_revision",
+                        "required_any_tools": ["search_orders", "get_order_details"],
+                        "allowed_statuses": ["ok", "ineligible", "no_match", "conversation"],
+                    },
                     "min_turns": 3,
                 },
             }

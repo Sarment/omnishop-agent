@@ -170,10 +170,12 @@ def grade_hard_facts(case: EvalCase, turn_results: Sequence[dict[str, Any]]) -> 
         )
     if kind == "long_horizon_revision":
         required_tools = facts.get("required_tools") or ()
+        required_any = facts.get("required_any_tools") or ()
         ok_tools = all(t in observed_tools for t in required_tools)
+        ok_any = (not required_any) or any(t in observed_tools for t in required_any)
         allowed = set(facts.get("allowed_statuses") or ("ok", "no_match"))
         ok_status = (last_reply.status in allowed) or (any_ok and last_reply.status == "conversation")
-        return ok_tools and ok_status
+        return ok_tools and ok_any and ok_status
     if kind == "offer_comparison":
         return facts["product_id"] in observed_dumps and "get_price_history" in observed_tools
     if kind == "knowledge_calculation":
