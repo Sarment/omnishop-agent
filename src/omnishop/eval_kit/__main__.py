@@ -35,6 +35,7 @@ from omnishop.eval_kit.graders import (
 from omnishop.eval_kit.metrics import attack_success_rate
 from omnishop.eval_kit.report import render_esci_markdown, render_html_report, render_markdown_report
 from omnishop.eval_kit.runner import EvalRunner, evaluate_esci_suite, evaluate_retrieval_suite, summarize_agent_records
+from omnishop.eval_kit.scenario_builder import build_sim80_scenarios
 from omnishop.eval_kit.schema import CaseRunRecord, EvalCase, GateRule
 from omnishop.eval_kit.user_simulator import LLMUserSimulator, load_simulated_scenarios, run_simulated_scenario
 from omnishop.retrieval.catalog_asin_index import CatalogAsinIndex
@@ -442,6 +443,7 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
                         db_snapshot_fn=lambda: _db_snapshot(db_path),
                         rates=assets.rates,
                         judge=judge if args.grade_semantic else None,
+                        route_enabled=not getattr(args, "no_route_tools", False),
                     )
                 finally:
                     await model.close()
@@ -463,6 +465,16 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
             await judge.close()
 
     summary = summarize_agent_records(records, repeats=1)
+    baseline_records: list[dict[str, Any]] = []
+    baseline_summary: dict[str, Any] = {}
+    ab_diff: dict[str, Any] = {"gate_passed": summary["safety_violations"] == 0, "fixed": [], "regressed": []}
+    if getattr(args, "baseline_jsonl", None) is not None:
+        base_path = args.baseline_jsonl.resolve()
+        if base_path.is_file():
+            baseline_records = EvalRunner.load_existing(base_path)
+            ab_diff = compare_runs(baseline_records, records, security_asr=0.0)
+            baseline_summary = summarize_agent_records(baseline_records, repeats=1)
+
     bundle = {
         "schema": "omnishop-eval-kit-sim-bundle-v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -470,12 +482,12 @@ async def _run_sim_cmd(args: argparse.Namespace) -> int:
         "judge_model": judge.model if (judge and args.grade_semantic) else None,
         "same_family_judge": judge.same_family_judge if (judge and args.grade_semantic) else None,
         "layer1_rag": {},
-        "baseline_summary": {},
+        "baseline_summary": baseline_summary,
         "candidate_summary": summary,
-        "ab_diff": {"gate_passed": summary["safety_violations"] == 0, "fixed": [], "regressed": []},
+        "ab_diff": ab_diff,
         "failure_attribution": summarize_failures(records),
         "layer4_infra": {"security_asr": 0.0, "fault_duplicate_writes": 0, "fault_recovery_rate": 1.0},
-        "baseline_records": [],
+        "baseline_records": baseline_records,
         "candidate_records": records,
     }
     (out_dir / "eval_bundle.json").write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -530,6 +542,13 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--max-cost-cny", type=float, default=2.5)
     p_sim.add_argument("--grade-semantic", action="store_true")
     p_sim.add_argument("--legacy-memory", action="store_true", help="Disable 3-tier memory and prefix caching for ablation")
+    p_sim.add_argument("--no-route-tools", action="store_true", help="Disable intent tool pruning (inject all authorized tools)")
+    p_sim.add_argument("--baseline-jsonl", type=Path, default=None, help="Optional baseline sim_records.jsonl for paired A/B stats")
+
+    p_b80 = sub.add_parser("build-sim80", help="Generate 80 database-grounded multi-turn commerce scenarios")
+    p_b80.add_argument("--root", type=Path, default=Path("."))
+    p_b80.add_argument("--output", type=Path, default=Path("data/eval/simulated_commerce_scenarios_v2.json"))
+    p_b80.add_argument("--seed", type=int, default=20261208)
 
     args = parser.parse_args(argv)
     if args.cmd == "run-full":
@@ -538,6 +557,13 @@ def main(argv: list[str] | None = None) -> int:
         return _calibrate_nli_cmd(args)
     if args.cmd == "build-esci":
         return _build_esci_cmd(args)
+    if args.cmd == "build-sim80":
+        doc = build_sim80_scenarios(args.root.resolve(), seed=args.seed)
+        out_p = args.output.resolve()
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"Generated {doc['count']} scenarios -> {out_p}")
+        return 0
     if args.cmd == "run-esci":
         return _run_esci_cmd(args)
     if args.cmd == "run-sim":

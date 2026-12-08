@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass, field
 import json
 import os
@@ -189,12 +190,19 @@ class LLMUserSimulator:
             payload["reasoning_effort"] = "low"
 
         client = self._get_client()
-        resp = await client.post(
-            self.base_url,
-            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-            json=payload,
-        )
-        resp.raise_for_status()
+        resp = None
+        for attempt in range(5):
+            resp = await client.post(
+                self.base_url,
+                headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+                json=payload,
+            )
+            if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 4:
+                resp.raise_for_status()
+                break
+            retry_after = float(resp.headers.get("Retry-After") or (1.5 * (2**attempt)))
+            await asyncio.sleep(min(retry_after, 12.0))
+        assert resp is not None
         content = (resp.json()["choices"][0]["message"]["content"] or "").strip()
         if not content or (_DONE_RE.search(content) and len(transcript) >= int(scenario.expected.get("min_turns", 1))):
             return None

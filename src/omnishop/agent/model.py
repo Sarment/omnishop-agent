@@ -322,7 +322,10 @@ def final_reply_request(planning_policy, messages, turn_start, *, correct_no_mat
     elif error_feedback:
         policy += (f'\nThe previous answer failed validation ({error_feedback}). '
                    'Return a single JSON reply object with valid status, non-empty text, and citations '
-                   'copied verbatim from the tool results shown in this turn.\n')
+                   'copied verbatim from the tool results shown in this turn. '
+                   'If no tool returned evidence_refs in this turn (so citations must be []), do NOT use status "ok"; '
+                   'choose "conversation", "clarification_needed", "forbidden", or "unavailable" '
+                   '(use "no_match" only if a tool returned no_match).\n')
     return policy, [*messages[:turn_start], *(message for message in messages[turn_start:]
                                              if message['role'] != 'assistant')]
 

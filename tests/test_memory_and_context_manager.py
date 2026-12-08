@@ -291,6 +291,11 @@ def test_async_session_self_correction_works_with_prefix_cache_friendly(tmp_path
         )
         out = await sess.run_turn("Looking for a lens cap")
         assert len(model.calls) == 2
+        assert model.calls[0]["messages"][-1] == {"role": "user", "content": "Looking for a lens cap"}
+        assert any(
+            m.get("role") == "tool" and m.get("name") == "host_runtime_context"
+            for m in model.calls[0]["messages"][:-1]
+        )
         assert out.status == "clarification_needed"
         assert out.text == "Please confirm lens diameter."
         assert len(sess.history) == 1

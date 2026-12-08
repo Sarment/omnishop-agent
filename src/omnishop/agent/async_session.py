@@ -385,10 +385,11 @@ class AsyncShoppingSession:
             return base + RUNTIME_CONTEXT_HEADER + json.dumps(_runtime_ctx(selected), ensure_ascii=False, separators=(",", ":"))
 
         static_policy = build_policy(active_tools)
-        turn_msgs: list[dict[str, Any]] = [{"role": "user", "content": message}]
+        user_msg: dict[str, Any] = {"role": "user", "content": message}
+        host_msgs: list[dict[str, Any]] = []
         catalog_tasks = self.history[-1].get("catalog_tasks", []) if self.history else []
         if catalog_tasks:
-            turn_msgs.append(tool_message(TASK_OBSERVATION, {"status": "ok", "data": catalog_tasks, "evidence_refs": []}))
+            host_msgs.append(tool_message(TASK_OBSERVATION, {"status": "ok", "data": catalog_tasks, "evidence_refs": []}))
 
         recalled_refs: set[str] = set()
         if self.enable_three_tier_memory:
@@ -401,20 +402,8 @@ class AsyncShoppingSession:
                 allow_follow_reads=bool(self.access.allow_follow_reads),
                 top_k=3,
             )
-            packed = pack_context_prefix_friendly(
-                static_policy,
-                self.history,
-                turn_msgs,
-                dynamic_context_blocks=(),
-                budget=self.context_budget,
-                recent_window=self.recent_window,
-            )
-            prior = packed.messages[: len(packed.messages) - len(turn_msgs)]
-            avail_refs = set(packed.evidence_refs) | recalled_refs | self.summary.all_refs()
-            static_prefix_sha = packed.static_prefix_sha256
-
             if self.prefix_cache_friendly:
-                turn_msgs.append(
+                host_msgs.append(
                     tool_message(
                         "host_runtime_context",
                         {"status": "ok", "data": _runtime_ctx(active_tools), "evidence_refs": []},
@@ -422,14 +411,14 @@ class AsyncShoppingSession:
                 )
             summary_block = self.summary.to_context_block(max_tokens=550)
             if summary_block is not None:
-                turn_msgs.append(
+                host_msgs.append(
                     tool_message(
                         "host_session_memory",
                         {"status": "ok", "data": summary_block["content"], "evidence_refs": sorted(self.summary.all_refs())},
                     )
                 )
             if recalled_cards:
-                turn_msgs.append(
+                host_msgs.append(
                     tool_message(
                         "host_recalled_memory",
                         {"status": "ok", "data": recalled_cards, "evidence_refs": sorted(recalled_refs)},
@@ -438,7 +427,7 @@ class AsyncShoppingSession:
             if self.user_memory_store is not None and self.access.user_id:
                 profile = self.user_memory_store.inspect_active(self.access.user_id)
                 if profile:
-                    turn_msgs.append(
+                    host_msgs.append(
                         tool_message(
                             "host_user_profile",
                             {
@@ -451,8 +440,21 @@ class AsyncShoppingSession:
                             },
                         )
                     )
+            turn_msgs = [*host_msgs, user_msg]
+            packed = pack_context_prefix_friendly(
+                static_policy,
+                self.history,
+                turn_msgs,
+                dynamic_context_blocks=(),
+                budget=self.context_budget,
+                recent_window=self.recent_window,
+            )
+            prior = packed.messages[: len(packed.messages) - len(turn_msgs)]
+            avail_refs = set(packed.evidence_refs) | recalled_refs | self.summary.all_refs()
+            static_prefix_sha = packed.static_prefix_sha256
             context_tokens = packed.token_breakdown.get("total_tokens", 0)
         else:
+            turn_msgs = [*host_msgs, user_msg]
             prior = [m for t in self.history for m in t["messages"]]
             avail_refs = {r for t in self.history for r in t["refs"]}
             from hashlib import sha256 as _sha256
@@ -532,7 +534,7 @@ class AsyncShoppingSession:
             ]
             vis_mem = [(n, item) for n, item in vis_mem if item is not None]
             retained = [
-                turn_msgs[0],
+                user_msg,
                 *(tool_message(n, item) for n, item in vis_mem),
                 {"role": "assistant", "content": decision["text"]},
             ]

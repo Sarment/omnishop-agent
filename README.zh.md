@@ -13,7 +13,7 @@
 - **零业务依赖运行内核（[`src/omnishop/runtime/`](src/omnishop/runtime/)）**：支持同步/异步执行循环（`AgentLoop`、`AsyncAgentLoop`）、原生 Function Calling 只读并发与写操作串行互斥、HTTP 429/503 `Retry-After` 退避重试、基于 SQLite 的持久工具步骤检查点与重启对账、分层 Token 预算裁剪与工具载荷压缩（`context_manager.py`），以及 OpenTelemetry 兼容链路追踪。
 - **统一异步会话、三层记忆与 SSE 网关（[`src/omnishop/agent/`](src/omnishop/agent/)、[`src/omnishop/server/`](src/omnishop/server/)）**：`AsyncShoppingSession` 统一驱动内置网页前端（`GET /`）、CLI、评测器与鉴权流式接口（`/v1/chat`、`/v1/chat/stream`），具备 Bearer Token 鉴权、滑动窗口限流、SQLite 会话持久化、三层记忆（4 轮最近对话滑窗 + 滚动摘要 + 情景记忆卡索引 + 跨会话用户偏好库 `memory.py` 与撤权实时清除），以及通用模型适配器 `OpenAICompatibleDecisionModel`（支持一键切换 OpenAI / DeepSeek / Qwen / 本地 vLLM / 智谱 GLM）。
 - **全量索引、Faiss 近似最近邻与本地重排（[`src/omnishop/retrieval/`](src/omnishop/retrieval/)）**：覆盖 60,969 笔订单的二级索引、335,169 条商品的预算/类目前置过滤索引、`PersistentBM25 + MMapVectorIndex`、Faiss `HNSW` / `IVF-PQ` 近似索引、否定词降权与多路融合查询改写（`query_rewrite.py`），以及本地 CPU ONNX Cross-Encoder 重排。
-- **4 层自动化评测流水线（[`src/omnishop/eval_kit/`](src/omnishop/eval_kit/)）**：覆盖检索指标（`Precision@K`、`Recall@K`、`MRR`、`NDCG`、`MAP` 与 500 题真实 Amazon ESCI 评测）、生成忠实度（原子陈述核验、`Citation Precision/Recall`、`Answer Relevancy` 及本地 `DeBERTa-v3-small` NLI 独立交叉校准与 `Cohen's Kappa`）、Agent 多轮稳定性（`pass@1`、`pass@k`、`pass^k`、`Tool F1`、30 个动态 `LLMUserSimulator` 模拟买家场景、7 分类失败自动归因），以及耗时/成本统计、提示词注入攻破率 `ASR`、McNemar/Bootstrap 显著性检验、CI 门禁和单文件交互式 HTML 报告（[`eval_report.html`](benchmarks/results/eval_kit_sim_v2/eval_report.html)）。
+- **4 层自动化评测流水线（[`src/omnishop/eval_kit/`](src/omnishop/eval_kit/)）**：覆盖检索指标（`Precision@K`、`Recall@K`、`MRR`、`NDCG`、`MAP` 与 500 题真实 Amazon ESCI 评测）、生成忠实度（原子陈述核验、`Citation Precision/Recall`、`Answer Relevancy` 及本地 `DeBERTa-v3-small` NLI 独立交叉校准与 `Cohen's Kappa`）、Agent 多轮稳定性（`pass@1`、`pass@k`、`pass^k`、`Tool F1`、**80 个**真实数据库约束的动态 `LLMUserSimulator` 场景覆盖 8 大能力、7 分类失败自动归因），以及耗时/成本统计、提示词注入攻破率 `ASR`、McNemar/Bootstrap 显著性检验、CI 门禁和单文件交互式 HTML 报告（[`eval_report.html`](benchmarks/results/eval_kit_sim_80/eval_report.html)）。
 
 ## 在线演示前端与系统架构
 
@@ -33,7 +33,7 @@ flowchart LR
 
 ## 可复现实验与核心实测数据
 
-> 所有脚本与原始输出均保存在 [`benchmarks/`](benchmarks/)。冻结回归集（`eval_kit_v1` / `eval_kit_v2`）含 30 条标注 RAG 查询与 22 个电商多轮场景（每组重复 3 次）；真实人与动态模拟买家评测包含 500 题 Amazon ESCI 查询与 30 个目标驱动的 `LLMUserSimulator` 场景。
+> 所有脚本与原始输出均保存在 [`benchmarks/`](benchmarks/)。冻结回归集（`eval_kit_v1` / `eval_kit_v2`）含 30 条标注 RAG 查询与 22 个电商多轮场景（每组重复 3 次）；真实人与动态模拟买家评测包含 500 题 Amazon ESCI 查询与 **80 个**真实数据库约束的 `LLMUserSimulator` 场景（`48 sim_dev + 32 sim_held_out`，覆盖 8 大核心能力）。
 
 ### 1. 四层综合回归评测（[`eval_kit_v2`](benchmarks/results/eval_kit_v2/eval_summary.md) · 对比基线 [`eval_kit_v1`](benchmarks/results/eval_kit_v1/eval_summary.md)）
 
@@ -53,7 +53,7 @@ flowchart LR
 | **商品前置过滤索引**（[`exp1`](benchmarks/results/exp1_storage_retrieval.md)） | 335,169 条商品（24 条跨类目约束查询） | 类目+预算 P50 `6.46 ms → 5.75 ms`，满额返回率 **100%**，硬条件违规 **`0`** |
 | **Faiss `HNSW` / `IVF-PQ` 压缩**（[`exp5`](benchmarks/results/exp5_ann_pareto.md)） | 419,717 × 1024 维真实向量 | `HNSW(M=32, ef=64)` P50 `51.33 → 0.83 ms`（**61.8x 加速**，Recall@50 `94.3%`，MRR 无损 `0.5510`）；`IVF-PQ` 压缩 **51.5x**（`31.82 MB`），P50 `0.29 ms` |
 | **Amazon ESCI + 查询改写**（[`ESCI-500`](benchmarks/results/eval_kit_esci_500/esci_summary.md)） | 500 条真实人类查询 / 9,077 商品 | 查询改写多路 RRF + MiniLM 将 `MRR@10` 从 `0.7686 → 0.8253`（Bootstrap **`+0.0567, p=0.0000`**），否定过滤切片达 `0.7524` |
-| **动态模拟买家（基线 → 三层记忆）**（[`v1`](benchmarks/results/eval_kit_sim_v1/eval_summary.md) → [`v2`](benchmarks/results/eval_kit_sim_v2/eval_summary.md)） | 30 场景（18 `sim_dev` + 12 `sim_held_out`） | `pass@1` 从 **`76.7% → 96.7%`**（29/30），`Tool F1` `0.717 → 0.788`，成功均价 `¥0.0442 → ¥0.0349`（**-21.1%**），数据库断言 **100.0%**，越权写 **`0`**；经 `DeBERTa-v3-small` 交叉审计 125 条陈述（LLM 忠实度 `81.6%` vs NLI `52.8%`，`Cohen's Kappa = 0.1043`） |
+| **80 场景配对动态模拟买家评测**（[`UserSim-80`](benchmarks/results/eval_kit_sim_80/eval_summary.md) · [`v1`](benchmarks/results/eval_kit_sim_v1/eval_summary.md) → [`v2`](benchmarks/results/eval_kit_sim_v2/eval_summary.md)） | `80` 场景（`48 Dev + 32 Held-Out`，8 大能力） | 对比旧版基线（`86.2%`，69/80），三层记忆 + 静态前缀版将 **`pass@1` 提升至 `88.8%`（71/80）**，`sim_dev` `79.2% → 89.6%`，忠实度 `84.1% → 87.3%`（幻觉率降 3.2 个百分点），引用精确率 `89.9% → 95.6%`，回答相关性 `0.852 → 0.890`，P50 延迟 `9,221 → 6,957 ms`（**-24.6%**），`Tool F1` `0.656 → 0.684`，越权写 **`0`**，经 `DeBERTa-v3-small` 交叉审计 652 条陈述（`Cohen's Kappa = 0.0539`）；且 CI 门禁曾在早先版本真实拦截到一次 `77.5%` 回归，定位修复消息顺序后恢复 **PASSED** |
 | **动态裁剪 vs 固定工具保前缀**（[`exp7`](benchmarks/results/exp7_prefix_cache_tradeoff.md)） | 6 个跨引擎多轮场景（`glm-5.3-flash`） | 固定全量工具把前缀缓存命中率提升到 **`14.8%`**（命中 `9,664` Tokens），但平均总 Prompt Tokens 从 `51,621` 涨到 `65,083`，`pass@1` 从 `83.3%` 降到 `66.7%`，单次成功成本上升 **38.1%**（`¥0.05472 → ¥0.07558`），用数据实测证明十几工具规模下动态裁剪更优 |
 | **20 轮记忆与撤权隔离**（[`exp6`](benchmarks/results/exp6_memory_context.md)） | 20 轮长对话 + 50 轮撤权检验 | 第 10/15/20 轮对首轮商品召回 **`0.0% → 100.0%`**，唯一系统前缀 **`20 → 1`**，撤权隐私泄露 **`0`** |
 | **故障注入与高并发竞态**（[`exp2`](benchmarks/results/exp2_fault_injection.md)） | 100 次崩溃 + 8 进程 400 次竞争 + 100 次 429/503 | 重复写入 **`0`**，崩溃重启洁净恢复率 **100.0%**，SQLite 锁冲突 **`0`** |
