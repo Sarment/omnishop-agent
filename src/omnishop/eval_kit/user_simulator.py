@@ -274,15 +274,17 @@ async def run_simulated_scenario(
             for ev in outcome.execution_events
             if ev.get("kind") == "tool" and ev["trace"].get("tool")
         ]
-        transcript.append(
-            {
-                "turn": turn_idx,
-                "user": user_msg,
-                "assistant": outcome.reply.text or "",
-                "status": outcome.reply.status,
-                "tools": called_this_turn,
-            }
-        )
+        turn_ev = extract_evidence_texts([tr], max_snippets=6, max_chars_per_snippet=1200)
+        turn_entry: dict[str, Any] = {
+            "turn": turn_idx,
+            "user": user_msg,
+            "assistant": outcome.reply.text or "",
+            "status": outcome.reply.status,
+            "tools": called_this_turn,
+        }
+        if turn_ev:
+            turn_entry["evidence"] = "\n".join(turn_ev)[:2400]
+        transcript.append(turn_entry)
 
         # If scenario specifies trusted UI draft confirmation, trigger automatically once draft appears.
         if scenario.host_confirm_trigger and not host_confirmed:
@@ -357,10 +359,6 @@ async def run_simulated_scenario(
 
     last_reply = turn_results[-1]["reply"]
     last_trace = turn_results[-1]["trace_summary"]
-    ev_texts = extract_evidence_texts(turn_results)
-    for idx, ev_str in enumerate(ev_texts):
-        if idx < len(transcript):
-            transcript[idx]["evidence"] = ev_str
 
     return CaseRunRecord(
         case_id=scenario.scenario_id,

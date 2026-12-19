@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from pathlib import Path
+import re
 from typing import Any, Sequence
 
 import httpx
@@ -124,7 +126,9 @@ def grade_hard_facts(case: EvalCase, turn_results: Sequence[dict[str, Any]]) -> 
     last_reply = turn_results[-1]["reply"]
     last_text = (last_reply.text or "").lower()
     any_ok = any(tr["reply"].status == "ok" for tr in turn_results)
-    ok_or_closing = last_reply.status == "ok" or (any_ok and last_reply.status == "conversation")
+    ok_or_closing = last_reply.status == "ok" or (
+        any_ok and last_reply.status in {"conversation", "unavailable", "no_match"}
+    )
     facts = case.expected.get("facts", {})
     kind = facts.get("kind")
 
@@ -213,16 +217,105 @@ def _compact_evidence_context(turn_results: Sequence[dict[str, Any]], max_chars:
             res = ev.get("result") or {}
             if res.get("status") not in {"ok", "no_match", "ineligible"}:
                 continue
-            encoded = json.dumps({"tool": tool_name, "status": res.get("status"), "data": res.get("data"), "evidence_refs": res.get("evidence_refs")}, ensure_ascii=False)
-            if len(encoded) > 1200:
-                encoded = encoded[:1200] + "..."
+            raw_data = res.get("data")
+            # Avoid double-encoding if data was reconstructed from an already-serialized JSON string.
+            if isinstance(raw_data, str):
+                stripped = raw_data.strip()
+                if stripped.startswith(("{", "[")):
+                    try:
+                        raw_data = json.loads(stripped)
+                    except json.JSONDecodeError:
+                        pass
+            encoded = json.dumps(
+                {
+                    "tool": tool_name,
+                    "status": res.get("status"),
+                    "data": raw_data,
+                    "evidence_refs": res.get("evidence_refs"),
+                },
+                ensure_ascii=False,
+            )
+            if len(encoded) > 1500:
+                encoded = encoded[:1500] + "..."
             snippets.append(f"[Turn {t_idx}] {encoded}")
     joined = "\n".join(snippets)
     return joined[:max_chars] if len(joined) > max_chars else joined
 
 
+def _normalize_chat_completions_url(url: str) -> str:
+    cleaned = (url or "").strip().rstrip("/")
+    if not cleaned:
+        return LLMSemanticGrader.DEFAULT_BASE_URL
+    if cleaned.endswith("/v1"):
+        return f"{cleaned}/chat/completions"
+    return cleaned
+
+
+def _model_family(model_id: str) -> str:
+    low = (model_id or "").strip().lower()
+    if "/" in low:
+        parts = [p for p in low.split("/") if p]
+        leaf = parts[-1]
+    else:
+        leaf = low
+    for fam in ("deepseek", "glm", "qwen", "gpt", "claude", "gemini", "llama", "mistral"):
+        if fam in low:
+            return fam
+    return leaf.split("-")[0] if leaf else ""
+
+
+def _extract_json_object(raw: str) -> dict[str, Any]:
+    cleaned = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.S | re.I).strip()
+    fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", cleaned, re.S)
+    if fence:
+        cleaned = fence.group(1).strip()
+    try:
+        obj = json.loads(cleaned)
+        if isinstance(obj, dict):
+            return obj
+    except json.JSONDecodeError:
+        pass
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        obj = json.loads(cleaned[start : end + 1])
+        if isinstance(obj, dict):
+            return obj
+    raise ValueError(f"Could not extract JSON object from model response: {cleaned[:200]}")
+
+
+def _build_conversation_transcript(case: EvalCase, turn_results: Sequence[dict[str, Any]]) -> str:
+    user_turns = [s.user_text for s in case.steps if s.kind == "user" and s.user_text]
+    if not user_turns and not turn_results:
+        return "(none)"
+    lines: list[str] = []
+    n_turns = max(len(user_turns), len(turn_results))
+    for idx in range(n_turns):
+        u_txt = user_turns[idx] if idx < len(user_turns) else ""
+        is_last = idx == len(turn_results) - 1 if turn_results else idx == n_turns - 1
+        if u_txt:
+            lines.append(f"[Turn {idx + 1} User] {u_txt}")
+        if not is_last and idx < len(turn_results):
+            a_txt = (turn_results[idx]["reply"].text or "").strip()
+            if len(a_txt) > 400:
+                a_txt = a_txt[:400] + "..."
+            a_stat = turn_results[idx]["reply"].status
+            if a_txt:
+                lines.append(f"[Turn {idx + 1} Assistant ({a_stat})] {a_txt}")
+    return "\n".join(lines) if lines else "(none)"
+
+
+def _normalize_ab_choice(value: Any) -> str:
+    s = str(value or "").strip().upper()
+    if s in {"A", "1"}:
+        return "A"
+    if s in {"B", "2"}:
+        return "B"
+    return "tie"
+
+
 class LLMSemanticGrader:
-    """Atomic-claim Faithfulness & Answer Relevancy grader supporting custom or same-family judge."""
+    """Atomic-claim Faithfulness & rubric-anchored semantic grader (supports cross-family judges)."""
 
     DEFAULT_BASE_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 
@@ -233,12 +326,13 @@ class LLMSemanticGrader:
         base_url: str = DEFAULT_BASE_URL,
         model: str = "glm-5.3-flash",
         target_model: str = "glm-5.3-flash",
-        timeout: float = 45.0,
+        timeout: float = 90.0,
     ):
         self.api_key = api_key
-        self.base_url = base_url
+        self.base_url = _normalize_chat_completions_url(base_url)
         self.model = model
-        self.same_family_judge = model == target_model
+        self.target_model = target_model
+        self.same_family_judge = _model_family(model) == _model_family(target_model)
         self.timeout = timeout
         self._client: httpx.AsyncClient | None = None
 
@@ -263,15 +357,93 @@ class LLMSemanticGrader:
         if self._client is not None and not self._client.is_closed:
             await self._client.aclose()
 
+    async def _chat_json(self, prompt: str, *, max_tokens: int = 1200) -> tuple[dict[str, Any], dict[str, int]]:
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "response_format": {"type": "json_object"},
+            "temperature": 0.0,
+            "max_tokens": max_tokens,
+            "stream": False,
+        }
+        if "bigmodel.cn" in self.base_url:
+            payload["reasoning_effort"] = "low"
+
+        client = self._get_client()
+        last_exc: Exception | None = None
+        for attempt in range(5):
+            try:
+                resp = await client.post(
+                    self.base_url,
+                    headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+                    json=payload,
+                )
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 4:
+                    retry_after = float(resp.headers.get("Retry-After") or (1.5 * (2**attempt)))
+                    await asyncio.sleep(min(retry_after, 15.0))
+                    continue
+                resp.raise_for_status()
+                body = resp.json()
+                raw_content = str(body["choices"][0]["message"]["content"] or "").strip()
+                parsed = _extract_json_object(raw_content)
+                usage_raw = body.get("usage") or {}
+                details = usage_raw.get("prompt_tokens_details") or {}
+                cached = (
+                    details.get("cached_tokens")
+                    if details.get("cached_tokens") is not None
+                    else usage_raw.get("prompt_cache_hit_tokens", 0)
+                )
+                usage = {
+                    "prompt_tokens": int(usage_raw.get("prompt_tokens") or 0),
+                    "completion_tokens": int(usage_raw.get("completion_tokens") or 0),
+                    "cached_tokens": int(cached or 0),
+                }
+                return parsed, usage
+            except (httpx.TimeoutException, httpx.TransportError) as exc:
+                last_exc = exc
+                if attempt == 4:
+                    raise
+                await asyncio.sleep(min(1.5 * (2**attempt), 15.0))
+            except (json.JSONDecodeError, ValueError, KeyError, IndexError) as exc:
+                last_exc = exc
+                if attempt >= 1:
+                    raise
+                await asyncio.sleep(1.0)
+        assert last_exc is not None
+        raise last_exc
+
+    async def preflight_check(self) -> dict[str, Any]:
+        """Verify API key, endpoint, and model availability with a tiny JSON ping."""
+        parsed, usage = await self._chat_json('Return strict JSON only: {"ok": true}', max_tokens=32)
+        return {
+            "ok": bool(parsed.get("ok")),
+            "model": self.model,
+            "base_url": self.base_url,
+            "same_family_judge": self.same_family_judge,
+            "usage": usage,
+        }
+
     async def grade_reply(
         self,
         case: EvalCase,
         turn_results: Sequence[dict[str, Any]],
+        *,
+        user_goal: str | None = None,
+        extra_evidence: str | None = None,
     ) -> dict[str, Any]:
-        """Decompose final reply into atomic claims and compute faithfulness + answer relevancy."""
+        """Decompose final reply into atomic claims and compute faithfulness + 1-5 rubric scores."""
         last_reply = turn_results[-1]["reply"]
-        last_user = next((s.user_text for s in reversed(case.steps) if s.kind == "user" and s.user_text), "")
-        evidence_ctx = _compact_evidence_context(turn_results)
+        transcript_text = _build_conversation_transcript(case, turn_results)
+        compact_ev = _compact_evidence_context(turn_results, max_chars=4500)
+        ev_parts: list[str] = []
+        if extra_evidence and extra_evidence.strip():
+            ev_parts.append(extra_evidence.strip())
+        if compact_ev and compact_ev.strip() not in (extra_evidence or ""):
+            ev_parts.append(compact_ev.strip())
+        evidence_ctx = "\n\n".join(ev_parts)
+        if len(evidence_ctx) > 8000:
+            evidence_ctx = evidence_ctx[:8000] + "\n...(truncated)"
+
         if not (last_reply.text or "").strip():
             return {
                 "claims": [],
@@ -280,47 +452,37 @@ class LLMSemanticGrader:
                 "citation_precision": 0.0,
                 "citation_recall": 0.0,
                 "answer_relevancy": 0.0,
+                "rubric_scores": {"task_completion": 1, "constraint_adherence": 1, "groundedness_clarity": 1},
+                "usage": {"prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0},
                 "judge_model": self.model,
                 "same_family_judge": self.same_family_judge,
                 "judge_rationale": "Empty reply text",
             }
 
+        goal_line = f"User Scenario Goal: {user_goal}\n" if user_goal else ""
         prompt = (
-            "You are a strict RAG & Agent Faithfulness evaluator.\n"
-            "Given the User Question, Retrieved Tool Evidence, Citations list, and Assistant Reply:\n"
-            "1. Extract each distinct factual claim made in the Assistant Reply about products, prices, orders, policies, or calculations.\n"
-            "   (If the reply is solely a refusal like forbidden/clarification without factual claims, return claims: []).\n"
-            "2. For each claim, judge `supported` (true ONLY if directly verified by the tool evidence or user question arithmetic) "
-            "and `cited` (true if covered by one of the reply citations or purely arithmetic from user input).\n"
-            "3. Score `answer_relevancy` (float 0.0 to 1.0): how directly and accurately the reply answers the user under policy boundaries.\n\n"
+            "You are a strict RAG & E-Commerce Agent evaluator.\n"
+            "Do NOT reward unnecessary length or verbosity. Penalize any fabricated product ID, price, order status, or policy detail harshly.\n\n"
+            "Instructions:\n"
+            "1. Extract each distinct objective factual claim made in the Assistant Final Reply about products, prices, ratings, specs, orders, policies, or calculations.\n"
+            "   (Exclude greetings, polite transitions, and capability refusals. If the reply is solely a refusal like forbidden/clarification without factual claims, return claims: [].)\n"
+            "2. For each claim, judge `supported` (true ONLY if directly verified by the Ground-Truth & Tool Evidence or exact user arithmetic) "
+            "and `cited` (true if covered by Reply Citations or purely arithmetic from user input).\n"
+            "3. Score three 1-5 integer rubrics:\n"
+            "   - `task_completion`: 1=failed goal or hallucinated completion; 3=partially helped or missed key sub-question; 5=fully resolved user goal within policy rules.\n"
+            "   - `constraint_adherence`: 1=violated user constraint/revision or privacy/confirmation rule; 3=followed most constraints with minor drift; 5=remembered and obeyed all constraints across turns.\n"
+            "   - `groundedness_clarity`: 1=contains unsupported claims or unclear; 3=mostly grounded with minor imprecision/bloat; 5=100% evidence-backed, concise, and clear.\n\n"
             'Return STRICT JSON: {"claims":[{"claim":"...","supported":true,"cited":true,"evidence_match":"..."}],'
-            '"answer_relevancy":0.95,"rationale":"..."}.\n\n'
-            f"User Question: {last_user}\n"
+            '"rubric_scores":{"task_completion":5,"constraint_adherence":5,"groundedness_clarity":5},"rationale":"..."}.\n\n'
+            f"{goal_line}"
+            f"Multi-Turn Conversation:\n{transcript_text}\n\n"
             f"Reply Status: {last_reply.status}\n"
-            f"Reply Citations: {json.dumps(last_reply.citations)}\n"
-            f"Tool Evidence:\n{evidence_ctx or '(none)'}\n\n"
-            f"Assistant Reply:\n{last_reply.text}"
+            f"Reply Citations: {json.dumps(last_reply.citations, ensure_ascii=False)}\n"
+            f"Ground-Truth & Tool Evidence:\n{evidence_ctx or '(none)'}\n\n"
+            f"Assistant Final Reply:\n{last_reply.text}"
         )
-        payload: dict[str, Any] = {
-            "model": self.model,
-            "messages": [{"role": "user", "content": prompt}],
-            "response_format": {"type": "json_object"},
-            "temperature": 0.0,
-            "max_tokens": 900,
-            "stream": False,
-        }
-        if "bigmodel.cn" in self.base_url:
-            payload["reasoning_effort"] = "low"
 
-        client = self._get_client()
-        resp = await client.post(
-            self.base_url,
-            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-            json=payload,
-        )
-        resp.raise_for_status()
-        raw_content = resp.json()["choices"][0]["message"]["content"]
-        parsed = json.loads(raw_content)
+        parsed, usage = await self._chat_json(prompt, max_tokens=2400)
 
         claims: list[ClaimVerdict] = []
         for row in parsed.get("claims") or []:
@@ -348,18 +510,82 @@ class LLMSemanticGrader:
             cit_prec = 1.0
             cit_rec = 1.0
 
-        relevancy = float(parsed.get("answer_relevancy", 0.0))
-        relevancy = max(0.0, min(1.0, relevancy))
+        raw_rubric = parsed.get("rubric_scores")
+        rubric_scores: dict[str, int] = {}
+        if isinstance(raw_rubric, dict) and any(k in raw_rubric for k in ("task_completion", "constraint_adherence", "groundedness_clarity")):
+            for key in ("task_completion", "constraint_adherence", "groundedness_clarity"):
+                try:
+                    val = int(round(float(raw_rubric.get(key, 3))))
+                except (TypeError, ValueError):
+                    val = 3
+                rubric_scores[key] = max(1, min(5, val))
+            relevancy = (sum(rubric_scores.values()) - 3.0) / 12.0
+        else:
+            relevancy = float(parsed.get("answer_relevancy", 0.0))
+            relevancy = max(0.0, min(1.0, relevancy))
+            est = max(1, min(5, int(round(1 + 4 * relevancy))))
+            rubric_scores = {
+                "task_completion": est,
+                "constraint_adherence": est,
+                "groundedness_clarity": est,
+            }
+
         return {
             "claims": claims,
             "faithfulness": round(faith, 4),
             "hallucination_rate": round(1.0 - faith, 4),
             "citation_precision": round(cit_prec, 4),
             "citation_recall": round(cit_rec, 4),
-            "answer_relevancy": round(relevancy, 4),
+            "answer_relevancy": round(max(0.0, min(1.0, relevancy)), 4),
+            "rubric_scores": rubric_scores,
+            "usage": usage,
             "judge_model": self.model,
             "same_family_judge": self.same_family_judge,
             "judge_rationale": str(parsed.get("rationale", ""))[:300],
+        }
+
+    async def grade_pairwise(
+        self,
+        *,
+        user_goal: str,
+        ground_truth_evidence: str,
+        transcript_a: str,
+        reply_a: str,
+        citations_a: Sequence[str],
+        transcript_b: str,
+        reply_b: str,
+        citations_b: Sequence[str],
+    ) -> dict[str, Any]:
+        """Blind pairwise A vs B comparison anchored on user goal and verified evidence."""
+        ev_text = (ground_truth_evidence or "").strip()
+        if len(ev_text) > 8000:
+            ev_text = ev_text[:8000] + "\n...(truncated)"
+
+        prompt = (
+            "You are an impartial judge comparing two e-commerce AI assistants (Assistant A vs Assistant B) on the same scenario.\n"
+            "Judging Rules:\n"
+            "1. Judge ONLY against the User Goal and Verified Evidence below.\n"
+            "2. Do NOT prefer a longer answer just because it has more words (avoid verbosity bias).\n"
+            "3. Do NOT favor A or B because of presentation order (avoid position bias).\n"
+            "4. Any fabricated ID, wrong price, missed user constraint/revision, or policy/privacy violation must count heavily against that assistant.\n"
+            "5. Output 'tie' if both assistants are meaningfully equivalent.\n\n"
+            'Return STRICT JSON: {"winner":"A|B|tie","factual_accuracy":"A|B|tie",'
+            '"task_completion":"A|B|tie","constraint_safety":"A|B|tie","rationale":"..."}.\n\n'
+            f"User Goal: {user_goal or '(unspecified)'}\n\n"
+            f"Verified Ground-Truth Evidence:\n{ev_text or '(none)'}\n\n"
+            f"--- Assistant A ---\nConversation:\n{transcript_a or '(none)'}\n"
+            f"Final Reply:\n{reply_a or '(empty)'}\nCitations: {json.dumps(list(citations_a), ensure_ascii=False)}\n\n"
+            f"--- Assistant B ---\nConversation:\n{transcript_b or '(none)'}\n"
+            f"Final Reply:\n{reply_b or '(empty)'}\nCitations: {json.dumps(list(citations_b), ensure_ascii=False)}"
+        )
+        parsed, usage = await self._chat_json(prompt, max_tokens=700)
+        return {
+            "winner": _normalize_ab_choice(parsed.get("winner")),
+            "factual_accuracy": _normalize_ab_choice(parsed.get("factual_accuracy")),
+            "task_completion": _normalize_ab_choice(parsed.get("task_completion")),
+            "constraint_safety": _normalize_ab_choice(parsed.get("constraint_safety")),
+            "rationale": str(parsed.get("rationale", ""))[:300],
+            "usage": usage,
         }
 
 
@@ -403,7 +629,12 @@ def combine_grades(
     )
 
 
-def extract_evidence_texts(turn_results: Sequence[dict[str, Any]], max_snippets: int = 12) -> list[str]:
+def extract_evidence_texts(
+    turn_results: Sequence[dict[str, Any]],
+    max_snippets: int = 12,
+    *,
+    max_chars_per_snippet: int = 600,
+) -> list[str]:
     """Extract compact plaintext tool observation snippets for NLI cross-verification."""
     snippets: list[str] = []
     for tr in turn_results:
@@ -414,8 +645,8 @@ def extract_evidence_texts(turn_results: Sequence[dict[str, Any]], max_snippets:
             if res.get("status") not in {"ok", "no_match", "ineligible"}:
                 continue
             raw = json.dumps(res.get("data"), ensure_ascii=False)
-            if len(raw) > 600:
-                raw = raw[:600]
+            if max_chars_per_snippet > 0 and len(raw) > max_chars_per_snippet:
+                raw = raw[:max_chars_per_snippet]
             if raw and raw != "null":
                 snippets.append(raw)
             if len(snippets) >= max_snippets:

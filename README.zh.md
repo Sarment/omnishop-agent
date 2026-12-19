@@ -54,6 +54,7 @@ flowchart LR
 | **Faiss `HNSW` / `IVF-PQ` 压缩**（[`exp5`](benchmarks/results/exp5_ann_pareto.md)） | 419,717 × 1024 维真实向量 | `HNSW(M=32, ef=64)` P50 `51.33 → 0.83 ms`（**61.8x 加速**，Recall@50 `94.3%`，MRR 无损 `0.5510`）；`IVF-PQ` 压缩 **51.5x**（`31.82 MB`），P50 `0.29 ms` |
 | **Amazon ESCI + 查询改写**（[`ESCI-500`](benchmarks/results/eval_kit_esci_500/esci_summary.md)） | 500 条真实人类查询 / 9,077 商品 | 查询改写多路 RRF + MiniLM 将 `MRR@10` 从 `0.7686 → 0.8253`（Bootstrap **`+0.0567, p=0.0000`**），否定过滤切片达 `0.7524` |
 | **80 场景端到端对照评测**（[`UserSim-80`](benchmarks/results/eval_kit_sim_80/eval_summary.md) · [`v1`](benchmarks/results/eval_kit_sim_v1/eval_summary.md) → [`v2`](benchmarks/results/eval_kit_sim_v2/eval_summary.md)） | `80` 场景（`48 Dev + 32 Held-Out`，8 大能力） | 对比 Day-1 基础版（`--naive-baseline`：串行调用、2 轮原始历史、无上下文投影与重排、1 次格式纠错）与完整优化版（三层记忆 + 静态前缀 + 上下文投影 + 并行读 + ONNX 重排 + 2 次有界纠错）：**`pass@1` 从 `80.0% → 86.2%`**（任务失败率降 **31.3%**；`sim_held_out` `75.0% → 84.4%`；长对话记忆 **`8/8` 全过**；订单类 `5/12 → 9/12`），`runtime_or_model_error` 从 **`9 → 4`（-55.6%）**，忠实度 `77.8% → 80.7%`，引用精确率 `86.3% → 92.0%`，回答相关性 `0.796 → 0.849`，Prompt Token `-6.8%`（`56,024 → 52,223`），成功均价 `¥0.04853 → ¥0.04511`，越权写 **`0`**；`DeBERTa-v3-small` 交叉审计 `648` 条陈述（`Cohen's Kappa = -0.0277`，反映出英文句级 NLI 在跨语言与结构化 JSON 证据上的局限）；CI 门禁：**PASSED** |
+| **跨模型正反盲测与评测驱动修复（Exp 8 · v1 → v2）**（[`Sim-80 v2`](benchmarks/results/eval_kit_sim_80_v2/eval_summary.md) · [`Exp 8 v1`](benchmarks/results/exp8_cross_family_judge/report.md) → [`Exp 8 v2`](benchmarks/results/exp8_cross_family_judge_v2/report.md)） | `80` 场景 × 正反盲测 + `30` 例高分歧三方盲审 | 引入异构模型 `deepseek-ai/DeepSeek-V4.1-Flash` 复核 `glm-5.3-flash`（本地库回填 76/80 场景完整依据、1–5 分离散档位、正反调换顺序防位置偏好）：初版 v1 同源 GLM 与第三方盲审 `Kappa = 0.0171`（漏判漏召回与金额单位错），而 DeepSeek 与第三方盲审偏好 `Kappa = 0.6465`；据此定位并修复双语知识重排误过滤、商品中文规格与大写词法漏匹配、工具美分整数缺少可读美元格式及后续诚实拒答误判 4 类回归缺陷。修复后 **v2 全量 `pass@1` 达 `92.5%`（`80.0% → 86.2% → 92.5%`，`p=0.0280`）**，数据库断言 **`100.0%`**，平均输入 Token 降 **`37.6%`**；DeepSeek 跨模型忠实度 **`76.5% → 85.3%`**，留出集 **`91.2%`**（盲测胜率 **`68.4%`**），复杂订单与长记忆 20 题 **`90.5%`**（盲测胜率 **`68.8%`**，顺序一致率 `95.0%`） |
 | **动态裁剪 vs 固定工具保前缀**（[`exp7`](benchmarks/results/exp7_prefix_cache_tradeoff.md)） | 6 个跨引擎多轮场景（`glm-5.3-flash`） | 固定全量工具把前缀缓存命中率提升到 **`14.8%`**（命中 `9,664` Tokens），但平均总 Prompt Tokens 从 `51,621` 涨到 `65,083`，`pass@1` 从 `83.3%` 降到 `66.7%`，单次成功成本上升 **38.1%**（`¥0.05472 → ¥0.07558`），用数据实测证明十几工具规模下动态裁剪更优 |
 | **20 轮记忆与撤权隔离**（[`exp6`](benchmarks/results/exp6_memory_context.md)） | 20 轮长对话 + 50 轮撤权检验 | 第 10/15/20 轮对首轮商品召回 **`0.0% → 100.0%`**，唯一系统前缀 **`20 → 1`**，撤权隐私泄露 **`0`** |
 | **故障注入与高并发竞态**（[`exp2`](benchmarks/results/exp2_fault_injection.md)） | 100 次崩溃 + 8 进程 400 次竞争 + 100 次 429/503 | 重复写入 **`0`**，崩溃重启洁净恢复率 **100.0%**，SQLite 锁冲突 **`0`** |
@@ -67,10 +68,10 @@ omnishop-agent/
 │   ├── runtime/       # 零业务依赖执行内核（AgentLoop、AsyncAgentLoop、ContextManager、DurableTools、StepStore、Tracing）
 │   ├── server/        # aiohttp HTTP/SSE 流式网关、零外部依赖 Web 聊天控制台（web_ui.py）与服务入口
 │   ├── agent/         # 电商工具集、AfterSales 状态机、AsyncShoppingSession、三层记忆、OpenAICompatibleDecisionModel、ToolRouter
-│   ├── retrieval/     # OrderIndex、CatalogMetadataIndex、CatalogAsinIndex、PersistentBM25、MMapVectorIndex、FaissANNIndex、QueryRewrite、ONNX 重排
-│   └── eval_kit/      # 4 层评测框架（ESCI 真实查询 + 动态模拟买家 + NLI 校准 + Bootstrap/McNemar + CI 门禁 + HTML 报告）
+│   ├── retrieval/     # OrderIndex、CatalogMetadataIndex、CatalogAsinIndex、PersistentBM25、MMapVectorIndex、FaissANNIndex、QueryRewrite、双语扩展（bilingual.py）、ONNX 重排
+│   └── eval_kit/      # 4 层评测框架（ESCI 真实查询 + 动态模拟买家 + 跨模型盲测/NLI 校准 + Bootstrap/McNemar + CI 门禁 + HTML 报告）
 ├── demo_data/         # < 2 MB 演示数据集与 1 秒本地建索引脚本（无需下载全量 75GB 索引）
-├── benchmarks/        # 7 套可复现实验脚本及真实评测报告（exp1-exp7、ESCI-500、UserSim-v1/v2）
+├── benchmarks/        # 8 套可复现实验脚本及真实评测报告（exp1-exp8、ESCI-500、UserSim-v1/v2、Sim-80 v2）
 ├── docs/              # 架构文档、持久步骤协议、中英文评测框架说明及界面截图
 ├── tests/             # 全量单元测试、模块边界 AST 检查与故障注入冒烟测试
 ├── Dockerfile         # 开箱即用的容器镜像配置

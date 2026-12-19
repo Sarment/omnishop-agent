@@ -17,6 +17,7 @@ from omnishop.pricing import catalog_price_minor
 from omnishop.agent.evidence import chunk_evidence, field_page
 from omnishop.agent.evidence_selection import focused_card
 from omnishop.agent.product_identity import identity_conflicts
+from omnishop.retrieval.bilingual import expand_bilingual_query, has_cjk
 from omnishop.retrieval.bm25 import TOKEN_RE, iter_jsonl, tokenize
 from omnishop.retrieval.hybrid import reciprocal_rank_fusion
 from omnishop.retrieval.source_catalog import search_source_catalog
@@ -568,10 +569,11 @@ class Catalog:
 
     def get_product_evidence(self, product, question, limit=3, *, query_vector=None,
                              use_dense=True, retrieval_details=None):
+        effective_question = expand_bilingual_query(question)
         vector = None
         if (use_dense and self.vector_index is not None and self.query_encoder is not None
                 and hasattr(self.vector_index, 'search_product_chunks')):
-            vector = self._encode_or_degrade(question, retrieval_details) if query_vector is None else query_vector
+            vector = self._encode_or_degrade(effective_question, retrieval_details) if query_vector is None else query_vector
         if vector is not None:
             hits = self.vector_index.search_product_chunks(
                 vector, product['parent_asin'], limit=limit, source_domain=product['source_domain'])
@@ -585,7 +587,7 @@ class Catalog:
                             seen.add(key)
                 return evidence
             # Unindexed products retain a clearly identified lexical fallback.
-        terms = set(tokenize(question)) - {"what", "which", "does", "this", "the", "is", "a", "it", "of"}
+        terms = set(tokenize(effective_question)) - {"what", "which", "does", "this", "the", "is", "a", "it", "of"}
         ranked = []
         for field, text in evidence_fields(product):
             cursor = 0
@@ -593,7 +595,7 @@ class Catalog:
                 sentence_start = text.find(sentence, cursor)
                 cursor = sentence_start + len(sentence)
                 anchors = {}
-                for match in TOKEN_RE.finditer(sentence):
+                for match in re.finditer(TOKEN_RE.pattern, sentence, re.I):
                     term = match.group().lower()
                     if term in terms:
                         anchors.setdefault(term, (sentence_start + match.start(), sentence_start + match.end()))
@@ -615,6 +617,26 @@ class Catalog:
                 seen.add(key)
             if len(result) == limit:
                 break
+        if not result and has_cjk(question):
+            def _field_priority(pair):
+                fld = pair[0]
+                if fld.startswith('features.'):
+                    return 0
+                if fld.startswith('description.'):
+                    return 1
+                if fld.startswith('attributes.'):
+                    return 2
+                return 3
+
+            for field, _ in sorted(evidence_fields(product), key=_field_priority):
+                page = field_page(product, field, start=0)
+                page['retrieval_method'] = 'bilingual_feature_fallback'
+                key = (page['field'], page['source_start'], page['source_end'])
+                if key not in seen:
+                    result.append(page)
+                    seen.add(key)
+                if len(result) >= limit:
+                    break
         return result
 
 

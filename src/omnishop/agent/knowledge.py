@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from omnishop.retrieval.bilingual import expand_bilingual_query, has_cjk
 from omnishop.retrieval.bm25 import BM25Index, tokenize
 
 
@@ -141,7 +142,8 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
     # A model-specific manual must not become evidence for a different or
     # unspecified product just because both queries mention "waterproof".
     try:
-        terms = tokenize(query)
+        effective_query = expand_bilingual_query(query)
+        terms = tokenize(effective_query)
         anchor_query = ' ' + ' '.join(terms) + ' '
         active_notes = reviewed_all
         for row in reviewed_all:
@@ -158,7 +160,7 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
             if any(group and not any(phrase in anchor_query for phrase in group) for group in (anchors, focus)):
                 continue
             if row['applicability']['kind'] == 'exact_model' and not any(
-                    re.search(r'(?<!\w)' + re.escape(entity) + r'(?!\w)', query, re.I)
+                    re.search(r'(?<!\w)' + re.escape(entity) + r'(?!\w)', effective_query, re.I)
                     for entity in row['applicability']['entities']):
                 continue
             scoped.append(row)
@@ -203,7 +205,9 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
                    or len(signal.intersection(tokenize(document['text']))) >= 2]
     by_id = {row["id"]: row for row in reviewed}
 
-    if semantic_reranker is not None and ranked_query:
+    has_ascii_alpha = any(t.isascii() and any(ch.isalpha() for ch in t) for t in terms)
+    rerank_query = ' '.join(t for t in terms if t.isascii()) if has_cjk(query) else effective_query
+    if semantic_reranker is not None and ranked_query and has_ascii_alpha:
         bm25_note_ids = list(dict.fromkeys(doc['parent_note_id'] for doc, _ in matches))
         if len(bm25_note_ids) < limit:
             fallback_docs = []
@@ -215,7 +219,7 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
                 if focus and not any(phrase in anchor_query for phrase in focus):
                     continue
                 if row['applicability']['kind'] == 'exact_model' and not any(
-                        re.search(r'(?<!\w)' + re.escape(entity) + r'(?!\w)', query, re.I)
+                        re.search(r'(?<!\w)' + re.escape(entity) + r'(?!\w)', effective_query, re.I)
                         for entity in row['applicability']['entities']):
                     continue
                 eligible_fallback[row['id']] = row
@@ -223,7 +227,7 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
                 doc_text = f"{row['title']}. {row['text']}" + (f" ({alias_hint})" if alias_hint else "")
                 fallback_docs.append((row['id'], doc_text))
             if fallback_docs:
-                for note_id, score in semantic_reranker.rerank(query, fallback_docs, top_k=limit):
+                for note_id, score in semantic_reranker.rerank(rerank_query, fallback_docs, top_k=limit):
                     if score < semantic_min_score:
                         continue
                     row = eligible_fallback[note_id]
@@ -234,7 +238,7 @@ def search_buying_knowledge(query, topic=None, limit=3, *, path=DEFAULT_GUIDES, 
         candidate_note_ids = list(dict.fromkeys(doc['parent_note_id'] for doc, _ in matches))
         if len(candidate_note_ids) > 1:
             note_docs = [(nid, f"{by_id[nid]['title']}. {by_id[nid]['text']}") for nid in candidate_note_ids]
-            reranked_order = {nid: idx for idx, (nid, _) in enumerate(semantic_reranker.rerank(query, note_docs))}
+            reranked_order = {nid: idx for idx, (nid, _) in enumerate(semantic_reranker.rerank(rerank_query, note_docs))}
             matches.sort(key=lambda item: reranked_order.get(item[0]['parent_note_id'], len(candidate_note_ids)))
 
     result, selected, returned_sections = [], set(), {}

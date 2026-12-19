@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 import sqlite3
 
+from omnishop.agent.catalog_context import attach_money_displays
 from omnishop.agent.evidence import EvidenceMismatch, FieldVersionMismatch, field_page
 from omnishop.agent.evidence_selection import focused_card
 from omnishop.agent.execution import transient_error
@@ -49,12 +50,16 @@ def product_refs(card):
 
 
 def after_sales_tool_view(data):
-    """Keep actual host times together in the evidence sent to the model."""
+    """Keep actual host times together and attach readable USD amounts beside *_minor cents."""
     keys = {'observed_at', 'confirmed_at', 'submitted_at', 'confirmation_expires_at'}
     timestamps = {key: value for key, value in data.items() if key in keys}
     view = {key: value for key, value in data.items() if key not in keys}
     if timestamps:
         view['host_operation_timing'] = {'clock': 'actual_host_clock_for_confirmation_and_receipts', **timestamps}
+    if isinstance(view.get('item_snapshot'), dict):
+        view['item_snapshot'] = attach_money_displays(view['item_snapshot'])
+    if isinstance(view.get('comparison'), dict):
+        view['comparison'] = attach_money_displays(view['comparison'])
     if isinstance(view.get('requests'), list):
         view['requests'] = [after_sales_tool_view(row) for row in view['requests']]
     return view
@@ -113,6 +118,13 @@ class ShoppingTools:
                 elif not data and arguments.get("category"):
                     details["hint"] = ("Category is matched against catalog labels. If inferred, retry without it "
                                        "and retain the user's budget, compatibility and mandatory features.")
+                elif not data and (arguments.get("required_phrases") or arguments.get("offered_item_phrases")):
+                    details["hint"] = ("Strict required_phrases or offered_item_phrases matched nothing here. "
+                                       "Relax long phrases to 1-2 short brand/model terms or retry without them "
+                                       "while retaining budget and domain.")
+                elif not data:
+                    details["hint"] = ("No match in this domain/query. Broaden lexical_query or verify whether "
+                                       "the product belongs to a sibling catalog domain before concluding no match.")
                 if arguments.get('offered_item_phrases'):
                     details['offered_item_scope'] = {'alternatives': arguments['offered_item_phrases'],
                                                      'basis': 'listed item or explicit package contents'}

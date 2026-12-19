@@ -1,0 +1,10 @@
+{
+  "preference_labeled": 30,
+  "preference_agreement_human_vs_deepseek": 0.7667,
+  "preference_kappa_human_vs_deepseek": 0.6465,
+  "faithfulness_claims_labeled": 60,
+  "faithfulness_agreement_human_vs_deepseek": 0.6,
+  "faithfulness_kappa_human_vs_deepseek": 0.2,
+  "faithfulness_agreement_human_vs_glm": 0.6167,
+  "faithfulness_kappa_human_vs_glm": 0.0171
+}
