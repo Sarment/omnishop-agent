@@ -15,6 +15,8 @@ from omnishop.runtime.env import read_env_value
 
 _UNIT_GLUE_RE = re.compile(r"\b(\d+(?:\.\d+)?)\s*(mm|cm|in|inch|inches|ft|oz|ml|gb|tb|mb|mah|hz|v|w)\b", re.I)
 _COMPOUND_RE = re.compile(r"\b(usbc|wifi|bluetooth|smartwatch|waterprof|lense|chargers|headfone|earbudz)\b", re.I)
+# High-frequency e-commerce spec & compound-token normalization table (zero-latency lexical pre-pass;
+# open-vocabulary typos and bilingual paraphrases are handled by dense embeddings or LLMQueryRewriter).
 _TYPO_MAP = {
     "usbc": "usb c",
     "lense": "lens",

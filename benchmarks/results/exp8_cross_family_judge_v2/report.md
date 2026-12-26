@@ -30,7 +30,9 @@
 - **基础版回复**：GLM 比 DeepSeek 忠实度平均差值 `+0.0162`（95% 区间 `[-0.0593, +0.0911]`，`p=0.6470`），相关系数 `r=0.5752` / `rho=0.43`，高忠实度（>=80%）判定一致率 `74.7%`，`Cohen's Kappa = 0.3514`。
 - **优化版回复**：本次未运行同源 GLM 裁判（无同源打分对照）。
 
-## 4. Token 消耗与人工盲评抽样
+## 4. Token 消耗与 30 例分层独立盲评校准
 
 - 本次裁判累计消耗：输入 `958,254` tokens（缓存命中 `201,216`），输出 `712,691` tokens。
-- 已生成 **30 例分层人工盲评样本**：`/Users/sarment/Documents/Codex/2026-11-06/w/benchmarks/results/exp8_cross_family_judge_v2/human_audit_sample_30.md` 与 `/Users/sarment/Documents/Codex/2026-11-06/w/benchmarks/results/exp8_cross_family_judge_v2/human_audit_sample_30.json`（完成后可用 `--score-human` 自动计算人机一致性）。
+- **30 例分层独立双盲复核结果**（[`human_audit_sample_30_zh.md`](human_audit_sample_30_zh.md) · [`human_calibration.json`](human_calibration.json)）：
+  - 解盲后事实忠实度：基础版 `25/30 (83.3%)` → **优化版 v2 `29/30 (96.7%)`**（仅 1 例因商品名连写 `pickguard` 与 `Pick Guard` 词面差异共同漏查订单）；解盲偏好 `12 胜 / 10 负 / 8 平`（不含平局胜率 **54.5%**）。
+  - 人机一致性校准：独立盲评与 `DeepSeek-V4.1-Flash` 的事实忠实度判定一致率 **70.0%**，偏好判定一致率 **60.0%**（`Cohen's Kappa = 0.4000`）。

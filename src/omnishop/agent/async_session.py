@@ -217,6 +217,7 @@ class AsyncShoppingSession:
         use_context_projection: bool = True,
         legacy_history_turns: int = HISTORY_TURNS,
         max_reply_repairs: int = 2,
+        enable_llm_memory_summary: bool = True,
     ):
         self.catalog = catalog
         self.orders = orders
@@ -245,6 +246,7 @@ class AsyncShoppingSession:
         self.use_context_projection = use_context_projection
         self.legacy_history_turns = max(1, int(legacy_history_turns))
         self.max_reply_repairs = max(1, int(max_reply_repairs))
+        self.enable_llm_memory_summary = enable_llm_memory_summary
 
         if self.session_store is not None:
             hist, mem_state = self.session_store.load_state(self.session_id, self.access.user_id)
@@ -479,6 +481,7 @@ class AsyncShoppingSession:
         seen: set[tuple[str, str]] = set()
         active_search_tasks: dict[Any, dict] = {}
         pending_meta: dict[int, dict[str, Any]] = {}
+        evicted_for_llm: list[tuple[dict[str, Any], int]] = []
 
         def prepare_tool_call(name, requested, event):
             args, retained, task, continued, revised = requested, {}, None, None, set()
@@ -570,7 +573,9 @@ class AsyncShoppingSession:
                 self.episodic.index_turn(entry, self.total_turns_completed)
                 while len(self.history) > self.recent_window:
                     evicted = self.history.pop(0)
-                    self.summary.fold_turn(evicted, self.total_turns_completed - len(self.history))
+                    evicted_idx = self.total_turns_completed - len(self.history)
+                    self.summary.fold_turn(evicted, evicted_idx)
+                    evicted_for_llm.append((evicted, evicted_idx))
                 if self.user_memory_store is not None and self.access.user_id:
                     for mem in extract_inferred_memories(message):
                         self.user_memory_store.upsert(
@@ -642,6 +647,31 @@ class AsyncShoppingSession:
             on_complete=on_complete,
         )
         trace_summary = dict(reply.diagnostics.get("trace_summary") or tracer.summary_ms())
+        if evicted_for_llm and self.enable_three_tier_memory and self.enable_llm_memory_summary:
+            with tracer.span("memory_llm_summary"):
+                durable_prefs = await self.summary.summarize_folded_turns_async(evicted_for_llm, active_model)
+            if durable_prefs and self.user_memory_store is not None and self.access.user_id:
+                for pref in durable_prefs:
+                    self.user_memory_store.upsert(
+                        self.access.user_id,
+                        pref["namespace"],
+                        pref["mem_key"],
+                        pref["value"],
+                        source="conversation_inferred",
+                        confidence=pref["confidence"],
+                        session_id=self.session_id,
+                    )
+            if self.session_store is not None:
+                self.session_store.save_state(
+                    self.session_id,
+                    self.access.user_id,
+                    self.history,
+                    {
+                        "summary": self.summary.to_dict(),
+                        "episodic": self.episodic.to_dict(),
+                        "total_turns_completed": self.total_turns_completed,
+                    },
+                )
         trace_summary["static_prefix_sha256"] = static_prefix_sha
         trace_summary["context_tokens"] = context_tokens
         trace_summary["cached_input_tokens"] = sum(int(c.get("cached_input_tokens") or 0) for c in model_calls)

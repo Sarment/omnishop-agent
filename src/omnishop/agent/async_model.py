@@ -210,8 +210,11 @@ class OpenAICompatibleDecisionModel:
             "max_tokens": max_output_tokens,
             "stream": self.stream,
         }
-        if self.reasoning_effort is not None:
+        is_glm = "bigmodel.cn" in self.base_url.lower() or self.model.lower().startswith("glm")
+        if self.reasoning_effort is not None and is_glm:
             payload["reasoning_effort"] = self.reasoning_effort
+        if self.stream and not is_glm:
+            payload["stream_options"] = {"include_usage": True}
 
         if self.mode == "function_calling" and tools:
             payload["tools"] = tool_declarations_to_openai_tools(tools)
@@ -363,6 +366,56 @@ class OpenAICompatibleDecisionModel:
             self.last_request["cached_input_tokens"] = p_details["cached_tokens"]
         if isinstance(c_details, dict) and type(c_details.get("reasoning_tokens")) is int:
             self.last_request["reasoning_tokens"] = c_details["reasoning_tokens"]
+
+    async def complete_json_async(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        max_tokens: int = 320,
+        timeout: float = 20.0,
+    ) -> dict[str, Any]:
+        """Run a lightweight non-streaming structured JSON completion (e.g. for rolling memory summarization)."""
+        is_glm = "bigmodel.cn" in self.base_url.lower() or self.model.lower().startswith("glm")
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": 0.0,
+            "max_tokens": max_tokens,
+            "stream": False,
+            "response_format": {"type": "json_object"},
+        }
+        if self.reasoning_effort is not None and is_glm:
+            payload["reasoning_effort"] = self.reasoning_effort
+
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+        }
+        self.usage["requests"] += 1
+        self.usage["requests_with_incomplete_usage"] += 1
+        client = self._get_client()
+        req_timeout = min(self.timeout, timeout)
+        response = await client.post(self.base_url, headers=headers, json=payload, timeout=req_timeout)
+        response.raise_for_status()
+        body = response.json()
+        usage = body.get("usage") or {}
+        c0 = (body.get("choices") or [{}])[0]
+        self._record_usage(usage, c0.get("finish_reason"))
+        raw = str((c0.get("message") or {}).get("content") or "").strip()
+        if not raw:
+            return {}
+        fence = _JSON_FENCE_RE.search(raw)
+        candidate = fence.group(1) if fence else raw
+        first_brace = candidate.find("{")
+        last_brace = candidate.rfind("}")
+        if first_brace != -1 and last_brace > first_brace:
+            candidate = candidate[first_brace : last_brace + 1]
+        parsed = json.loads(candidate)
+        return parsed if isinstance(parsed, dict) else {}
 
 
 class AsyncGLMDecisionModel(OpenAICompatibleDecisionModel):

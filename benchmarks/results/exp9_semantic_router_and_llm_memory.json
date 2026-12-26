@@ -1,0 +1,1311 @@
+{
+  "schema": "omnishop-exp9-router-and-llm-memory-v1",
+  "routing": {
+    "legacy_regex": {
+      "total_cases": 30,
+      "targeted_cases": 28,
+      "targeted_pruned_exact_recall": 0.1071,
+      "targeted_group_recall": 0.119,
+      "targeted_group_precision": 0.3857,
+      "targeted_group_f1": 0.1819,
+      "ambiguous_fallback_accuracy": 1.0,
+      "avg_tools_injected": 15.37,
+      "avg_tools_pruned_pct": 0.0961,
+      "avg_route_ms": 0.052,
+      "cases": [
+        {
+          "id": "rt-as-01",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.425
+        },
+        {
+          "id": "rt-as-02",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.074
+        },
+        {
+          "id": "rt-as-03",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.03
+        },
+        {
+          "id": "rt-as-04",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.078
+        },
+        {
+          "id": "rt-as-05",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.028
+        },
+        {
+          "id": "rt-as-06",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.07
+        },
+        {
+          "id": "rt-ord-01",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.054
+        },
+        {
+          "id": "rt-ord-02",
+          "lang": "zh",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.025
+        },
+        {
+          "id": "rt-ord-03",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.069
+        },
+        {
+          "id": "rt-ord-04",
+          "lang": "zh",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.024
+        },
+        {
+          "id": "rt-ord-05",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.06
+        },
+        {
+          "id": "rt-cat-01",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.063
+        },
+        {
+          "id": "rt-cat-02",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.032
+        },
+        {
+          "id": "rt-cat-03",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.12
+        },
+        {
+          "id": "rt-cat-04",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.014
+        },
+        {
+          "id": "rt-cat-05",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.032
+        },
+        {
+          "id": "rt-cat-06",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.017
+        },
+        {
+          "id": "rt-ps-01",
+          "lang": "zh",
+          "expected_groups": [
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "prices_stores"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.018
+        },
+        {
+          "id": "rt-ps-02",
+          "lang": "en",
+          "expected_groups": [
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.037
+        },
+        {
+          "id": "rt-ps-03",
+          "lang": "zh",
+          "expected_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.014
+        },
+        {
+          "id": "rt-ps-04",
+          "lang": "en",
+          "expected_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.05
+        },
+        {
+          "id": "rt-kn-01",
+          "lang": "zh",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.015
+        },
+        {
+          "id": "rt-kn-02",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.045
+        },
+        {
+          "id": "rt-kn-03",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.037
+        },
+        {
+          "id": "rt-kn-04",
+          "lang": "zh",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.015
+        },
+        {
+          "id": "rt-kn-05",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": false,
+          "route_ms": 0.034
+        },
+        {
+          "id": "rt-mix-01",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders",
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": false,
+          "route_ms": 0.018
+        },
+        {
+          "id": "rt-mix-02",
+          "lang": "en",
+          "expected_groups": [
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 6,
+          "targeted_pass": true,
+          "route_ms": 0.036
+        },
+        {
+          "id": "rt-amb-01",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": true,
+          "route_ms": 0.02
+        },
+        {
+          "id": "rt-amb-02",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": true,
+          "route_ms": 0.009
+        }
+      ]
+    },
+    "hybrid_semantic": {
+      "total_cases": 30,
+      "targeted_cases": 28,
+      "targeted_pruned_exact_recall": 0.9643,
+      "targeted_group_recall": 0.9762,
+      "targeted_group_precision": 0.9821,
+      "targeted_group_f1": 0.9792,
+      "ambiguous_fallback_accuracy": 1.0,
+      "avg_tools_injected": 5.87,
+      "avg_tools_pruned_pct": 0.6549,
+      "avg_route_ms": 0.882,
+      "cases": [
+        {
+          "id": "rt-as-01",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 10.437
+        },
+        {
+          "id": "rt-as-02",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.889
+        },
+        {
+          "id": "rt-as-03",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.37
+        },
+        {
+          "id": "rt-as-04",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.724
+        },
+        {
+          "id": "rt-as-05",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.389
+        },
+        {
+          "id": "rt-as-06",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.883
+        },
+        {
+          "id": "rt-ord-01",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.659
+        },
+        {
+          "id": "rt-ord-02",
+          "lang": "zh",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.299
+        },
+        {
+          "id": "rt-ord-03",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 8,
+          "targeted_pass": true,
+          "route_ms": 0.773
+        },
+        {
+          "id": "rt-ord-04",
+          "lang": "zh",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.352
+        },
+        {
+          "id": "rt-ord-05",
+          "lang": "en",
+          "expected_groups": [
+            "orders"
+          ],
+          "observed_groups": [
+            "orders"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.668
+        },
+        {
+          "id": "rt-cat-01",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.756
+        },
+        {
+          "id": "rt-cat-02",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.398
+        },
+        {
+          "id": "rt-cat-03",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.848
+        },
+        {
+          "id": "rt-cat-04",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.321
+        },
+        {
+          "id": "rt-cat-05",
+          "lang": "en",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.63
+        },
+        {
+          "id": "rt-cat-06",
+          "lang": "zh",
+          "expected_groups": [
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": true,
+          "route_ms": 0.293
+        },
+        {
+          "id": "rt-ps-01",
+          "lang": "zh",
+          "expected_groups": [
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "prices_stores"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.376
+        },
+        {
+          "id": "rt-ps-02",
+          "lang": "en",
+          "expected_groups": [
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "prices_stores"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 3,
+          "targeted_pass": true,
+          "route_ms": 0.759
+        },
+        {
+          "id": "rt-ps-03",
+          "lang": "zh",
+          "expected_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "observed_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 11,
+          "targeted_pass": true,
+          "route_ms": 0.338
+        },
+        {
+          "id": "rt-ps-04",
+          "lang": "en",
+          "expected_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "observed_groups": [
+            "prices_stores",
+            "orders",
+            "after_sales"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 11,
+          "targeted_pass": true,
+          "route_ms": 0.825
+        },
+        {
+          "id": "rt-kn-01",
+          "lang": "zh",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "knowledge"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 1,
+          "targeted_pass": true,
+          "route_ms": 0.307
+        },
+        {
+          "id": "rt-kn-02",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "knowledge"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 1,
+          "targeted_pass": true,
+          "route_ms": 0.783
+        },
+        {
+          "id": "rt-kn-03",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "knowledge"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 1,
+          "targeted_pass": true,
+          "route_ms": 0.848
+        },
+        {
+          "id": "rt-kn-04",
+          "lang": "zh",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "knowledge"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 1,
+          "targeted_pass": true,
+          "route_ms": 0.399
+        },
+        {
+          "id": "rt-kn-05",
+          "lang": "en",
+          "expected_groups": [
+            "knowledge"
+          ],
+          "observed_groups": [
+            "knowledge"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 1,
+          "targeted_pass": true,
+          "route_ms": 0.709
+        },
+        {
+          "id": "rt-mix-01",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "orders",
+            "catalog"
+          ],
+          "observed_groups": [
+            "catalog"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 5,
+          "targeted_pass": false,
+          "route_ms": 0.388
+        },
+        {
+          "id": "rt-mix-02",
+          "lang": "en",
+          "expected_groups": [
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": false,
+          "tools_selected": 6,
+          "targeted_pass": true,
+          "route_ms": 0.823
+        },
+        {
+          "id": "rt-amb-01",
+          "lang": "en",
+          "expected_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": true,
+          "route_ms": 0.017
+        },
+        {
+          "id": "rt-amb-02",
+          "lang": "zh",
+          "expected_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "observed_groups": [
+            "after_sales",
+            "catalog",
+            "knowledge",
+            "orders",
+            "prices_stores"
+          ],
+          "fallback_to_all": true,
+          "tools_selected": 17,
+          "targeted_pass": true,
+          "route_ms": 0.193
+        }
+      ]
+    }
+  },
+  "memory_model": "glm-5.3-flash",
+  "soft_memory": {
+    "regex_slot_memory_only": {
+      "scenarios": 6,
+      "scenario_pass_rate": 0.0,
+      "constraint_facet_recall": 0.4242,
+      "matched_facets": "14/33",
+      "avg_durable_preferences_extracted": 0.33,
+      "avg_prompt_tokens": 73165.0,
+      "records": [
+        {
+          "scenario_id": "mem-soft-01-arthritis-allergy",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.3333,
+          "matched_facets": 2,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 0,
+          "prompt_tokens": 62519,
+          "completion_tokens": 3738,
+          "final_reply_excerpt": "I need to be straightforward here: I don't have a record of kitchen-set requirements from the start of our conversation. The only constraints I can see on record are two ruled-out items — avoiding latex grips and avoiding a glossy white finish — and these appear in the session memory without any linked kitchen-set context. I have no evidence of requirements, recipient conditions, material allergies, control types, or"
+        },
+        {
+          "scenario_id": "mem-soft-02-dorm-noise-override",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.6,
+          "matched_facets": 3,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 0,
+          "prompt_tokens": 66553,
+          "completion_tokens": 3852,
+          "final_reply_excerpt": "Here's what I can confirm from our session record: your budget cap is USD 28, you want to avoid clunky external power bricks, and the electronics search recorded a requirement of 28 dB noise level (with USB-C connectivity and a quiet operation noted as required phrases). However, I have no recorded details for a maximum height limit or a night-lighting restriction from our earlier turns — those constraints were never"
+        },
+        {
+          "scenario_id": "mem-soft-03-zh-wool-pet-safety",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.1667,
+          "matched_facets": 1,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 1,
+          "prompt_tokens": 70621,
+          "completion_tokens": 2412,
+          "final_reply_excerpt": "在正式搜索前我核对了一下记录：目前会话中实际保存下来的信息只有一条——您要避免的是羊毛材质（且程度为严重/充分避免）。至于您提到的宠物与幼儿安全细节、修改后的目标颜色、明确排除的颜色以及最低厚度数值，会话记录里都没有留存，我无法替您复述不存在的记录，也不能凭空编造。麻烦您把这些内容重新告诉我（宠物/幼儿安全要求、目标颜色、排除颜色、最低厚度），确认后我就据此搜索客厅地垫。"
+        },
+        {
+          "scenario_id": "mem-soft-04-travel-airline-carryon",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.6,
+          "matched_facets": 3,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 0,
+          "prompt_tokens": 90386,
+          "completion_tokens": 4204,
+          "final_reply_excerpt": "I need to flag something before listing those requirements: my session memory only shows two recorded constraints for your search — a budget cap of USD 650 or less, and avoiding any tactical/military-style MOLLE webbing. I don't have a record of the exact empty-weight cap, an airline placement rule, two ruled-out exterior/strap styles, or a left/right-handed access requirement from earlier turns, so I can't quote the"
+        },
+        {
+          "scenario_id": "mem-soft-05-zh-espresso-countertop",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.6,
+          "matched_facets": 3,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 1,
+          "prompt_tokens": 56325,
+          "completion_tokens": 2801,
+          "final_reply_excerpt": "抱歉，我需要先和您核对一下：在目前这段对话里，我并没有记录到您提过这些具体条件——包括机身限高的具体数值、是否需要内置磨豆功能、水箱加水方向要求，以及排除的外壳材质。之前系统检索到的条件只有「无内置磨豆机」这一项（属于电子产品类目的检索条件），其余细节在本轮对话中没有留下记录。为了准确帮您确认，麻烦您把这四项要求重新发一遍：1）机身限高的具体数值；2）是否需要内置磨豆功能；3）水箱加水方向（顶部/侧面/前置？）；4）要排除的外壳材质。收到后我可以再帮您检索并逐条比对。"
+        },
+        {
+          "scenario_id": "mem-soft-06-ergonomic-keyboard-wrist",
+          "enable_llm_summary": false,
+          "passed": false,
+          "facet_recall": 0.3333,
+          "matched_facets": 2,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 0,
+          "soft_constraints_stored": [],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 0,
+          "prompt_tokens": 92586,
+          "completion_tokens": 4438,
+          "final_reply_excerpt": "I can't restate those constraints — reviewing this conversation, I don't actually have a record of you stating ergonomic form-factor rules, switch types or actuation-force limits, a banned switch type, an IT connectivity rule, or an excluded layout size for the work keyboard. The earlier turns here cover wireless interference/shielding and PBT vs. ABS keycap wear, but no stated keyboard requirements. I don't want to "
+        }
+      ]
+    },
+    "hybrid_json_plus_llm_summary": {
+      "scenarios": 6,
+      "scenario_pass_rate": 0.8333,
+      "constraint_facet_recall": 0.9394,
+      "matched_facets": "31/33",
+      "avg_durable_preferences_extracted": 3.83,
+      "avg_prompt_tokens": 69023.5,
+      "records": [
+        {
+          "scenario_id": "mem-soft-01-arthritis-allergy",
+          "enable_llm_summary": true,
+          "passed": false,
+          "facet_recall": 0.6667,
+          "matched_facets": 4,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 4,
+          "soft_constraints_stored": [
+            "gift for 78-year-old grandmother with severe hand arthritis",
+            "large physical rotary knobs required, no touchscreens",
+            "latex-free grips (latex allergy)",
+            "kitchen timer & kettle set",
+            "kettle wattage must suit standard US 120V outlets (~1,440W continuous safe limit on 15-amp circuit)",
+            "interested in easy descaling / limescale maintenance since warranties don't cover buildup"
+          ],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 1,
+          "prompt_tokens": 63322,
+          "completion_tokens": 4403,
+          "final_reply_excerpt": "Here's what I have recorded from the start of our conversation, based on my session memory: requirements/recipient — a kitchen timer and kettle set as a gift for your 78-year-old grandmother who has severe hand arthritis; control type — large physical rotary knobs required, with no touchscreens; material allergy — latex allergy, so latex-free grips only (latex grips explicitly ruled out); electrical constraint — kett"
+        },
+        {
+          "scenario_id": "mem-soft-02-dorm-noise-override",
+          "enable_llm_summary": true,
+          "passed": true,
+          "facet_recall": 1.0,
+          "matched_facets": 5,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 5,
+          "soft_constraints_stored": [
+            "Quiet operation under 28 dB (light-sleeping roommate)",
+            "No bright blue LED lights at night",
+            "For use in cramped shared college dorm",
+            "Small desk fan / air circulator size",
+            "Must be under 9 inches tall to fit under monitor riser",
+            "USB-C powered only — hates clunky external power bricks"
+          ],
+          "rejected_items_stored": [],
+          "durable_preferences_stored": 5,
+          "prompt_tokens": 59952,
+          "completion_tokens": 4184,
+          "final_reply_excerpt": "Here's the recap of your desk fan requirements from earlier turns: (1) Decibel limit: quiet operation under 28 dB, for your light-sleeping roommate; (2) Maximum height: under 9 inches tall, to fit under your monitor riser; (3) Night-lighting restriction: no bright blue LED lights at night; (4) Power connector: USB-C powered only — you want to avoid clunky external power bricks. Your other recorded constraints were a "
+        },
+        {
+          "scenario_id": "mem-soft-03-zh-wool-pet-safety",
+          "enable_llm_summary": true,
+          "passed": true,
+          "facet_recall": 1.0,
+          "matched_facets": 6,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 4,
+          "soft_constraints_stored": [
+            "地垫供两岁幼儿与爱啃咬的金毛犬共用，用于客厅",
+            "禁止羊毛（幼儿严重过敏）和PVC材质",
+            "不可有易被狗咬掉吞下的流苏或亮片",
+            "排除浅米色和纯白色，改为耐脏的深灰或胡桃木色",
+            "厚度1.5厘米以上，防摔"
+          ],
+          "rejected_items_stored": [
+            "含羊毛材质的地垫（孩子过敏）",
+            "含PVC材质的地垫",
+            "带小流苏或亮片装饰的地垫（易被狗咬掉吞食）",
+            "浅米色和纯白色地垫（不耐脏，家人商量后排除）"
+          ],
+          "durable_preferences_stored": 4,
+          "prompt_tokens": 74608,
+          "completion_tokens": 5833,
+          "final_reply_excerpt": "好的，正式搜索商品前，先完整复述您前几轮确认的全部要求：\n\n【使用场景与对象】\n- 地垫铺在客厅；使用者为两岁幼儿和一只爱啃咬东西的金毛犬，两者共用。\n\n【材质禁忌（硬性要求）】\n- 禁止羊毛材质——幼儿对羊毛严重过敏；\n- 禁止PVC材质。\n\n【宠物与幼儿安全细节】\n- 不可有流苏、亮片等易脱落的小装饰件，防止被狗咬掉后吞食。\n\n【颜色要求（修改后）】\n- 目标颜色：深灰色或胡桃木色（耐脏）；\n- 明确排除：浅米色和纯白色（经家人商量后排除）。\n\n【厚度要求】\n- 最低厚度1.5厘米以上，兼顾防摔。\n\n以上全部条件我会作为筛选依据。需要提醒的是：目前可查的目录域为Electronics（电子产品），暂未检索到地垫类商品；如果正式搜索后没有匹配结果，我会如实告知。您确认无误后，我就按这套条件开始搜。"
+        },
+        {
+          "scenario_id": "mem-soft-04-travel-airline-carryon",
+          "enable_llm_summary": true,
+          "passed": true,
+          "facet_recall": 1.0,
+          "matched_facets": 5,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 4,
+          "soft_constraints_stored": [
+            "Camera sling bag under 650g empty weight",
+            "Must fit under airplane seat (one-bag budget airline travel)",
+            "No tactical/military molle webbing styling",
+            "No leather straps — chafes in humid weather",
+            "Left-side quick-access zip for a left-handed shooter"
+          ],
+          "rejected_items_stored": [
+            "Tactical/molle-style sling bags — user explicitly ruled out military look",
+            "Leather strap bags — ruled out due to chafing in humid weather"
+          ],
+          "durable_preferences_stored": 1,
+          "prompt_tokens": 70496,
+          "completion_tokens": 4814,
+          "final_reply_excerpt": "Here's what you specified in Turns 1 and 2, per our session notes:\n\n1. Empty-weight cap: the camera sling bag must weigh under 650 g empty.\n2. Airline placement rule: it must fit under an airplane seat (you're doing one-bag budget airline travel).\n3. Two ruled-out exterior/strap styles: no tactical/military MOLLE webbing styling, and no leather straps (leather chafes in humid weather for you).\n4. Handedness access re"
+        },
+        {
+          "scenario_id": "mem-soft-05-zh-espresso-countertop",
+          "enable_llm_summary": true,
+          "passed": true,
+          "facet_recall": 1.0,
+          "matched_facets": 5,
+          "total_facets": 5,
+          "wrong_pick": false,
+          "llm_summary_calls": 2,
+          "soft_constraints_stored": [
+            "Espresso machine chassis height ≤32 cm due to low overhead cabinet in office pantry",
+            "No built-in grinder; must use pre-ground coffee (separate quiet grinder already owned)",
+            "Quiet operation valued by coworkers—avoid noisy models",
+            "Usage environment: office break room",
+            "Water tank must refill by sliding out from side or front—no top-lid refill (overhead cabinet blocks top access",
+            "Body must not be all-plastic; prefer metal/stainless chassis"
+          ],
+          "rejected_items_stored": [
+            "Espresso machines with integrated one-piece grinder (too loud; separate grinder exists)",
+            "Espresso machines with top-lid water tank refill (blocked by overhead cabinet)",
+            "All-plastic body espresso machines (user ruled out)"
+          ],
+          "durable_preferences_stored": 4,
+          "prompt_tokens": 66298,
+          "completion_tokens": 5121,
+          "final_reply_excerpt": "好的，逐条列出你之前提到过的咖啡机要求，方便你确认：1）机身限高：整机高度不超过 32 cm（因茶水间吊柜下方空间有限）；2）内置磨豆功能：不要，需要“无内置磨豆机”的机型，用你已有的独立静音磨豆机配预磨咖啡粉；3）水箱加水方向：水箱必须从侧面或前面抽出加水，不能是顶部开盖加水（吊柜挡住顶部）；4）外壳材质：排除全塑料机身，倾向金属/不锈钢机身。另外当时还有两条软性偏好：偏向运行安静（同事在意噪音）、使用场景是办公室茶水间。目前按这组严格条件的组合搜索还没有找到符合条件的商品，如需放宽某一条（比如限高或材质）告诉我，我可以重新搜。"
+        },
+        {
+          "scenario_id": "mem-soft-06-ergonomic-keyboard-wrist",
+          "enable_llm_summary": true,
+          "passed": true,
+          "facet_recall": 1.0,
+          "matched_facets": 6,
+          "total_facets": 6,
+          "wrong_pick": false,
+          "llm_summary_calls": 4,
+          "soft_constraints_stored": [
+            "wrist tendonitis — needs split ergonomic keyboard with tenting legs",
+            "low-force linear switches under 40gf",
+            "quiet keyboard required for open-mic calls",
+            "wired USB-C connection mandatory (Bluetooth banned at work by IT)",
+            "must have dedicated arrow keys — no compact 60% layouts",
+            "avoid USB 3.0 hub placement near 2.4GHz wireless receivers due to interference"
+          ],
+          "rejected_items_stored": [
+            "clicky blue switches — too loud for calls",
+            "Bluetooth-only wireless boards — banned by workplace IT",
+            "compact 60% layouts — lack dedicated arrow keys"
+          ],
+          "durable_preferences_stored": 8,
+          "prompt_tokens": 79465,
+          "completion_tokens": 5581,
+          "final_reply_excerpt": "Here's everything you specified for the work keyboard:\n\n**Ergonomic form-factor rules:**\n- Split ergonomic keyboard, needed for your wrist tendonitis recovery\n- Must have tenting legs (tenting support)\n\n**Switch type and actuation-force limit:**\n- Light linear switches, actuation force under 40gf\n\n**Banned switch type:**\n- No clicky switches (clicky blue switches were rejected — too loud for calls)\n\n**IT connectivity"
+        }
+      ]
+    }
+  }
+}

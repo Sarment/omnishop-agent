@@ -23,8 +23,10 @@ from omnishop.retrieval.catalog_asin_index import CatalogAsinIndex
 from omnishop.retrieval.catalog_metadata_index import CatalogMetadataIndex
 from omnishop.retrieval.cross_encoder import load_default_reranker
 from omnishop.retrieval.index_assets import hybrid_layout
+from omnishop.retrieval.mmap_vector_index import MMapVectorIndex
 from omnishop.retrieval.order_index import OrderIndex
 from omnishop.retrieval.persistent_bm25 import PersistentBM25
+from omnishop.retrieval.qwen_query import QwenQueryEncoder
 from omnishop.runtime.artifacts import digest
 from omnishop.runtime.env import read_env_value
 from omnishop.server.sse_gateway import create_app
@@ -133,11 +135,20 @@ def build_gateway_app(args: argparse.Namespace) -> web.Application:
         layout = hybrid_layout(root)
         emb_root = layout["embedding_manifest"].parent
         bm25 = PersistentBM25(layout["bm25_manifest"], root=emb_root)
+        mmap_manifest = layout["mmap_manifest"]
+        query_encoder = None if args.mock else (QwenQueryEncoder.from_env(root) if mmap_manifest.is_file() else None)
+        vector_index = (
+            MMapVectorIndex(mmap_manifest, root=emb_root)
+            if (query_encoder is not None and mmap_manifest.is_file())
+            else None
+        )
         catalog_paths = sorted((root / "data/processed/scale_100x_v1_2_1/products").glob("products_*.jsonl"))
         domain_hashes = {p.stem.removeprefix("products_"): digest(p) for p in catalog_paths}
         catalog = Catalog(
             catalog_paths,
             load_domain_exclusions(root / "configs/catalog_review_overrides_v2.json"),
+            vector_index=vector_index,
+            query_encoder=query_encoder,
             bm25_index=bm25,
             asin_index=CatalogAsinIndex(root / "work/indexes/catalog_asin_v1.sqlite", domain_hashes),
             metadata_index=CatalogMetadataIndex(root / "work/indexes/catalog_metadata_v1.sqlite", domain_hashes),

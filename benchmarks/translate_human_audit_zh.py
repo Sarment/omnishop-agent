@@ -63,6 +63,10 @@ async def _translate_one(
         "option_2_transcript_zh",
         "option_2_reply_zh",
     )
+    if not item["option_1"]["final_reply"].strip() and not str(parsed.get("option_1_reply_zh") or "").strip():
+        parsed["option_1_reply_zh"] = "（无最终回复：对话中途超限或中断）"
+    if not item["option_2"]["final_reply"].strip() and not str(parsed.get("option_2_reply_zh") or "").strip():
+        parsed["option_2_reply_zh"] = "（无最终回复：对话中途超限或中断）"
     for key in required:
         if not isinstance(parsed.get(key), str) or not parsed[key].strip():
             raise ValueError(f"Missing or empty translated field {key!r} for {item['case_id']}")
@@ -127,8 +131,8 @@ def _render_zh_markdown(records: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-async def translate_all(root: Path, *, concurrency: int = 6) -> dict[str, Any]:
-    out_dir = root / "benchmarks/results/exp8_cross_family_judge"
+async def translate_all(root: Path, *, out_dir: Path | None = None, concurrency: int = 6) -> dict[str, Any]:
+    out_dir = out_dir.resolve() if out_dir is not None else (root / "benchmarks/results/exp8_cross_family_judge")
     src_path = out_dir / "human_audit_sample_30.json"
     items: list[dict[str, Any]] = json.loads(src_path.read_text(encoding="utf-8"))
 
@@ -205,9 +209,15 @@ async def translate_all(root: Path, *, concurrency: int = 6) -> dict[str, Any]:
     }
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parent.parent
-    res = asyncio.run(translate_all(root))
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Translate 30-case blind human audit packet to Chinese")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--dir", type=Path, default=None, help="Directory containing human_audit_sample_30.json")
+    parser.add_argument("--concurrency", type=int, default=6)
+    args = parser.parse_args(argv)
+    res = asyncio.run(translate_all(args.root.resolve(), out_dir=args.dir, concurrency=args.concurrency))
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return 0
 

@@ -39,7 +39,30 @@ _DEVICE_PATTERNS = (
     re.compile(r"\b(Sony\s+WH-[A-Z0-9-]+)\b", re.I),
     re.compile(r"\b(A\d{4})\b"),
 )
-_BUDGET_RE = re.compile(r"\b(?:under|below|max(?:imum)?|at most|less than)\s*\$?\s*(\d+(?:\.\d{1,2})?)\b", re.I)
+_BUDGET_RE = re.compile(
+    r"(?:\b(?:under|below|max(?:imum)?|at most|less than|budget(?:\s+of|\s+is)?)\s*\$?\s*(\d+(?:\.\d{1,2})?)\b"
+    r"|(?:预算|不超过|低于|以内)\s*(?:\$|¥|￥)?\s*(\d+(?:\.\d{1,2})?)\s*(?:美元|刀|块|元|usd)?)",
+    re.I,
+)
+_AVOID_RE = re.compile(
+    r"(?:\b(?:allergic\s+to|allergy\s+to|avoid|no\s+glossy|without\s+any|hate|never\s+recommend)\s+([a-z0-9][a-z0-9\s\-]{1,32})"
+    r"|(?:对([\u4e00-\u9fffA-Za-z]{1,10})过敏|不要([\u4e00-\u9fffA-Za-z]{1,12}材质|亮面|反光|刺鼻)))",
+    re.I,
+)
+_ORDER_ID_REDACT_RE = re.compile(r"\b(?:MOCK-[A-Z0-9-]+-ORD-\d+|ORD-[A-Z0-9-]+)\b", re.I)
+
+_LLM_SUMMARY_SYSTEM_PROMPT = (
+    "You maintain compact rolling shopping memory for an e-commerce assistant when older turns slide out of the active window.\n"
+    "Exact IDs, prices, and order records are already stored separately in deterministic JSON slots — DO NOT repeat order IDs or billing totals.\n"
+    "Extract and merge ONLY open-ended user context:\n"
+    "1. soft_constraints: up to 6 concise strings capturing recipient traits, allergies/material taboos, usage environment (e.g. quiet dorm, arthritis-friendly), size/fit, style, or updated budget/spec rules. If a newer turn overrides an older preference, replace the outdated one.\n"
+    "2. rejected_items: up to 4 concise strings noting products, brands, or styles the user explicitly ruled out and why.\n"
+    "3. narrative_note: 1-2 short sentences (<= 45 words) summarizing the user's current overarching shopping goal.\n"
+    "4. durable_preferences: up to 4 cross-session preferences strictly using namespace in "
+    '["budget","device_model","size_fit","brand_preference","avoid_material","language"], '
+    'each formatted as {"namespace":"...","mem_key":"...","value":"...","confidence":0.85}.\n'
+    'Return strict JSON: {"soft_constraints":[...],"rejected_items":[...],"narrative_note":"...","durable_preferences":[...]}'
+)
 
 # Lightweight bilingual cross-reference cues so Chinese queries ("适配器", "电源", "平底锅") match English cards
 _BILINGUAL_SYNONYMS: tuple[tuple[str, tuple[str, ...]], ...] = (
@@ -77,13 +100,17 @@ def _scope_for_tool(name: str, refs: Sequence[str]) -> str:
 
 @dataclass
 class ConversationSummary:
-    """Tier 1 rolling structured summary updated when older turns leave the recent window."""
+    """Tier 1 rolling memory combining exact deterministic entity JSON slots with incremental LLM soft-constraint summary."""
 
     viewed_products: dict[str, dict[str, Any]] = field(default_factory=dict)
     viewed_orders: dict[str, dict[str, Any]] = field(default_factory=dict)
     after_sales: dict[str, dict[str, Any]] = field(default_factory=dict)
     followed_stores: dict[str, Any] = field(default_factory=dict)
     active_constraints: list[str] = field(default_factory=list)
+    soft_constraints: list[str] = field(default_factory=list)
+    rejected_items: list[str] = field(default_factory=list)
+    narrative_note: str = ""
+    llm_summary_count: int = 0
     folded_turn_count: int = 0
 
     def fold_turn(self, turn: dict[str, Any], turn_index: int) -> None:
@@ -101,9 +128,19 @@ class ConversationSummary:
                                 self.active_constraints.append(note)
                     bm = _BUDGET_RE.search(content)
                     if bm:
-                        note = f"budget_usd<= {bm.group(1)}"
-                        self.active_constraints = [c for c in self.active_constraints if not c.startswith("budget_usd<=")]
-                        self.active_constraints.append(note)
+                        amt = bm.group(1) or bm.group(2)
+                        if amt:
+                            note = f"budget_usd<= {amt}"
+                            self.active_constraints = [c for c in self.active_constraints if not c.startswith("budget_usd<=")]
+                            self.active_constraints.append(note)
+                    for am in _AVOID_RE.finditer(content):
+                        raw_avoid = next((g for g in am.groups() if g), "").strip(" ,.;:!?，。！？")
+                        if raw_avoid:
+                            cleaned = re.split(r"\b(?:and|or|because|since|for)\b", raw_avoid, maxsplit=1, flags=re.I)[0].strip()
+                            if cleaned:
+                                note = f"avoid:{cleaned[:36]}"
+                                if note not in self.active_constraints:
+                                    self.active_constraints.append(note)
                 continue
             if role != "tool":
                 continue
@@ -178,6 +215,86 @@ class ConversationSummary:
         refs.update(self.followed_stores.get("refs") or ())
         return refs
 
+    async def summarize_folded_turns_async(
+        self,
+        evicted_turns: Sequence[tuple[dict[str, Any], int]],
+        model: Any,
+    ) -> list[dict[str, Any]]:
+        """Incrementally distill soft constraints & rejected options via LLM when turns leave recent_window."""
+        if not evicted_turns or model is None or not hasattr(model, "complete_json_async"):
+            return []
+
+        dialogue_lines: list[str] = []
+        for turn, t_idx in evicted_turns:
+            is_priv = bool(turn.get("contains_private_context") or turn.get("contains_follow_context"))
+            for msg in turn.get("messages", ()):
+                role = msg.get("role")
+                if role not in {"user", "assistant"}:
+                    continue
+                if is_priv and role == "assistant":
+                    # Never feed private order/follow assistant readouts into public rolling prose summary.
+                    continue
+                text = _ORDER_ID_REDACT_RE.sub("[ORDER]", str(msg.get("content") or "").strip())
+                if text:
+                    dialogue_lines.append(f"[Turn {t_idx} {role}] {text[:360]}")
+
+        if not dialogue_lines:
+            return []
+
+        user_payload = {
+            "previous_soft_constraints": self.soft_constraints,
+            "previous_rejected_items": self.rejected_items,
+            "previous_narrative_note": self.narrative_note,
+            "newly_evicted_dialogue": dialogue_lines,
+        }
+        try:
+            parsed = await model.complete_json_async(
+                _LLM_SUMMARY_SYSTEM_PROMPT,
+                json.dumps(user_payload, ensure_ascii=False),
+                max_tokens=320,
+                timeout=15.0,
+            )
+        except Exception:
+            return []
+
+        if not isinstance(parsed, dict):
+            return []
+
+        sc = [
+            _ORDER_ID_REDACT_RE.sub("[ORDER]", str(x).strip())[:110]
+            for x in (parsed.get("soft_constraints") or ())
+            if isinstance(x, str) and str(x).strip()
+        ]
+        rj = [
+            _ORDER_ID_REDACT_RE.sub("[ORDER]", str(x).strip())[:110]
+            for x in (parsed.get("rejected_items") or ())
+            if isinstance(x, str) and str(x).strip()
+        ]
+        note = _ORDER_ID_REDACT_RE.sub("[ORDER]", str(parsed.get("narrative_note") or "").strip())[:240]
+
+        if sc:
+            self.soft_constraints = list(dict.fromkeys(sc))[:6]
+        if rj:
+            self.rejected_items = list(dict.fromkeys(rj))[:4]
+        if note:
+            self.narrative_note = note
+        self.llm_summary_count += 1
+
+        durable: list[dict[str, Any]] = []
+        for row in parsed.get("durable_preferences") or ():
+            if not isinstance(row, dict):
+                continue
+            ns = str(row.get("namespace") or "").strip()
+            mk = str(row.get("mem_key") or "").strip()[:48]
+            val = row.get("value")
+            if ns in UserMemoryStore.VALID_NAMESPACES and mk and val not in (None, ""):
+                try:
+                    conf = max(0.5, min(0.95, float(row.get("confidence", 0.85))))
+                except (TypeError, ValueError):
+                    conf = 0.85
+                durable.append({"namespace": ns, "mem_key": mk, "value": val, "confidence": conf})
+        return durable
+
     def to_context_block(self, max_tokens: int = 550) -> dict[str, Any] | None:
         if (
             not self.viewed_products
@@ -185,20 +302,32 @@ class ConversationSummary:
             and not self.after_sales
             and not self.followed_stores
             and not self.active_constraints
+            and not self.soft_constraints
+            and not self.rejected_items
+            and not self.narrative_note
         ):
             return None
-        summary = {
+        summary: dict[str, Any] = {
             "folded_turns": self.folded_turn_count,
             "constraints": self.active_constraints,
             "recent_products": list(self.viewed_products.values())[-5:],
             "recent_orders": list(self.viewed_orders.values())[-4:],
             "after_sales": list(self.after_sales.values())[-3:],
         }
+        if self.soft_constraints:
+            summary["soft_constraints"] = list(self.soft_constraints)
+        if self.rejected_items:
+            summary["rejected_items"] = list(self.rejected_items)
+        if self.narrative_note:
+            summary["goal_summary"] = self.narrative_note
         if self.followed_stores:
             summary["followed_stores"] = self.followed_stores
         encoded = json.dumps(summary, ensure_ascii=False, separators=(",", ":"))
         while estimate_tokens(encoded) > max_tokens and len(summary["recent_products"]) > 1:
             summary["recent_products"] = summary["recent_products"][1:]
+            encoded = json.dumps(summary, ensure_ascii=False, separators=(",", ":"))
+        while estimate_tokens(encoded) > max_tokens and summary.get("soft_constraints") and len(summary["soft_constraints"]) > 2:
+            summary["soft_constraints"] = summary["soft_constraints"][1:]
             encoded = json.dumps(summary, ensure_ascii=False, separators=(",", ":"))
         return {"role": "system", "content": "[Session Rolling Memory]\n" + encoded}
 
@@ -209,6 +338,10 @@ class ConversationSummary:
             "after_sales": self.after_sales,
             "followed_stores": self.followed_stores,
             "active_constraints": self.active_constraints,
+            "soft_constraints": self.soft_constraints,
+            "rejected_items": self.rejected_items,
+            "narrative_note": self.narrative_note,
+            "llm_summary_count": self.llm_summary_count,
             "folded_turn_count": self.folded_turn_count,
         }
 
@@ -222,6 +355,10 @@ class ConversationSummary:
             after_sales=dict(raw.get("after_sales") or {}),
             followed_stores=dict(raw.get("followed_stores") or {}),
             active_constraints=list(raw.get("active_constraints") or []),
+            soft_constraints=list(raw.get("soft_constraints") or []),
+            rejected_items=list(raw.get("rejected_items") or []),
+            narrative_note=str(raw.get("narrative_note") or ""),
+            llm_summary_count=int(raw.get("llm_summary_count") or 0),
             folded_turn_count=int(raw.get("folded_turn_count") or 0),
         )
 
